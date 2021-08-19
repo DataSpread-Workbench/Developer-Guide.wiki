@@ -3,10 +3,12 @@
 2. [Setup Instructions(Kunping)](Setup-Instructions)
 3. [User Guide(Kunping)](Basic-Usage)
 4. [System Overview(Yu)](System-Overview)
-5. Frontend Components(Zhenyu)
+5. Frontend(JS) Components(Zhenyu)
     1. [Credential Manager(Zhenyu)](Credential-Manager)
     2. [X-Spreadsheet Core Module]
-6. Backend Components
+6. Frontend(Go) Components(Zhenyu)
+    1. Router methods
+7. Backend Components
     1. [Formula Scheduler(?)](Formula-Scheduler)
     2. [Parser and Decomposer(James)](Parser-and-Decomposer)
     3. [Collective Query Plan(Yunqian)](Collective-Query-Plan)
