@@ -1,18 +1,15 @@
 ## Introduction
-
-~ 100 words
+This component is the core module of our spreadsheet
 
 ## Description
-
 ~ 300 words
 
 ### File List
-
-List all files in the current component.
+src/x-spreadsheet/*
 
 ### Dependencies
-
-Describe how the current component interacts with others.
+Github Repo: https://github.com/myliang/x-spreadsheet
+We are using git subtree to track origin repo
 
 ## Limitation and Improvement
 
