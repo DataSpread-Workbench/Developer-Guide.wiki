@@ -5,6 +5,7 @@
 4. [System Overview(Yu)](System-Overview)
 5. Frontend Components(Zhenyu)
     1. [Credential Manager(Zhenyu)](Credential-Manager)
+    2. [X-Spreadsheet Core Module]
 6. Backend Components
     1. [Formula Scheduler(Zhenyu)](Formula-Scheduler)
     2. [Parser and Decomposer(James)](Parser-and-Decomposer)
