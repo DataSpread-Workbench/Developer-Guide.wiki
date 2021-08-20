@@ -12,8 +12,11 @@ Github Repo: https://github.com/myliang/x-spreadsheet
 We are using git subtree to track origin repo
 
 ## Limitation and Improvement
-
-Detailed descriptions for each limitation and possible improvement. Use example to illustrate when possible.
+- WebSocket sync (multi-user)
+- ForumulaBar
+- Add new Sheet
+- ?
+- ?
 
 ## Related Pull Requests
 
