@@ -7,6 +7,7 @@ JWT token authentication
 Added extractUserFromToken (getting the user from the token) in routes previous isLoginValid (using username and password)
 - It is necessary to export an ACCESS_SECRET environment variable for the token to be encoded/decoded
 export ACCESS_SECRET=12345678901234567890
+- Frontend use localStorage "ds_token" field to store JWT token and sent it through Authorization header to backend. 
 
 ### File List
 utils/utils.go
