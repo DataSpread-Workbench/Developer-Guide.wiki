@@ -1,5 +1,5 @@
 ## Introduction
-JWT token authentication
+JWT token based authentication (persistent state)
 
 ## Description
 - Creating a JWT token on valid login that is return to the Frontend 
