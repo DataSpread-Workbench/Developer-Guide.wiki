@@ -4,8 +4,8 @@
 3. [User Guide(Kunping)](Basic-Usage)
 4. [System Overview(Yu)](System-Overview)
 5. Frontend(JS) Components(Zhenyu)
-    1. [Credential Manager(Zhenyu)]
-    2. [X-Spreadsheet Core Module]
+    1. [Credential Manager(Zhenyu)](Credential-Manager)
+    2. [X-Spreadsheet Core Module](X-spreadsheet-Module)
 6. Frontend(Go) Components(Zhenyu)
     1. Router method
     2. SWIG interface
