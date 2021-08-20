@@ -1,25 +1,59 @@
 ## Introduction
 
-~ 100 words
+After a computational graph (i.e., CollectiveQueryPlan) is generated, the query plan is optimized. To optimize an instance of CollectiveQueryPlan, we use the class QueryOptimizer. Simply use 
+```
+optimizer = QueryOptimizer(query_plan);
+optimizer.optimize();
+```
+
+Please refer to Lu's paper Query Optimization for the pseudo-code of optimization's algorithm.
 
 ## Description
+In the current implementation, query optimization has the following steps:
 
-~ 300 words
+1. Call QueryOptimizer::MergeStartNodes
+2. Call QueryOptimizer::MergeChildren for each Primitive (except ExtendValue) in the query plan in topological order
+
+Note that QueryOptimizer::PushAndCollapseFilters is deprecated in future optimization algorithms, and thus it is an empty interface that has not been implemented.
+
+#### QueryOptimizer::MergeStartNodes
+
+This method handles all start nodes.
+It firstly merges all "mergeable" Access nodes. Two or more Access nodes are "mergeable" if:
+1. They have the same column
+2. Their ranges of rows are overlapping, i.e., the union of the ranges of rows is a continuous interval.
+
+Meanwhile, it calls NotifyInputAvailable of all out-nodes of ExtendValue Primitives.
+
+Also, it puts all access nodes (with in-degree = 0) into a `traverse_queue_`. This queue is used in `QueryOptimizer::MergeChildren` for maintaining the topological order.
+
+#### QueryOptimizer::MergeChildren
+
+This method takes a node as parameter.
+
+This method does the following things: 
+1. It checks whether each child node of the parameter is Access node. If yes, then it "rotates" all children of the Access node (these children are grandchildren of the parameter) so that they become the parameter's children. The process is implemented with `QueryOptimizer::Rotate` 
+2. It checks if children nodes can be merged (using a classification string as in Lu's paper, or equivalently, the `unique_string` as in source code). If yes, then the children nodes are merged.
+3. Add the parameter's children to the `traverse_queue_`.
 
 ### File List
 
-List all files in the current component.
-
-cpp/include/optimization
+cpp/include/optimization/query_optimizer.h
 
 ### Dependencies
 
-Describe how the current component interacts with others.
+This component depends on CollectiveQueryPlan, thus extending query plan's dependencies.
 
 ## Limitation and Improvement
 
-Detailed descriptions for each limitation and possible improvement. Use example to illustrate when possible.
+Also see Limitation of CollectiveQueryPlan
+
+- Push filter to the left is not implemented (this would never be implemented because this optimization strategy is deprecated in future design of the system)
+- Merge parent filter with children filter is not implemented
+- Extend value may not be processed correctly (merging extend values are not implemented)
+- Some test cases might include overlapping write accesses
+- Merging filters with overlapping ranges is not supported
 
 ## Related Pull Requests
 
-List all the pull requests related to the current component.
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/69
