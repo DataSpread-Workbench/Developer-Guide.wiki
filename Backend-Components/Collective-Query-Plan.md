@@ -1,26 +1,42 @@
 ## Introduction
 
-~ 100 words
+After users input formulae in the frontend, the formulae are parsed into a computational graph (CollectiveQueryPlan). The query plan is optimized and then evaluated.
 
 ## Description
 
-~ 300 words
+A computational graph is a DAG (in the current implementation). The fundamental components of a computational graph are the Node class and the Edge class (and WriteEdge). 
+
+Each node may represent a range of data or an operation in the formula, and each node must be a typed Primitive, while subclasses of Primitive include access, filter, aggregate, etc. Here is a list of primitives:
+- Access: it represents a range of data in the database, it can read from database (if its out-degree > 0) or write to database (if its in-degree > 0)
+- Transform: transform converts one or two lists of data into a new list of data; UnaryTransform only has one parameter (for example, SQRT); BinaryTransform takes two parameters, (for example, +, -, *, and /)
+- Aggregate: Aggregate applies an operation on a list of data (for example, SUM is an aggregate with + operation); GroupAggregate is the group primitive form of SingleAggregate
+- Filter: it applies a list of criteria on its parameters, and filters out rows that satisfies all criteria; GroupFilter is the group primitive form of SingleFilter
+- Extend: it is an abstract class, its subclasses are customized primitives
+- ExtendValue: a holder of a single scalar (could be a number or a string)
+
+All nodes in the graph are evaluated in topological order. Each Primitive has a `results_` field, which stores the evaluation result of the Primitive. 
+
+Edge connects nodes and may include additional information about inter-node relationship. Note that a Edge must be WriteEdge iff. the end node of the edge is an Access instance.
+
+Each Edge has a `offset_` field, which indicates which ranges of data in the `results_` field of in-node are fed into the out-node for evaluating out-node. For WriteEdge, a `write_offset_` field is used to indicate which ranges of data is written into the database. A StaticOffset is a holder of list of deterministic intervals, and they are determined before evaluation; a DynamicOffset also holds the same information, but the intervals are calculated during evaluation (typically during evaluation of in-node).
 
 ### File List
 
-List all files in the current component.
+cpp/include/primitives/*
 
-cpp/include/primitives
-cpp/include/graph
+cpp/include/graph/*
 
 ### Dependencies
 
-Describe how the current component interacts with others.
+Access primitives depend on Data Manager
+
+Evaluation of group primitives depends on Execution Algorithm
 
 ## Limitation and Improvement
 
-Detailed descriptions for each limitation and possible improvement. Use example to illustrate when possible.
+- Cycle is not supported in the current system
+- Extend value may not be processed correctly (transform primitives might not support extend value inputs well)
 
 ## Related Pull Requests
 
-List all the pull requests related to the current component.
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/69
