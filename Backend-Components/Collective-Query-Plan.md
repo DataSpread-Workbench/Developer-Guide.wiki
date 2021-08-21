@@ -34,8 +34,8 @@ Evaluation of group primitives depends on Execution Algorithm
 
 ## Limitation and Improvement
 
-- Cycle is not supported in the current system
-- Extend value may not be processed correctly (transform primitives might not support extend value inputs well)
+- Cycle is not supported in the current system. For example, Access(A1:A10) = Access(A2:A11). This shall be a new functionality.
+- Binary transform evaluation with scalar operand has not been tested. See `cpp/include/primitives/binary_transform.h`
 
 ## Related Pull Requests
 
