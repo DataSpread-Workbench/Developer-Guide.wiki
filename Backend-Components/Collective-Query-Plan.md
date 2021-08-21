@@ -36,7 +36,11 @@ Evaluation of group primitives depends on Execution Algorithm
 
 - Cycle is not supported in the current system. For example, Access(A1:A10) = Access(A2:A11). This shall be a new functionality.
 - Binary transform evaluation with scalar operand has not been tested. See `cpp/include/primitives/binary_transform.h`
+- In group filter evaluate, the intervals of data (interval of row span of data) will be continuous when the number of columns > 1. Parsing data might be optimized with Iterable class in util. See `cpp/include/primitives/group_filter.h` and `cpp/util/util.h`.
+- In `Access::Evaluate`, results_ is read from sheet and overwritten by parent nodes; this might be improved by firstly flagging which intervals should be read from sheet and which read from parent nodes and then copying data. See `cpp/include/primitives/access.h`.
 
 ## Related Pull Requests
 
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/69
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/52
+
