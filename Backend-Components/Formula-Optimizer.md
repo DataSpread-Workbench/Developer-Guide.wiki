@@ -48,12 +48,17 @@ This component depends on CollectiveQueryPlan, thus extending query plan's depen
 
 Also see Limitation of CollectiveQueryPlan
 
-- Push filter to the left is not implemented (this would never be implemented because this optimization strategy is deprecated in future design of the system)
-- Merge parent filter with children filter is not implemented
-- Extend value may not be processed correctly (merging extend values are not implemented)
-- Some test cases might include overlapping write accesses
-- Merging filters with overlapping ranges is not supported
+- Push filter to the left is not implemented (this would never be implemented because this optimization strategy is deprecated in future design of the system). See `cpp/include/optimization/query_optimizer.h`, at `QueryOptimizer::PushAndCollapseFilters`.
+- Merge parent filter with children filter is not implemented. See `cpp/include/optimization/query_optimizer.h`.
+- Merging extend values is not implemented. Recheck whether this feature is necessary. See `cpp/include/optimization/query_optimizer.h`.
+- Some test cases might include overlapping write accesses. See test cases in `cpp/tests/optimization_evaluation/graph_data/*.dot`
+- Merging filters with overlapping ranges is not supported. See `cpp/include/optimization/query_optimizer.h`.
 
 ## Related Pull Requests
 
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/69
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/66 (this PR is deprecated)
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/42
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/30
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/29
+
