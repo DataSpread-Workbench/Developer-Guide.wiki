@@ -48,12 +48,17 @@ This component depends on CollectiveQueryPlan, thus extending query plan's depen
 
 Also see Limitation of CollectiveQueryPlan
 
-- Push filter to the left is not implemented (this would never be implemented because this optimization strategy is deprecated in future design of the system)
-- Merge parent filter with children filter is not implemented
-- Extend value may not be processed correctly (merging extend values are not implemented)
-- Some test cases might include overlapping write accesses
-- Merging filters with overlapping ranges is not supported
+- Push filter to the left is not implemented (this would never be implemented because this optimization strategy is deprecated in future design of the system). See `cpp/include/optimization/query_optimizer.h`, at `QueryOptimizer::PushAndCollapseFilters`.
+- Merge parent filter with children filter is not implemented. For example, `FILTER(FILTER(...))`. See `cpp/include/optimization/query_optimizer.h`.
+- Merging extend values is not implemented. For example, merge `ExtendValue(1)` and `ExtendValue(1)` into a single ExtendValue primitive. Recheck whether this feature is necessary. See `cpp/include/optimization/query_optimizer.h`.
+- Some test cases might include overlapping write accesses. For example, some test cases might have both "write to `B1:B10`" and "write to `B5:B20`". See test cases in `cpp/tests/optimization_evaluation/graph_data/*.dot`
+- Merging filters with overlapping ranges is not supported. For example, merging `FILTER(A1:A100, A1:A100 > 10)` and `FILTER(A51:A150, A51:A150 > 10)` is not supported. See `cpp/include/optimization/query_optimizer.h`.
 
 ## Related Pull Requests
 
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/69
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/66 (this PR is deprecated)
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/42
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/30
+https://github.com/DataSpread-Workbench/DataspreadBackend/pull/29
+
