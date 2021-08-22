@@ -1,6 +1,6 @@
 ## Introduction
 
-~ 100 words
+Swig connects the backend (c++ files under swig_inteface) with go (files under pkg/transfer) such that the functions and structures written in c++ can be used as functions in go (structures can also be used but the type must be implemented in the *transfer.swigcxx*). The Frontend sends requests to the Backend go code and go needs to call the functions in the c++, which handles the database. 
 
 ## Description
 
