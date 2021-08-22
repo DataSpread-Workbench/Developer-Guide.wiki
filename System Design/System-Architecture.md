@@ -20,9 +20,9 @@ Dataspread-workbench system can be further divided into the following components
 Then [**CollectiveQueryPlan**](Collective-Query-Plan) is called to evaluate those formulae. 
 Finally, The results after evaluation will be collected from [**DataManager**](Data-Manager).
 * [**Parser**](Parser-and-Decomposer): Transform a set of formulae presented as strings into an abstract syntax tree. Then further decompose the tree into a graph of _primitives_(building blocks to white box spreadsheet formulae) which we called a _collective query plan_.
-* [**CollectiveQueryPlan**](Collective-Query-Plan): A graph structure consists of primitives. Each primitive is computed by its corresponding [**Evaluator**](Execution-Algorithm). After a [**CollectiveQueryPlan**](Collective-Query-Plan) is evaluated, the results will be updated through [**DataManager**](Data-Manager).
+* [**CollectiveQueryPlan**](Collective-Query-Plan): A graph structure consists of primitives. Each primitive is computed by its corresponding [**Evaluator**](Evaluator). After a [**CollectiveQueryPlan**](Collective-Query-Plan) is evaluated, the results will be updated through [**DataManager**](Data-Manager).
 * [**Optimizer**](Formula-Optimizer): Manipulate and transform a [**CollectiveQueryPlan**](Collective-Query-Plan) to the one with best efficiency based on the cost model defined in [**CollectiveQueryPlan**](Collective-Query-Plan).
-* [**Evaluator**](Execution-Algorithm): Contains a list of algorithms to evaluate primitives jointly.
+* [**Evaluator**](Evaluator): Contains a list of algorithms to evaluate primitives jointly.
 * [**DataManager**](Data-Manager): Keep and manage data in both memory and disks. 
 It provides necessary data to [**CollectiveQueryPlan**](Collective-Query-Plan) during formulae evaluation.
 Then send the updated cells/results to [**Scheduler**](Formula-Scheduler).
@@ -41,8 +41,8 @@ Finally, return the resulted collective query plan to [**Scheduler**](Formula-Sc
 6. [**Optimizer**](Formula-Optimizer): Find shared computations in the plan and optimize them. In this example, there is only one formula and no shared computation. Thus the optimal plan is the same as the initial one which is ``A1:A100 -> Aggregate(+) -> B1``
 7. [**CollectiveQueryPlan**](Collective-Query-Plan): Evaluate primitives in the graph in topological order. It first communicates with [**DataManager**](Data-Manager) to get data in ``A1:A100``. 
 8. [**DataManager**](Data-Manager): Query the underlying data models and return values in ``A1:A100``
-9. [**CollectiveQueryPlan**](Collective-Query-Plan): Prepare input data from the output of node ``A1:A100`` and feed it to [**Evaluator**](Execution-Algorithm) to evaluate ``Aggregate(+)``. 
-10. [**Evaluator**](Execution-Algorithm): Taking the input data, the values of ``A1:A100`` and compute the sum of them.
+9. [**CollectiveQueryPlan**](Collective-Query-Plan): Prepare input data from the output of node ``A1:A100`` and feed it to [**Evaluator**](Evaluator) to evaluate ``Aggregate(+)``. 
+10. [**Evaluator**](Evaluator): Taking the input data, the values of ``A1:A100`` and compute the sum of them.
 11. [**CollectiveQueryPlan**](Collective-Query-Plan): Write the output of node  ``Aggregate(+)`` to ``B1`` through [**DataManager**](Data-Manager).
 12. [**DataManager**](Data-Manager): Update the underlying data models to write the result to ``B1``
 13. [**Scheduler**](Formula-Scheduler): Fetch the updated cells from [**DataManager**](Data-Manager) and return them to the front-end

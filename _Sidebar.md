@@ -14,6 +14,6 @@
     3. [Collective Query Plan(Yunqian)](Collective-Query-Plan)
         1. [Operator(Kunping)](Operator)
     4. [Formula Optimizer(Yunqian)](Formula-Optimizer)
-    5. [Execution Algorithm(Yu)](Execution-Algorithm)
+    5. [Evaluator(Yu)](Evaluator)
     6. [Data Manager(James)](Data-Manager)
     7. [Swig Interface(James)](Swig-Interface)
