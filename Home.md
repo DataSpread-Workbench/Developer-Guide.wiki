@@ -1,4 +1,4 @@
-![Dataspread logo](./Images/Dataspread-Logo.png)
+![Dataspread logo](./Images/DataSpread-Logo.png)
 
 Dataspread-workbench is a _spreadsheet-database hybrid system_ with a spreadsheet front end and a database backend. Thus, Dataspread-workbench inherits the flexibility and ease-of-use of spreadsheets, as well as the scalability and power of databases. DataSpread is a multi-year project supported by the National Science Foundation via award number 1633755.
 
