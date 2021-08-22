@@ -17,7 +17,7 @@ cpp/include/swig_interface
 
 transfer.go can directly use the code in files under the include list of transfer.swigcxx. And other go files need to import the transfer package regularly as if the code was written under transfer.go (same rules apply to golang also apply to the code written in c++ files under include list of transfer.swigcxx. E.g. Capitalized function name, etc.)
 
-The code in transfer.go (includes those in the swig_interface folder and collective query plan) is used in *routes.go* under *pkg/routes* and *formulaschedular.go* under *formulaschedular*.
+The function in transfer.go (includes those in the swig_interface folder and collective query plan) is used in *routes.go* under *pkg/routes* and *formulaschedular.go* under *formulaschedular*.
 
 ## Limitation and Improvement
 
