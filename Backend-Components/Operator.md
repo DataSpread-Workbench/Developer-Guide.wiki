@@ -4,7 +4,61 @@ Our system will support nearly 500 functions, each of which could be decomposed 
 
 ## Description
 
-~ 300 words
+Currently, 26 operators have been implemented in code. For more information, see the file `cpp/include/operators/operators.h`.
+
+1. Closed Numeric Binary Operators:
+   
+   All closed numeric binary operators take two arguments and support `int` and `double` types. Refer to `cpp/include/operators/binary_impls/closed_numeric_binary_operator.h` for more information.
+   
+   ```c++
+   kAdd : "+"       
+   kSubtract : "-"  
+   kMultiply : "*"      
+   kDivide : "/"   
+   kMin : "Min"     
+   kMax : "Max"    
+    ```
+   `kAdd, kSubtract, kMultiply, kDivide` implement the basic arithmetic function. Keep in mind that when the two arguments to `kDivide` are `int`, the function performs integer division.
+   
+   `kMin` returns the smaller of the two arguments, while `kMax` returns the larger.
+2. Comparison Operators:
+
+    All comparison operators take two arguments and support `int`, `double` and `std::string` types. Refer to `cpp/include/operators/binary_impls/comparison_operator.h` for more information.
+    ```C++
+    kEqual : "="
+    kDifferent : "<>"
+    kGreater : ">"
+    kLess : "<"
+    kGreaterEqual : ">="
+    kLessEqual : "<="
+    ```
+    `kEqual` and `kDifferent` should return opposite results for the same two parameters.
+    
+    Comparison operators can also be used to compare `std::string`. However, `kGreater`, `kLess`, `kGreaterEqual` and `kLessEqual` appear to be incorrect for some strings that begin or end with a space. For details, please refer to the Limitation and Improvement section, as well as the associated test file `cpp/tests/operators/comparison_operators.cpp`.
+3. Float Unary Operators:
+    
+    All float unary operators take only one argument and only support `double` type. Refer to `cpp/include/operators/unary_impls/float_unary_operator.h`
+    ```C++
+    kSqrt : "SQRT"          // returns square root
+    kExp : "EXP"            // Exponential function
+    kGamma : "GAMMA"        // Gamma function
+    kGammaLn : "GAMMALN"    // the natural logarithm of the Gamma Function
+    kLn : "LN"
+    ```
+4. Others:
+
+    
+    ```C++
+    kModulus : "%"
+    kConcat : "SeqConcat"
+    kPower : "^"
+    kPermut : ?             // no specific symbol assigned currently
+    k1 : "=1"
+    kFact : "FACT"
+    kInt : "kInt"
+    kPromoter : ?           // no specific symbol assigned currently
+    kSquare : "kSquare"
+    ```
 
 ### File List
 ```
