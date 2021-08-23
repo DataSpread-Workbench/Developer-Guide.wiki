@@ -34,7 +34,7 @@ Currently, 26 operators have been implemented in code. For more information, see
     ```
     `kEqual` and `kDifferent` should return opposite results for the same two parameters.
     
-    Comparison operators can also be used to compare `std::string`. However, `kGreater`, `kLess`, `kGreaterEqual` and `kLessEqual` appear to be incorrect for some strings that begin or end with a space. For details, please refer to the Limitation and Improvement section, as well as the associated test file `cpp/tests/operators/comparison_operators.cpp`.
+    Comparison operators can also be used to compare `std::string`. However, `kGreater`, `kLess`, `kGreaterEqual` and `kLessEqual` appear to be incorrect for some strings that begin or end with a space. For details, please refer to the associated test file `cpp/tests/operators/comparison_operators.cpp`.
 3. Float Unary Operators:
     
     All float unary operators take only one argument and only support `double` type. Refer to `cpp/include/operators/unary_impls/float_unary_operator.h`
@@ -45,12 +45,10 @@ Currently, 26 operators have been implemented in code. For more information, see
     kGammaLn : "GAMMALN"    // the natural logarithm of the Gamma Function
     kLn : "LN"
     ```
-4. Others:
-
-    
+4. Others:    
     ```C++
     kModulus : "%"
-    kConcat : "SeqConcat"
+    kConcat : "SeqConcat"   // not testsd
     kPower : "^"
     kPermut : ?             // no specific symbol assigned currently
     k1 : "=1"
@@ -59,6 +57,24 @@ Currently, 26 operators have been implemented in code. For more information, see
     kPromoter : ?           // no specific symbol assigned currently
     kSquare : "kSquare"
     ```
+    `kModule` takes two `int` as argument and returns the modulus of the first `int` divided by the second `int`.
+
+    `kConcat` ?? the function of this operator is not tested
+
+    `kPower` takes two `int`s or `double`s as argument and returns the result that uses the first number as base and the second number as power.
+
+    `kPermut` takes two `int` that says `(a, b)` as argument and returns `a permute b`.
+
+    `k1` takes one argument that could be an `int`, a `double` or a `std::string`, and always return 1.
+
+    `kFact` takes one `int` and return its factorial.
+
+    `kInt` takes one `double` and truncates it。
+    
+    `kPromoter` takes one `int` and convert it to a `double`.
+
+    `kSquare` takes an `int` or a `double` and returns its square.
+
 
 ### File List
 ```
@@ -87,12 +103,16 @@ cpp/include/operators
 
 ### Dependencies
 
-Describe how the current component interacts with others.
+Except for `Access`, operators are almost exclusively associated with primitives. For example, `Aggregate("+", range_of_cells)` means `SUM(range_of_cells)`, while `Aggregate("*", range_of_cells)` means `PRODUCT(range_of_cells)`. When combined with primitives, operators can now operate on values in multiple cells rather than just one or two arguments.
+
+Operators can be used with `Aggregate, Transform, Extend`, and `Filter`. And the primitive header files in the `cpp/include/primitives/` folder contain detailed information about these primitives. There are some examples in `pkg/decomposer/replacement.txt` to demonstrate how to decompose formulas using primitives and operators.
 
 ## Limitation and Improvement
 
-Detailed descriptions for each limitation and possible improvement. Use example to illustrate when possible.
+Although our system aims to implement nearly 500 functions classified by different types, we are currently only implementing operators that involve mathematical operations.
+
+Numerous operators with non-mathematical functions remain unimplemented. For a complete list of missing operators and unimplemented functions, please check out the function documentation of Google Sheets as well as the [function list](https://docs.google.com/spreadsheets/d/14Falpjuy3rH2u-2DkVqmY6Js0sYqdnMpMH0jQ1V85jE/edit#gid=0) we created.
 
 ## Related Pull Requests
 
-List all the pull requests related to the current component.
+TODO
