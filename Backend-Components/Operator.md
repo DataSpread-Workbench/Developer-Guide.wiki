@@ -114,5 +114,4 @@ Although our system aims to implement nearly 500 functions classified by differe
 Numerous operators with non-mathematical functions remain unimplemented. For a complete list of missing operators and unimplemented functions, please check out the function documentation of Google Sheets as well as the [function list](https://docs.google.com/spreadsheets/d/14Falpjuy3rH2u-2DkVqmY6Js0sYqdnMpMH0jQ1V85jE/edit#gid=0) we created.
 
 ## Related Pull Requests
-
-TODO
+Kunping/single primitive test #71
