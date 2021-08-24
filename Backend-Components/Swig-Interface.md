@@ -30,8 +30,14 @@ The function in transfer.go (includes those in the swig_interface folder and col
 
 ## Limitation and Improvement
 
-Currently not apply
+Currently not report for files under swig_interface
+
+ErrorHandler:
+1. Memory created by New::primitive might not be correctly deleted after the program ends with ErrorWrapper
+2. Because SWIG will self create types from c++ code, type comparison currently is not simply enough.
+3. User has to manually change the type of returns from *pkg/transfer/transfer.go/ErrorWrapperHandler()* into desired type.
 
 ## Related Pull Requests
 
 Currently not apply
+ErrorHandling: Pull Request #70
