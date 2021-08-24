@@ -21,17 +21,17 @@ Username: testuser
 Password: testpassword
 ```
 
-![login_interface](../Images/login_interface.png)
+![login_interface](./Images/login_interface.png)
 
 You will be taken to the dataspreads manager after logging in. At first, there are no dataspreads present.
 
-![dataspread_manager](../Images/dataspread_manager.png)
+![dataspread_manager](./Images/dataspread_manager.png)
 
 ## Add Credentials and Database
 
 By clicking on the green button in the bottom right corner, you'll see a interface where you can add credentials. Before you can click Next, you must enter some required information.
 
-![select_credentials](../Images/select_credentials.png)
+![select_credentials](./Images/select_credentials.png)
 
 Enter the provided information shown below:
 
@@ -43,11 +43,11 @@ SQL Username: root
 SQL Password: dsdemo
 ```
 
-![add_credentials](../Images/add_credentials.png)
+![add_credentials](./Images/add_credentials.png)
 
-![select_database1](../Images/select_database1.png)
+![select_database1](./Images/select_database1.png)
 
-![select_database2](../Images/select_database2.png)
+![select_database2](./Images/select_database2.png)
 
 After you've selected the newly created credential and clicked Next, you can add dataspreads by selecting a database type.
 
@@ -63,6 +63,10 @@ After you've added a dataspread, you're ready to create a sheet.
 ![create_spreadsheet](./Images/create_spreadsheet.png)
 
 ![add_sheet](./Images/adding_sheet.png)
+
+![sheet1](./Images/sheet1.png)
+
+After successfully creating your first sheet in our system, we'll begin exploring the features available.
 
 
 
