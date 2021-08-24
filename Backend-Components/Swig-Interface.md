@@ -16,9 +16,12 @@ All functions under files covered by swig_interface have ErrorHandler which will
 
 ### File List
 
-pkg/transfer
-
-cpp/include/swig_interface
+cpp/include/swig_interface/data_manager_adapter.h
+cpp/include/swig_interface/extend_instantiators.h
+cpp/include/swig_interface/swig_interface.h
+cpp/include/util/error_handler.h
+pkg/transfer/transfer.go
+pkg/transfer/transfer.swigcxx
 
 ### Dependencies
 
@@ -39,5 +42,4 @@ ErrorHandler:
 
 ## Related Pull Requests
 
-Currently not apply
-ErrorHandling: Pull Request #70
+[Pull Request #70 ErrorHandling](https://github.com/DataSpread-Workbench/DataspreadBackend/pull/70)
