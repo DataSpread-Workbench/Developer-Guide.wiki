@@ -5,7 +5,7 @@ Data Manager uses different data models to store data from databases. Data model
 
 ## Description
 
-(From Pull Request and demo essay)
+(From Pull Request and demo essay)\
 Row-oriented (ROM) and column-oriented (COM) data models cover a rectangular region of the Sheet and store data as rows/columns as entries in a dynamic array.\
 SimpleDataModel is also included as a baseline for SetData/GetData times and is backed by a simple 2-dimensional row-major array.\
 Row-column-value (RCV) data models use a hash map from row-column position to cell value. Each Sheet has only one RCV data model that stores any data not stored in another data model.\
@@ -40,7 +40,7 @@ cpp/include/data_manager
 
 ## Limitation and Improvement
 
-(From Pull Request)
+(From Pull Request)\
 No unit tests for new functionality.\
 This work is not connected with the evaluation system at all. Access nodes still interact with a JsonDummyDataManager.\
 If row IDs or column names are changed by any other system than our own, existing Sheets will have no way of being updated. That is, things will break if someone adds or removes a row unless they do it through our system.\
