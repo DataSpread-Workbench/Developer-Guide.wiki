@@ -10,8 +10,8 @@ Parser and Decomposer will accept the user input formula and parse it into a Tre
 
 ### File List
 
-pkg/parser
-pkg/decomposer
+pkg/parser\
+pkg/decomposer\
 pkg/formula (support structure to store formula)
 
 ### Dependencies
@@ -20,8 +20,8 @@ pkg/formula (support structure to store formula)
 
 ## Limitation and Improvement
 
-The current decomposer and parser (and transfer) are under go files, which will need to transfer to the c++ end to improve the performance.
-Documentation needed for parser and decomposer
+The current decomposer and parser (and transfer) are under go files, which will need to transfer to the c++ end to improve the performance\
+Documentation needed for parser and decomposer\
 Basic test needed for parser and decomposer
 
 ## Related Pull Requests
