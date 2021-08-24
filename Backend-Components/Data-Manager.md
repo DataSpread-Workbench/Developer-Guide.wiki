@@ -19,6 +19,7 @@ cpp/include/data_manager
 ├── data_models
 │   ├── column_oriented_model.h
 │   ├── database_data_model.h
+│   ├── embedded_data_model.h
 │   ├── rcv_data_model.h
 │   ├── row_oriented_model.h
 │   └── simple_data_model.h
