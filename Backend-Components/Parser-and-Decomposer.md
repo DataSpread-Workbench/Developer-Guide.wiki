@@ -4,13 +4,15 @@ Parser and Decomposer will accept the user input formula and parse it into a Tre
 
 ## Description
 
-~ 300 words
+*Parser.go* contains function *Parse()* will parse the formula into an AST, each node can be of type int64, float64, string, *rangeReference, *cellReference, operation (*operationNode), and function (*functionNode). The function will go through the formula string char by char and queue up each portion. For example, the formula SUM(A1:A6) will be traversed char by char: S -> U -> M -> (, etc. then queued up into 'SUM', '(', 'A1:A6', ')' and each will be stored into *tempString*, and each component will be organized by operation priority defined in the *opPriority*. In the example above, 'SUM' and 'A1:A6' will be queued up into nodes (but 'A1:A6' will take priority due to the '()'). 
+
+*Decomposer.go* contains function *Init()* that initialize formula that is currently supported by the DataSptread, which are stored in the file *replacement.txt*. The function will parse the lefthand-side (defined as lhs) and the righthand-side (defined as rhs) for each supporting formula. *DecomposeTree()* will decompose the Tree previously created into an organized tree by operation and function (which the function is organized by function *decomposerFunc()* in the same file) 
 
 ### File List
 
-Parser.go
-decomposer.go
-formula.go.
+pkg/parser
+pkg/decomposer
+pkg/formula (support structure to store formula)
 
 ### Dependencies
 
@@ -19,7 +21,9 @@ formula.go.
 ## Limitation and Improvement
 
 The current decomposer and parser (and transfer) are under go files, which will need to transfer to the c++ end to improve the performance.
+Documentation needed for parser and decomposer
+Basic test needed for parser and decomposer
 
 ## Related Pull Requests
-(List all the pull requests related to the current component.)
-None. 
+
+N/A
