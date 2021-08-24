@@ -14,8 +14,24 @@ Database Table access was factored out of the Sheet class into the DatabaseDataM
 Formula Model holds the Formula in desired cells. It is implemented with map that stores column as the key and the Rows' information as the value. The map is used to have quick access to the column. The formulas in rows are stored with a special counted Tree with a forward pointer to have quick access to the data (as range reference) in rows to minimize the space allocation and time complexity. 
 
 ### File List
-
+```
 cpp/include/data_manager
+├── data_models
+│   ├── column_oriented_model.h
+│   ├── database_data_model.h
+│   ├── rcv_data_model.h
+│   ├── row_oriented_model.h
+│   └── simple_data_model.h
+├── data_structure
+│   ├── dynamic_array.h
+│   └── rom_com_util.h
+├── data_manager.h
+├── dataspread.h
+├── range_reference.h
+├── serialization-util.h
+├── sheet.h
+└── types.h
+```
 
 ### Dependencies
 
