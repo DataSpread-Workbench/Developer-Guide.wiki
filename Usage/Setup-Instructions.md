@@ -47,6 +47,9 @@ cd Deployment/
 export CR_PAT=YOUR_TOKEN
 echo $CR_PAT | sudo docker login ghcr.io -u GITHUB_USERNAME --password-stdin
 # enter your password if needed
+# or use 
+echo $CR_PAT | sudo docker login ghcr.io -u GITHUB_USERNAME --password CREATED_TOKEN
+# to do the docker login if the --password-stdin one is not working
 # if "Login Succeeded", then done
 ```
 See [Working with the Container registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) for more information.
