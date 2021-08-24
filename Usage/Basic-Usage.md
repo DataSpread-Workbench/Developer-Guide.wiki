@@ -60,9 +60,9 @@ For basic spreadsheet concepts and operations, please refer to the [Google Sheet
 
 After you've added a dataspread, you're ready to create a sheet.
 
-![create_spreadsheet](../Images/create_spreadsheet.png)
+![create_spreadsheet](./Images/create_spreadsheet.png)
 
-![add_sheet](../Images/adding_sheet.png)
+![add_sheet](./Images/adding_sheet.png)
 
 
 
