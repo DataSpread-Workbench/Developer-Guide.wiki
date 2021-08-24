@@ -22,8 +22,8 @@ The function in transfer.go (includes those in the swig_interface folder and col
 
 ## Limitation and Improvement
 
-Detailed descriptions for each limitation and possible improvement. Use examples to illustrate when possible.
+Currently not apply
 
 ## Related Pull Requests
 
-List all the pull requests related to the current component.
+Currently not apply
