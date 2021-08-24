@@ -1,10 +1,10 @@
 ## Introduction
 
-Swig connects the backend (c++ files under swig_inteface) with go (files under pkg/transfer) such that the functions and structures written in c++ can be used as functions in go (structures can also be used but the type must be implemented in the *transfer.swigcxx*). The Frontend sends requests to the Backend go code and go needs to call the functions in the c++, which handles the database. 
+Swig connects the backend (c++ files under swig_inteface) with go (files under pkg/transfer) such that the functions and structures written in c++ can be used in go (structures can also be used but the type must be implemented in the *transfer.swigcxx*). The Frontend sends requests to the Backend go code and go needs to call the functions in the c++, which handles the database. 
 
 ## Description
 
-~ 300 words
+*data_manager.h* contains functions that connect the backend data structures with the databases using *SOCI* package. It contains functionality like *GetTable()*, *GetColumn()*, *GetData()*, etc.
 
 ### File List
 
