@@ -2,7 +2,7 @@
 This component is the core module of our spreadsheet
 
 ## Description
-~ 300 words
+Javascript based web spreadsheet. Table (rows and columns) are rendered by using "canvas" element (2D graphics). More detail is covered in its origin github repo.  
 
 ### File List
 src/x-spreadsheet/*
