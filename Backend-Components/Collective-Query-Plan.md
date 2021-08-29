@@ -36,7 +36,7 @@ Evaluation of group primitives depends on Execution Algorithm
 
 ## Limitation and Improvement
 
-- Cycle is not supported in the current system. For example, `B1 = SUM(A1:A5),  A5 = COS(A1)` (see figure below for optimized graph). This shall be a new functionality.
+- Cycle is not supported in the current system. For example, `B1:B1 = SUM(A1:A5),  A1:A1 = COS(A5:A5)` (see figure below for optimized graph). This shall be a new functionality.
 ![Example](./Images/collective_query_plan_limitation_cycle_example.png)
 - Binary transform evaluation with scalar operand has not been tested. For example, `A1:A100 + 1`. See `cpp/include/primitives/binary_transform.h`
 - In group filter evaluate, the intervals of data (interval of row span of data) will be continuous when the number of columns > 1. Parsing data might be optimized with Iterable class in util. See `cpp/include/primitives/group_filter.h` and `cpp/util/util.h`.
