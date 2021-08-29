@@ -14,6 +14,8 @@ Each node may represent a range of data or an operation in the formula, and each
 - Extend: it is an abstract class, its subclasses are customized primitives
 - ExtendValue: a holder of a single scalar (could be a number or a string)
 
+All group primitives (`GroupFilter` and `GroupAggregate`) extend a `Grouper` class. The `Grouper` class is a special primitive that merges a set of single primitives; it resolves the merging process (during query optimization) and evaluation of the set of single primitives.
+
 All nodes in the graph are evaluated in topological order. Each Primitive has a `results_` field, which stores the evaluation result of the Primitive. 
 
 Edge connects nodes and may include additional information about inter-node relationship. Note that a Edge must be WriteEdge iff. the end node of the edge is an Access instance.
