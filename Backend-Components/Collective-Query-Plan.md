@@ -23,11 +23,28 @@ Edge connects nodes and may include additional information about inter-node rela
 Each Edge has a `offset_` field, which indicates which ranges of data in the `results_` field of in-node are fed into the out-node for evaluating out-node. For WriteEdge, a `write_offset_` field is used to indicate which ranges of data is written into the database. A StaticOffset is a holder of list of deterministic intervals, and they are determined before evaluation; a DynamicOffset also holds the same information, but the intervals are calculated during evaluation (typically during evaluation of in-node).
 
 ### File List
+```
+cpp/include/graph/collective_query_plan.h
+cpp/include/graph/dynamic_offset.h
+cpp/include/graph/dynamic_offset_provider.h
+cpp/include/graph/operations.h
+cpp/include/graph/static_offset.h
+cpp/include/graph/types.h
 
-cpp/include/primitives/*
-
-cpp/include/graph/*
-
+cpp/include/primitives/access.h
+cpp/include/primitives/basic_filter.h
+cpp/include/primitives/binary_transform.h
+cpp/include/primitives/extend.h
+cpp/include/primitives/extend_median.h
+cpp/include/primitives/extend_seq_concat.h
+cpp/include/primitives/extend_value.h
+cpp/include/primitives/group_aggregate.h
+cpp/include/primitives/group_filter.h
+cpp/include/primitives/grouper.h
+cpp/include/primitives/single_aggregate.h
+cpp/include/primitives/single_filter.h
+cpp/include/primitives/unary_transform.h
+```
 ### Dependencies
 
 Access primitives depend on Data Manager
