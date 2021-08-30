@@ -47,9 +47,9 @@ cpp/include/primitives/unary_transform.h
 ```
 ### Dependencies
 
-Access primitives depend on Data Manager
+Access primitives depend on Data Manager. `Access::Evaluate` calls functions and methods in Data Manager to read or write data from/to the database.
 
-Evaluation of group primitives depends on Execution Algorithm
+Evaluation of group primitives depends on Execution Algorithm. The `Evaluate` method selects execution algorithm, feeds data to the algorithm, and calls algorithm's evaluation method.
 
 ## Limitation and Improvement
 
