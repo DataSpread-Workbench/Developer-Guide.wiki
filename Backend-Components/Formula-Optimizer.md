@@ -8,6 +8,7 @@ optimizer.optimize();
 
 Please refer to Lu's paper Query Optimization for the pseudo-code of optimization's algorithm.
 
+
 ## Description
 
 > Note: in the implementation we refer to a node's in-nodes as its parents, and its out-nodes as its children.
@@ -40,23 +41,29 @@ This method does the following things:
 3. Add the parameter's children to the `traverse_queue_`.
 
 ### File List
+
 ```
 cpp/include/optimization/query_optimizer.h
 ```
+
 ### Dependencies
 
 This component alters the graph in `CollectiveQueryPlan`; thus it depends on `CollectiveQueryPlan` and extends query plan's dependencies. 
+
 
 ## Limitation and Improvement
 
 Also see Limitation of CollectiveQueryPlan
 
-- Push filter to the left is not implemented (this would never be implemented because this optimization strategy is deprecated in future design of the system). See `cpp/include/optimization/query_optimizer.h`, at `QueryOptimizer::PushAndCollapseFilters`.
-- Merge parent filter with children filter is not implemented. For example, `FILTER(FILTER(...))`. See `cpp/include/optimization/query_optimizer.h`.
-- Merging extend values is not implemented. For example, merge `ExtendValue(1)` and `ExtendValue(1)` into a single ExtendValue primitive. Recheck whether this feature is necessary. See `cpp/include/optimization/query_optimizer.h`.
-- Some test cases might include overlapping write accesses. For example, some test cases might have both "write to `B1:B10`" and "write to `B5:B20`". See test cases in `cpp/tests/optimization_evaluation/graph_data/*.dot`
-- Merging filters with overlapping ranges is not supported. For example, merging `FILTER(A1:A100, A1:A100 > 10)` and `FILTER(A51:A150, A51:A150 > 10)` is not supported. See `cpp/include/optimization/query_optimizer.h`.
+- Push filter to the left is not implemented (this would never be implemented because this optimization strategy is deprecated in future design of the system). See `cpp/include/optimization/query_optimizer.h`, at `QueryOptimizer::PushAndCollapseFilters`. Omitted test case: `cpp/tests/optimization/graph_data/filter_m1.dot`.
 
+- Cycle is not supported in the current system, see [CollectiveQueryPlan's wiki](Collective-Query-Plan) for more detail. Omitted test cases are: `access_merge10.dot`, `access_merge11.dot`, and `access_merge6.dot` under `cpp/tests/optimization/graph_data`.
+
+- Merge parent filter with children filter is not implemented. For example, `FILTER(FILTER(...))`. See `cpp/include/optimization/query_optimizer.h`. Omitted test case: `cpp/tests/optimization/graph_data/filter_m5.dot`.
+
+- Merging extend values is not implemented. For example, merge `ExtendValue(1)` and `ExtendValue(1)` into a single ExtendValue primitive. Recheck whether this feature is necessary. See `cpp/include/optimization/query_optimizer.h`. Omitted test case: `cpp/tests/optimization/graph_data/filter_m8_1.dot`.
+
+- Merging filters with overlapping ranges is not supported. For example, merging `FILTER(A1:A100, A1:A100 > 10)` and `FILTER(A51:A150, A51:A150 > 10)` is not supported. See `cpp/include/optimization/query_optimizer.h`. Omitted test cases: `stress_filter_3.dot` and `stress_filter_4.dot` under `cpp/tests/optimization_evaluation/graph_data`.
 
 
 ## Related Pull Requests
