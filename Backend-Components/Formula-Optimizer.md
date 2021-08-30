@@ -9,10 +9,13 @@ optimizer.optimize();
 Please refer to Lu's paper Query Optimization for the pseudo-code of optimization's algorithm.
 
 ## Description
+
+> Note: in the implementation we refer to a node's in-nodes as its parents, and its out-nodes as its children.
+
 In the current implementation, query optimization has the following steps:
 
-1. Call QueryOptimizer::MergeStartNodes
-2. Call QueryOptimizer::MergeChildren for each Primitive (except ExtendValue) in the query plan in topological order
+1. Call `QueryOptimizer::MergeStartNodes`. This step aims at merging `Access` nodes and preparing for the next step.
+2. Call QueryOptimizer::MergeChildren for each Primitive (except ExtendValue) in the query plan in topological order. This step aims at: rotating intermediate `Access` nodes so that all its children are connected to its parent directly (in this way the write access has no children); merging mergeable aggregate and filters into group aggregates and group filters; grouping mergeable transforms by redirecting its parents and children while calculating the offsets.
 
 Note that QueryOptimizer::PushAndCollapseFilters is deprecated in future optimization algorithms, and thus it is an empty interface that has not been implemented.
 
@@ -37,12 +40,12 @@ This method does the following things:
 3. Add the parameter's children to the `traverse_queue_`.
 
 ### File List
-
+```
 cpp/include/optimization/query_optimizer.h
-
+```
 ### Dependencies
 
-This component depends on CollectiveQueryPlan, thus extending query plan's dependencies.
+This component alters the graph in `CollectiveQueryPlan`; thus it depends on `CollectiveQueryPlan` and extends query plan's dependencies. 
 
 ## Limitation and Improvement
 
@@ -54,11 +57,17 @@ Also see Limitation of CollectiveQueryPlan
 - Some test cases might include overlapping write accesses. For example, some test cases might have both "write to `B1:B10`" and "write to `B5:B20`". See test cases in `cpp/tests/optimization_evaluation/graph_data/*.dot`
 - Merging filters with overlapping ranges is not supported. For example, merging `FILTER(A1:A100, A1:A100 > 10)` and `FILTER(A51:A150, A51:A150 > 10)` is not supported. See `cpp/include/optimization/query_optimizer.h`.
 
+
+
 ## Related Pull Requests
 
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/69
+
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/66 (this PR is deprecated)
+
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/42
+
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/30
+
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/29
 
