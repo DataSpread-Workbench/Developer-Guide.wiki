@@ -53,10 +53,13 @@ Evaluation of group primitives depends on Execution Algorithm. The `Evaluate` me
 
 ## Limitation and Improvement
 
-- Cycle is not supported in the current system. For example, `B1:B1 = SUM(A1:A5),  A1:A1 = COS(A5:A5)` (see figure below for optimized graph). This shall be a new functionality.
+- Cycle is not supported in the current system. For example, `B1:B1 = SUM(A1:A5),  A1:A1 = COS(A5:A5)` (see figure below for optimized graph). This shall be a new functionality. Omitted test cases are: `access_merge10.dot`, `access_merge11.dot`, and `access_merge6.dot` under `cpp/tests/optimization/graph_data`.
 ![Example](./Images/collective_query_plan_limitation_cycle_example.png)
+
 - Binary transform evaluation with scalar operand has not been tested. For example, `A1:A100 + 1`. See `cpp/include/primitives/binary_transform.h`
+
 - In group filter evaluate, the intervals of data (interval of row span of data) will be continuous when the number of columns > 1. Parsing data might be optimized with Iterable class in util. See `cpp/include/primitives/group_filter.h` and `cpp/util/util.h`.
+
 - In `Access::Evaluate`, results_ is read from sheet and overwritten by parent nodes; this might be improved by firstly flagging which intervals should be read from sheet and which read from parent nodes and then copying data. See `cpp/include/primitives/access.h`.
 
 ## Related Pull Requests
