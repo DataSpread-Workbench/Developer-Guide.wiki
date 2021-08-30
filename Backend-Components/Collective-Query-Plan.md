@@ -1,10 +1,10 @@
 ## Introduction
 
-After users input formulae in the frontend, the formulae are parsed into a computational graph (CollectiveQueryPlan). The query plan is optimized and then evaluated.
+After users input formulae in the frontend, the formulae is decomposed into operators, operands, and functions. The formulae would eventually be parsed into a computational graph (CollectiveQueryPlan). The query plan is optimized and then evaluated.
 
 ## Description
 
-A computational graph is a DAG (in the current implementation). The fundamental components of a computational graph are the Node class and the Edge class (and WriteEdge). 
+A computational graph is a DAG (in the current implementation). The nodes of the DAG are operators, operands, and functions, while edges denote the relationship between the nodes (i.e., how the operands or data are fed into functions and operators). The fundamental components of a computational graph are the Node class and the Edge class (and WriteEdge). 
 
 Each node may represent a range of data or an operation in the formula, and each node must be a typed Primitive, while subclasses of Primitive include access, filter, aggregate, etc. Here is a list of primitives:
 - Access: it represents a range of data in the database, it can read from database (if its out-degree > 0) or write to database (if its in-degree > 0)
@@ -45,5 +45,6 @@ Evaluation of group primitives depends on Execution Algorithm
 ## Related Pull Requests
 
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/69
+
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/52
 
