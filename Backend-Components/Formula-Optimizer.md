@@ -65,6 +65,7 @@ Also see Limitation of CollectiveQueryPlan
 
 - Merging filters with overlapping ranges is not supported. For example, merging `FILTER(A1:A100, A1:A100 > 10)` and `FILTER(A51:A150, A51:A150 > 10)` is not supported. In the current implementation these filters would not be merged, but they can be merged in future implementations. See `cpp/include/optimization/query_optimizer.h`. Omitted test cases: `stress_filter_3.dot` and `stress_filter_4.dot` under `cpp/tests/optimization_evaluation/graph_data`.
 
+- Many test cases are not strong enough to identify hidden bugs: most nodes have only one child after optimization. See `cpp/tests/optimization/graph_data/*.dot`. 
 
 ## Related Pull Requests
 
