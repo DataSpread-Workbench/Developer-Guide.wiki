@@ -58,7 +58,7 @@ Evaluation of group primitives depends on Execution Algorithm. The `Evaluate` me
 
 - Binary transform evaluation with scalar operand has not been tested. For example, `A1:A100 + 1`. See `cpp/include/primitives/binary_transform.h`
 
-- In group filter evaluate, the intervals of data (interval of row span of data) will be continuous when the number of columns > 1. Parsing data might be optimized with Iterable class in util. See `cpp/include/primitives/group_filter.h` and `cpp/util/util.h`.
+- It might be possible to improve the design of the `Edge` class to reduce copying of data. See `Primitive:GetAllMergedData` in `cpp/include/graph/types.h` and `GroupAggregate::GetData` in `cpp/include/primitives/group_aggregate.h`, parsing data might be optimized with `Iterable` class in `cpp/include/util/util.h`.
 
 - In `Access::Evaluate`, results_ is read from sheet and overwritten by parent nodes; this might be improved by firstly flagging which intervals should be read from sheet and which read from parent nodes and then copying data. See `cpp/include/primitives/access.h`.
 
