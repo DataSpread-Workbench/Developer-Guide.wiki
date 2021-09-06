@@ -10,7 +10,7 @@ Each node may represent a range of data or an operation in the formula, and each
 - Access: it represents a range of data in the database, it can read from database (if its out-degree > 0) or write to database (if its in-degree > 0)
 - Transform: transform converts one or two lists of data into a new list of data; UnaryTransform only has one parameter (for example, SQRT); BinaryTransform takes two parameters, (for example, +, -, *, and /)
 - Aggregate: Aggregate applies an operation on a list of data (for example, SUM is an aggregate with + operation); GroupAggregate is the group primitive form of SingleAggregate
-- Filter: it applies a list of criteria on its parameters, and filters out rows that satisfies all criteria; GroupFilter is the group primitive form of SingleFilter
+- Filter: it applies a list of criteria to its parameters, and filters out rows that satisfies all criteria; GroupFilter is the group primitive form of SingleFilter
 - Extend: it is an abstract class, its subclasses are customized primitives
 - ExtendValue: a holder of a single scalar (could be a number or a string)
 
@@ -61,6 +61,8 @@ Evaluation of group primitives depends on Execution Algorithm. The `Evaluate` me
 - In group filter evaluate, the intervals of data (interval of row span of data) will be continuous when the number of columns > 1. Parsing data might be optimized with Iterable class in util. See `cpp/include/primitives/group_filter.h` and `cpp/util/util.h`.
 
 - In `Access::Evaluate`, results_ is read from sheet and overwritten by parent nodes; this might be improved by firstly flagging which intervals should be read from sheet and which read from parent nodes and then copying data. See `cpp/include/primitives/access.h`.
+
+- It might be possible to improve the design of the Edge class to reduce copying of data. See `cpp/include/graph/types.h`.
 
 ## Related Pull Requests
 
