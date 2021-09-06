@@ -62,7 +62,7 @@ Evaluation of group primitives depends on Execution Algorithm. The `Evaluate` me
 
 - In `Access::Evaluate`, results_ is read from sheet and overwritten by parent nodes; this might be improved by firstly flagging which intervals should be read from sheet and which read from parent nodes and then copying data. See `cpp/include/primitives/access.h`.
 
-- It might be possible to improve the design of the Edge class to reduce copying of data. See `cpp/include/graph/types.h`.
+- Many test cases are not strong enough to identify hidden bugs: most nodes have only one child after optimization. See `cpp/tests/optimization_evaluation/graph_data/*.dot`.
 
 ## Related Pull Requests
 
