@@ -1,17 +1,27 @@
 ![Dataspread logo](./Images/DataSpread-Logo.png)
 
-Dataspread Workbench is a _spreadsheet-database hybrid system_ empowering analysis and manipulation of databases in a spreadsheet way. Thus, Dataspread Workbench inherits the flexibility and ease-of-use of spreadsheets, as well as the scalability and power of databases. DataSpread is a multi-year project supported by the National Science Foundation via award number 1633755.
+Dataspread Workbench is a _spreadsheet-database hybrid system_ empowering analysis and manipulation of databases in a spreadsheet way. 
+With Dataspread Workbench, users can access various backend databases(e.g., MySQL, PostgreSQL, SQLite) as easily as opening a spreadsheet (e.g., Microsoft Excel, Google sheet) and perform data analysis and direct manipulation there.
+Dataspread Workbench inherits the flexibility and ease of use of spreadsheets, as well as the scalability and power of databases. DataSpread is a multi-year project supported by the National Science Foundation via award number 1633755.
 
 You can directly use Dataspread Workbench via our [cloud-hosted site][siteinfo] (available via Illinois VPN). 
 
 ### Motivation
-Spreadsheet software is the tool of choice for ad-hoc tabular data management with adoption by billions of users. However, spreadsheets are not scalable, unlike database systems. Dataspread Workbench is a system that **holistically unifies databases and spreadsheets** with the goal of interactively operating on large datasets.
+Spreadsheet software is the tool of choice for ad-hoc tabular data management with adoption by billions of users. 
+However, spreadsheets are not scalable, unlike database systems. 
+On the other hand, relational database systems offer significant power, expressivity, and efficiency over spreadsheet software for data management, while lacking in ease of use and ad-hoc analysis capabilities.
+Therefore, we propose to dress up relational databases with spreadsheets.
+<!-- Dataspread Workbench is a system that **holistically unifies databases and spreadsheets** with the goal of eliminating the gap between spreadsheets and databases. -->
 
-Dataspread Workbench retains all of the advantages of spreadsheets, including ease of use, ad-hoc analysis and visualization capabilities, and a schema-free nature, while also adding the expressiveness, scalability and collaboration abilities of traditional relational databases. Dataspread Workbench has a spreadsheet front-end and a regular relational database back-end.
+
+Dataspread Workbench provides a spreadsheet interface for users to access their backend databases.
+All of the advantages of spreadsheets, including ease of use, ad-hoc analysis and visualization capabilities, and a schema-free nature are retained in the spreadsheet interface.
+Meanwhile, users can benefit from the expressiveness, scalability and collaboration abilities that originated in their relational databases. 
+Dataspread Workbench empower analysis and manipulation of large scale data in a spreadsheet way which can be done by neither spreadsheet nor relational databases.
 
 ### Features
-
 Dataspread Workbench is a web-based spreadsheet tool, allowing users to access, manipulate and analyze their backend databases in a spreadsheet way.
+Dataspread Workbench also integrates spreadsheets and database systems holistically, and it would support operations in both spreadsheets and relational databases.
 
 With Dataspread Workbench, users can view their databases with **billions** of data in a spreadsheet which we call a _dataspread_.
 Like a book in traditional spreadsheet software, a _dataspread_ is associated with a collection of sheets.
