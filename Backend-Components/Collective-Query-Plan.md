@@ -1,10 +1,10 @@
 ## Introduction
 
-After users input formulae in the frontend, the formulae are parsed into a computational graph (CollectiveQueryPlan). The query plan is optimized and then evaluated.
+After users input formulae in the frontend, the formulae is decomposed into operators, operands, and functions. The formulae would eventually be parsed into a computational graph (CollectiveQueryPlan). The query plan is optimized and then evaluated.
 
 ## Description
 
-A computational graph is a DAG (in the current implementation). The fundamental components of a computational graph are the Node class and the Edge class (and WriteEdge). 
+A computational graph is a DAG (in the current implementation). The nodes of the DAG are operators, operands, and functions, while edges denote the relationship between the nodes (i.e., how the operands or data are fed into functions and operators). The fundamental components of a computational graph are the Node class and the Edge class (and WriteEdge). 
 
 Each node may represent a range of data or an operation in the formula, and each node must be a typed Primitive, while subclasses of Primitive include access, filter, aggregate, etc. Here is a list of primitives:
 - Access: it represents a range of data in the database, it can read from database (if its out-degree > 0) or write to database (if its in-degree > 0)
@@ -14,6 +14,8 @@ Each node may represent a range of data or an operation in the formula, and each
 - Extend: it is an abstract class, its subclasses are customized primitives
 - ExtendValue: a holder of a single scalar (could be a number or a string)
 
+All group primitives (`GroupFilter` and `GroupAggregate`) extend a `Grouper` class. The `Grouper` class is a special primitive that merges a set of single primitives; it resolves the merging process (during query optimization) and evaluation of the set of single primitives.
+
 All nodes in the graph are evaluated in topological order. Each Primitive has a `results_` field, which stores the evaluation result of the Primitive. 
 
 Edge connects nodes and may include additional information about inter-node relationship. Note that a Edge must be WriteEdge iff. the end node of the edge is an Access instance.
@@ -21,26 +23,48 @@ Edge connects nodes and may include additional information about inter-node rela
 Each Edge has a `offset_` field, which indicates which ranges of data in the `results_` field of in-node are fed into the out-node for evaluating out-node. For WriteEdge, a `write_offset_` field is used to indicate which ranges of data is written into the database. A StaticOffset is a holder of list of deterministic intervals, and they are determined before evaluation; a DynamicOffset also holds the same information, but the intervals are calculated during evaluation (typically during evaluation of in-node).
 
 ### File List
+```
+cpp/include/graph/collective_query_plan.h
+cpp/include/graph/dynamic_offset.h
+cpp/include/graph/dynamic_offset_provider.h
+cpp/include/graph/operations.h
+cpp/include/graph/static_offset.h
+cpp/include/graph/types.h
 
-cpp/include/primitives/*
-
-cpp/include/graph/*
-
+cpp/include/primitives/access.h
+cpp/include/primitives/basic_filter.h
+cpp/include/primitives/binary_transform.h
+cpp/include/primitives/extend.h
+cpp/include/primitives/extend_median.h
+cpp/include/primitives/extend_seq_concat.h
+cpp/include/primitives/extend_value.h
+cpp/include/primitives/group_aggregate.h
+cpp/include/primitives/group_filter.h
+cpp/include/primitives/grouper.h
+cpp/include/primitives/single_aggregate.h
+cpp/include/primitives/single_filter.h
+cpp/include/primitives/unary_transform.h
+```
 ### Dependencies
 
-Access primitives depend on Data Manager
+Access primitives depend on Data Manager. `Access::Evaluate` calls functions and methods in Data Manager to read or write data from/to the database.
 
-Evaluation of group primitives depends on Execution Algorithm
+Evaluation of group primitives depends on Execution Algorithm. The `Evaluate` method selects execution algorithm, feeds data to the algorithm, and calls algorithm's evaluation method.
 
 ## Limitation and Improvement
 
-- Cycle is not supported in the current system. For example, Access(A1:A10) = Access(A2:A11). This shall be a new functionality.
+- Cycle is not supported in the current system. For example, `B1:B1 = SUM(A1:A5),  A1:A1 = COS(A5:A5)` (see figure below for optimized graph). This shall be a new functionality. Omitted test cases are: `access_merge10.dot`, `access_merge11.dot`, and `access_merge6.dot` under `cpp/tests/optimization/graph_data`.
+![Example](./Images/collective_query_plan_limitation_cycle_example.png)
+
 - Binary transform evaluation with scalar operand has not been tested. For example, `A1:A100 + 1`. See `cpp/include/primitives/binary_transform.h`
+
 - In group filter evaluate, the intervals of data (interval of row span of data) will be continuous when the number of columns > 1. Parsing data might be optimized with Iterable class in util. See `cpp/include/primitives/group_filter.h` and `cpp/util/util.h`.
+
 - In `Access::Evaluate`, results_ is read from sheet and overwritten by parent nodes; this might be improved by firstly flagging which intervals should be read from sheet and which read from parent nodes and then copying data. See `cpp/include/primitives/access.h`.
 
 ## Related Pull Requests
 
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/69
+
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/52
 

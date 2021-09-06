@@ -1,15 +1,29 @@
 ## Introduction
 
-Swig connects the backend (c++ files under swig_inteface) with go (files under pkg/transfer) such that the functions and structures written in c++ can be used as functions in go (structures can also be used but the type must be implemented in the *transfer.swigcxx*). The Frontend sends requests to the Backend go code and go needs to call the functions in the c++, which handles the database. 
+Swig connects the backend (c++ files under swig_inteface) with go (files under pkg/transfer) such that the functions and structures written in c++ can be used in go (structures can also be used but the type must be implemented in the *transfer.swigcxx*). The Frontend sends requests to the Backend go code and go needs to call the functions in the c++, which handles the database. 
 
 ## Description
 
-~ 300 words
+*data_manager.h* contains functions that connect the backend data structures with the databases using the **SOCI** package. It contains functions to access information of the table, such as table names, table list, column names, data. It can also codify data in a cell with `SetData()`. Some of the functions implemented are `GetTable()`, `GetColumn()`, `GetData()`, etc. (All function names start with capitalized letter due to the fact that it is used as functions in go transfer package. Recall that only functions with capitalized name can be used in other packages.)
+
+*extend_instantiators.h* holds declarations of several functions that can be used in *swig_interface.cpp*. This folder currently has only two functions implemented: `CreateExtendMedian()` and `CreateNeweExtenSeqConcat()`. 
+
+*swig_interface.h* mainly responsible for node creation of formula input before evaluation with the database. It has function `InitAll()` that is used in `StartWebServer() (pkg/webserver/webserver.go)` to initialize operators in aggregation (and will end with `UnInitAll()`). Other functions such as `CreateAggregate()`, `CreateFilter()`, `CreateExtendInt()` will add node to the formula AST described in parser and decomposer. 
+
+CollectiveQueryPlan is also connected with go using SWIG but the functionality is talked under the CollectiveQueryPlan section. 
+
+All functions under files covered by swig_interface have ErrorHandler which will return both the corresponding data and the error message if there is any. The error message is exceptions thrown during the c++ code execution. Returns from those functions need to be carefully handled in go code (check `ErrorWrapperHandler()` under pkg/transfer/transfer.go)
 
 ### File List
 
-pkg/transfer
-cpp/include/swig_interface
+```
+cpp/include/swig_interface/data_manager_adapter.h
+cpp/include/swig_interface/extend_instantiators.h
+cpp/include/swig_interface/swig_interface.h
+cpp/include/util/error_handler.h
+pkg/transfer/transfer.go
+pkg/transfer/transfer.swigcxx
+```
 
 ### Dependencies
 
@@ -17,12 +31,17 @@ cpp/include/swig_interface
 
 transfer.go can directly use the code in files under the include list of transfer.swigcxx. And other go files need to import the transfer package regularly as if the code was written under transfer.go (same rules apply to golang also apply to the code written in c++ files under include list of transfer.swigcxx. E.g. Capitalized function name, etc.)
 
-The function in transfer.go (includes those in the swig_interface folder and collective query plan) is used in *routes.go* under *pkg/routes* and *formulaschedular.go* under *formulaschedular*.
+The function in transfer.go (includes those in the swig_interface folder and collective query plan) is used in *routes.go* under *pkg/routes* and *formulascheduler.go* under *formulascheduler*.
 
 ## Limitation and Improvement
 
-Detailed descriptions for each limitation and possible improvement. Use examples to illustrate when possible.
+Currently not report for files under swig_interface
+
+ErrorHandler:
+1. Memory created by New::primitive might not be correctly deleted after the program ends with ErrorWrapper
+2. Because SWIG will self create types from c++ code, type comparison currently uses if/else if instead of switch for cases.
+3. User has to manually change the type of returns from *pkg/transfer/transfer.go/ErrorWrapperHandler()* into desired type.
 
 ## Related Pull Requests
 
-List all the pull requests related to the current component.
+[Pull Request #70 ErrorHandling](https://github.com/DataSpread-Workbench/DataspreadBackend/pull/70)
