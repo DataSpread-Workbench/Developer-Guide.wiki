@@ -58,7 +58,7 @@ Evaluation of group primitives depends on Execution Algorithm. The `Evaluate` me
 
 - Binary transform evaluation with scalar operand has not been tested. For example, `A1:A100 + 1`. See `cpp/include/primitives/binary_transform.h`
 
-- It might be possible to improve the design of the `Edge` class to reduce copying of data. See `Primitive:GetAllMergedData` in `cpp/include/graph/types.h` and `GroupAggregate::GetData` in `cpp/include/primitives/group_aggregate.h`, parsing data might be optimized with `Iterable` class in `cpp/include/util/util.h`.
+- Performance might be improved by reducing copying input data when evaluating each node. See `Primitive:GetAllMergedData` in `cpp/include/graph/types.h` and `GroupAggregate::GetData` in `cpp/include/primitives/group_aggregate.h`. Both of these functions copy input data, which might be avoided by using the `Iterable` class in `cpp/include/util/util.h`.
 
 - In `Access::Evaluate`, results_ is read from sheet and overwritten by parent nodes; this might be improved by firstly flagging which intervals should be read from sheet and which read from parent nodes and then copying data. See `cpp/include/primitives/access.h`.
 
