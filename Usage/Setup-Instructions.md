@@ -1,8 +1,10 @@
 
 
 This setup instruction is intended to:
-1. Assist developers in deploying front-end and back-end development environments.
-2. Deploy DataSpread using docker to begin experiencing its features immediately.
+1. Deploy DataSpread-Workbench using docker to begin experiencing its features immediately.
+2. Assist developers in deploying front-end and back-end development environments.
+3. Locally deploy DataSpread-Workbench using the terminal to begin experiencing its features.
+
 
 Please note that the operating system used in this guide is **Ubuntu 20.04 LTS**.
    
@@ -152,11 +154,12 @@ $ sudo apt-get install swig
 Navigate to the backend folder and run the `build.sh`
 ```bash
 $ cd DataspreadBackend
+$ ./init.sh
 $ ./build.sh
 ```
 If all goes well, you should see `Run with LD_LIBRARY_PATH=cpp/cmake-build-debug/lib . /dataspreadbackend`
 
-Navigate to `cpp/camke-build-debug/lib` and enter `pwd` to get the absolute address of libraries. Set the environment variable `SOCI_BACKENDS_PATH` and `LD_LIBRARY_PATH` with this address.
+Navigate to `cpp/cmake-build-debug/lib` and enter `pwd` to get the absolute address of libraries. Set the environment variable `SOCI_BACKENDS_PATH` and `LD_LIBRARY_PATH` with this address.
 
 ```bash
 $ export SOCI_BACKENDS_PATH=<path_to_lib>
@@ -164,7 +167,7 @@ $ export LD_LIBRARY_PATH=<path_to_lib>
 ```
 To start the backend server, run `./dataspreadbackend` inside the DataspreadBackend directory. It listens on port 8081. Stop it with Ctrl-C.
 
-### Setup database for tests
+### Setup databases
 ```bash
 $ sudo apt-get install mysql-server
 ```
@@ -190,6 +193,8 @@ mysql> alter user 'dataspread-user-1'@'%' password expire never;
 mysql> flush privileges;
 mysql> quit
 ```
+
+Then type this command to restart the mysql service `sudo service mysql restart`.
 
 Next, run the following commands to install postgresql
 
@@ -263,3 +268,6 @@ $ make tests
 $ cd ../..
 $ ./cpp/cmake-build-debug/tests/tests
 ```
+
+# Locally deploying 
+
