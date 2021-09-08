@@ -68,5 +68,11 @@ After you've added a dataspread, you're ready to create a sheet.
 
 After successfully creating your first sheet in our system, we'll begin exploring the features available.
 
+## Functionality
+
+TODO: create suitable table to demostrate available functionality
+
+
+
 
 

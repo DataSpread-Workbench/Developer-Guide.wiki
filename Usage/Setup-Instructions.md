@@ -157,7 +157,7 @@ $ cd DataspreadBackend
 $ ./init.sh
 $ ./build.sh
 ```
-If all goes well, you should see `Run with LD_LIBRARY_PATH=cpp/cmake-build-debug/lib . /dataspreadbackend`
+If all goes well, you should see `Run with LD_LIBRARY_PATH=cpp/cmake-build-debug/lib ./dataspreadbackend`
 
 Navigate to `cpp/cmake-build-debug/lib` and enter `pwd` to get the absolute address of libraries. Set the environment variable `SOCI_BACKENDS_PATH` and `LD_LIBRARY_PATH` with this address.
 
@@ -270,4 +270,21 @@ $ ./cpp/cmake-build-debug/tests/tests
 ```
 
 # Locally deploying 
+
+Open two terminal windows, navigate to DataSpreadBackend and DataSpreadFrontend, and run the following commands.
+```bash
+# backend
+$ cd DataSpreadBackend
+$ ./init.sh # if you did not run this command previously
+$ ./build.sh # if you did not run this command previously
+$ ./dataspreadbackend
+```
+```bash
+# frontend 
+$ cd DataSpreadFrontend
+$ npm install
+$ npm start
+```
+A web page with access to localhost:3000 will open shortly, allowing you to experience the functionally of DataSpread-Workbench.
+
 
