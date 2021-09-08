@@ -39,9 +39,10 @@ Currently not report for files under swig_interface
 
 ErrorHandler:
 1. Memory created by New::primitive might not be correctly deleted after the program ends with ErrorWrapper
-2. Because SWIG will self create types from c++ code, type comparison currently uses if/else if instead of switch for cases.
+2. Because SWIG will self create types from c++ code, type comparison currently uses if/else if instead of switch for cases. (`ErrorWrapperHandler` under *transfer.go*)
 3. User has to manually change the type of returns from *pkg/transfer/transfer.go/ErrorWrapperHandler()* into desired type.
-4. Error Handler has not connected to the frontend. It only prints in the terminal
+4. `getData()` and `setData()` can only locate one cell at a time, changing the data structure sent between c++ and go might improve the performance.
+5. Error Handler has not connected to the frontend. It only prints in the terminal
 
 ## Related Pull Requests
 
