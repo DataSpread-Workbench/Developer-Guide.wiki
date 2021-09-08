@@ -1,8 +1,8 @@
 ## Introduction
-This component is the core module of our spreadsheet
+This component is the core module of our data spreadsheet. 
 
 ## Description
-Javascript based web spreadsheet. Table (rows and columns) are rendered by using "canvas" element (2D graphics). More detail is covered in its origin github repo.  
+Javascript based web spreadsheet. Table (rows and columns) are rendered by "canvas" element (2D graphics). More details are covered in its origin github repo.  
 
 ### File List
 src/x-spreadsheet/*
