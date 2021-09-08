@@ -22,7 +22,7 @@ pkg/decomposer
 The current decomposer and parser (and transfer) are under go files, which will need to transfer to the c++ end to improve the performance\
 Documentation needed for parser and decomposer\
 Basic test needed for parser and decomposer\
-Only a few of the functions are supported in the spreadsheet (see link[https://docs.google.com/spreadsheets/d/14Falpjuy3rH2u-2DkVqmY6Js0sYqdnMpMH0jQ1V85jE/edit?usp=sharing] for all the formula supported by the dataspread)\
+Only a few of the functions are supported in the spreadsheet (see [link](https://docs.google.com/spreadsheets/d/14Falpjuy3rH2u-2DkVqmY6Js0sYqdnMpMH0jQ1V85jE/edit?usp=sharing) for all the formulas supported by the dataspread)\
 
 ## Related Pull Requests
 
