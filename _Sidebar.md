@@ -6,8 +6,8 @@
 5. Frontend(JS, Go) Components(Zhenyu)
     1. [Credential Manager(Zhenyu)](Credential-Manager)
     2. [X-Spreadsheet Core Module](X-spreadsheet-Module)
-    3. Router method
-    4. SWIG interface
+    3. [Frontend-AddSheetPage](Frontend-AddSheetPage)
+    4. [Frontend Index](Frontend-Index)
 7. Backend Components
     1. [Formula Scheduler(?)](Formula-Scheduler)
     2. [Parser and Decomposer(James)](Parser-and-Decomposer)
