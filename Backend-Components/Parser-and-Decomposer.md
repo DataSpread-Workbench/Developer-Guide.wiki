@@ -1,6 +1,6 @@
 ## Introduction
 
-Parser and Decomposer will accept the user input formula and parse it into a Tree-like graph for later evaluation in Collective Query Plan. Decomposer is used to initialize the formula supported in the replacement.txt and compare those with the user input. Parser parses the formula into an AST with the proper execution order. 
+Parser and Decomposer are used to parse the formula string into function nodes. Parser and Decomposer will accept the user input formula and parse it into a Tree-like graph for later evaluation in Collective Query Plan. Decomposer is used to initialize the formula supported in the replacement.txt and compare those with the user input. Parser parses the formula into an AST with the proper execution order. 
 
 ## Description
 
@@ -21,7 +21,8 @@ pkg/decomposer
 
 The current decomposer and parser (and transfer) are under go files, which will need to transfer to the c++ end to improve the performance\
 Documentation needed for parser and decomposer\
-Basic test needed for parser and decomposer
+Basic test needed for parser and decomposer\
+Only a few of the functions are supported in the spreadsheet (see link[https://docs.google.com/spreadsheets/d/14Falpjuy3rH2u-2DkVqmY6Js0sYqdnMpMH0jQ1V85jE/edit?usp=sharing] for all the formula supported by the dataspread)\
 
 ## Related Pull Requests
 
