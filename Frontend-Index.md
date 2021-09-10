@@ -1,11 +1,11 @@
 ## Introduction
-Index Page
+This is the first page of our frontend. Currently, a list of dataspread is shown in this page. 
 
 ## Description
-Index page
+N.A
 
 ### File List
-src/App.js
+src/App.js  
 src/components/App/*
 
 ### Dependencies
