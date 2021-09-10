@@ -1,6 +1,6 @@
 ## Introduction
 JWT token based authentication (persistent state).  
-This part on Golang-end creates a JWT token upon a valid login, and this token will be sent to the Frontend. The frontend keeps received token and carries it on each http request and on Websocket initialization. 
+This part on Golang-end creates a JWT token upon a valid login, and this token will be sent to the Frontend. The frontend keeps received token and carries it on each http request and on Websocket initialization. The backend validates JWT token from the frontend to authenticate user. 
 
 ## Description
 - Golang-end function **CreateToken** creates a token using ACCESS_SECRET variable and key.
