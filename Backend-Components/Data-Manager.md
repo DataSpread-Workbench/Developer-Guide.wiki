@@ -1,7 +1,7 @@
 
 ## Introduction
 
-Data Manager uses different data models to store data from databases. Data models used to store data are the Row-Oriented Model, Column-Oriented Model, and Row-Column-Value Model for strong data. And Formula is stored in Special BTree. All different data models are oriented around *sheet.h*.
+Data Manager uses different data models to store and manage data in a dataspread. Data models used to store data are the Row-Oriented Model, Column-Oriented Model, and Row-Column-Value Model for strong data. And Formula is stored in Special BTree. All different data models are oriented around *sheet.h*.
 
 ## Description
 
@@ -50,8 +50,6 @@ cpp/include/data_manager
 ## Limitation and Improvement
 
 (From Pull Request)\
-No unit tests for new functionality.\
-This work is not connected with the evaluation system at all. Access nodes still interact with a JsonDummyDataManager.\
 If row IDs or column names are changed by any other system than our own, existing Sheets will have no way of being updated. That is, things will break if someone adds or removes a row unless they do it through our system.\
 Database data is queried through individual row IDs.\
 Data models are not automatically created, destroyed, or expanded. The exception is the DatabaseDataModel, which has a special interface for inserting rows inside or outside of it.\
