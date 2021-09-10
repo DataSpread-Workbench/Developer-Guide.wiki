@@ -14,15 +14,15 @@ This part on Golang-end creates a JWT token upon a valid login, and this token w
 - More about JWT token: https://jwt.io/
 
 ### File List
-golang:utils/utils.go
-frontend:src/utils/api/index.ts
-frontend:src/components/LoginPage.jsx
+golang:utils/utils.go  
+frontend:src/utils/api/index.ts  
+frontend:src/components/LoginPage.jsx  
 
 ### Dependencies
-github.com/vladimiroff/jwt-go/v3
+github.com/vladimiroff/jwt-go/v3  
 
 ## Limitation and Improvement
-1. Do we need to encrypt token since payload part is plaintext
+1. Do we need to encrypt token since payload part is plaintext  
 
 ## Related Pull Requests
 
