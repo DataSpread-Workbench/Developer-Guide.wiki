@@ -1,8 +1,11 @@
 ## Introduction
-JWT token based authentication (persistent state). This part on Golang-end creates a JWT token upon a valid login, and this token will be sent to the Frontend. The frontend keeps received token and carries it on each http request and on Websocket initialization. 
+JWT token based authentication (persistent state).  
+This part on Golang-end creates a JWT token upon a valid login, and this token will be sent to the Frontend. The frontend keeps received token and carries it on each http request and on Websocket initialization. 
 
 ## Description
-- Golang-end function **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**. 
+- Golang-end function **CreateToken** creates a token using ACCESS_SECRET variable and key.
+- In **Login** function, a valid login will send token and its expiration timestamp to the frontend.
+- **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**. 
 - **ExtractToken** reads token from HTTP header
 - **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
 - ACCESS_SECRET environment variable should be configured for the token creation. e.g. export ACCESS_SECRET=12345678901234567890
