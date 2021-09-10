@@ -10,20 +10,25 @@ Swig connects the backend (c++ files under swig_inteface) with go (files under p
 
 *swig_interface.h* mainly responsible for node creation of formula input before evaluation with the database. It has function `InitAll()` that is used in `StartWebServer() (pkg/webserver/webserver.go)` to initialize operators in aggregation (and will end with `UnInitAll()`). Other functions such as `CreateAggregate()`, `CreateFilter()`, `CreateExtendInt()` will add node to the formula AST described in parser and decomposer. 
 
-CollectiveQueryPlan is also connected with go using SWIG but the functionality is talked under the CollectiveQueryPlan section. 
+
 
 All functions under files covered by swig_interface have ErrorHandler which will return both the corresponding data and the error message if there is any. The error message is exceptions thrown during the c++ code execution. Returns from those functions need to be carefully handled in go code (check `ErrorWrapperHandler()` under pkg/transfer/transfer.go)
 
 ### File List
+```
+cpp/include/swig_interface
+├── extend_instantiators.h
+└── swig_interface.h
 
+cpp/include/util
+├── error_handler.h
+└── exceptions.h
+
+pkg/transfer
+├── transfer.go
+└── transfer.swigcxx
 ```
-cpp/include/swig_interface/data_manager_adapter.h
-cpp/include/swig_interface/extend_instantiators.h
-cpp/include/swig_interface/swig_interface.h
-cpp/include/util/error_handler.h
-pkg/transfer/transfer.go
-pkg/transfer/transfer.swigcxx
-```
+(cpp/include/graph/collective_query_plan.h is also included for go code to call evaluate function. CollectiveQueryPlan is talked in a separate section.)
 
 ### Dependencies
 
