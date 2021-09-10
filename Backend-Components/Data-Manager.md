@@ -49,9 +49,9 @@ cpp/include/data_manager
 
 ## Limitation and Improvement
 
-(From Pull Request)\
-If row IDs or column names are changed by any other system than our own, existing Sheets will have no way of being updated. That is, things will break if someone adds or removes a row unless they do it through our system. (?)\
-Database data is queried through individual row IDs. (?)\
+The dataspread will read data and save schema into SQLite
+If row IDs or column names are changed by any other system than our own, existing Sheets will have no way of being updated. That is, things will break if someone adds or removes a row unless they do it through our system. \
+Database data is queried through individual row IDs.\
 Data models are not automatically created, destroyed, or expanded. The exception is the DatabaseDataModel, which has a special interface for inserting rows inside or outside of it.\
 Prepared statements for all database transactions are not cached. That is, every call to the data manager that needs to interact with the database will prepare a new statement.\
 In ROM, rows are stored in the DynamicArray as pointers to vectors, so data access has poor spatial locality. Likewise for COM.\
