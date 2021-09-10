@@ -1,5 +1,5 @@
 ## Introduction
-This is the component modal window for adding new sheets to the spreadsheet
+
 
 ## Description
 - N/A
