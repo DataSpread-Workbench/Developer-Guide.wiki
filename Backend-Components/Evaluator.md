@@ -58,14 +58,14 @@ It is used when all the filter criteria are range criteria (i.e., each criterion
 ### File List
 
 * [cpp/include/evaluation/algorithm/aggregate_algorithm.h][aggregate_algorithm]
-* cpp/include/evaluation/algorithm/algorithm.h
-cpp/include/evaluation/algorithm/brute_force_aggregate.h
-cpp/include/evaluation/algorithm/brute_force_filter.h
-cpp/include/evaluation/algorithm/filter_algorithm.h
-cpp/include/evaluation/algorithm/running_total_aggregate.h
-cpp/include/evaluation/algorithm/sorted_by_hash_filter.h
-cpp/include/evaluation/algorithm/sorted_filter.h
-cpp/include/evaluation/algorithm/union_find_aggregate.h
+* [cpp/include/evaluation/algorithm/algorithm.h][algorithm]
+* [cpp/include/evaluation/algorithm/brute_force_aggregate.h][brute_force_aggregate]
+* [cpp/include/evaluation/algorithm/brute_force_filter.h][brute_force_filter]
+* [cpp/include/evaluation/algorithm/filter_algorithm.h][filter_algorithm]
+* [cpp/include/evaluation/algorithm/running_total_aggregate.h][running_total_aggregate]
+* [cpp/include/evaluation/algorithm/sorted_by_hash_filter.h][sorted_by_hash_filter]
+* [cpp/include/evaluation/algorithm/sorted_filter.h][sorted_filter]
+* [cpp/include/evaluation/algorithm/union_find_aggregate.h][union_find_aggregate]
 
 ### Dependencies
 
@@ -111,3 +111,11 @@ https://github.com/DataSpread-Workbench/DataspreadBackend/pull/53
 
 [siteinfo]: http://www.dataspread.io:3002/
 [aggregate_algorithm]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/aggregate_algorithm.h
+[algorithm]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/algorithm.h
+[brute_force_aggregate]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/brute_force_aggregate.h
+[brute_force_filter]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/brute_force_filter.h
+[filter_algorithm]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/filter_algorithm.h
+[running_total_aggregate]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/running_total_aggregate.h
+[sorted_by_hash_filter]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/sorted_by_hash_filter.h
+[sorted_filter]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/sorted_filter.h
+[union_find_aggregate]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/union_find_aggregate.h
