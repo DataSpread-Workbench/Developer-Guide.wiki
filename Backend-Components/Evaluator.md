@@ -57,8 +57,8 @@ It is used when all the filter criteria are range criteria (i.e., each criterion
 
 ### File List
 
-[cpp/include/evaluation/algorithm/aggregate_algorithm.h][aggregate_algorithm]
-cpp/include/evaluation/algorithm/algorithm.h
+* [cpp/include/evaluation/algorithm/aggregate_algorithm.h][aggregate_algorithm]
+* cpp/include/evaluation/algorithm/algorithm.h
 cpp/include/evaluation/algorithm/brute_force_aggregate.h
 cpp/include/evaluation/algorithm/brute_force_filter.h
 cpp/include/evaluation/algorithm/filter_algorithm.h
