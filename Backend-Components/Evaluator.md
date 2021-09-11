@@ -21,8 +21,8 @@ Below is a map between a list of concepts(they are classes or important function
 * **SortedFilter** ( [cpp/include/evaluation/algorithm/sorted_filter.h][sorted_filter])
 
 
-### Concepts and Workflows
- 
+### Concepts and Detailed Description
+
 **Evaluator** consists of a set of **Algorithm**s.
 Each **Algorithm** defines the format of its input data, the implementation of the evaluation algorithm, and the cost model.
 
