@@ -5,8 +5,8 @@ This is the first page of our frontend. Currently, a list of dataspread is shown
 N.A
 
 ### File List
-src/App.js  
-src/components/App/*
+frontend:src/App.js  
+frontend:src/components/App/*
 
 ### Dependencies
 
