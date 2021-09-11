@@ -27,13 +27,13 @@ You will be taken to the dataspreads manager after logging in. At first, there a
 
 ![dataspread_manager](./Images/dataspread_manager.png)
 
-## Add Credentials and Database
+# Add Credentials and Database (Deploy by Docker)
 
 By clicking on the green button in the bottom right corner, you'll see a interface where you can add credentials. Before you can click Next, you must enter some required information.
 
 ![select_credentials](./Images/select_credentials.png)
 
-Enter the provided information shown below:
+Enter the provided information shown below if you locally deploy dataSpread-Workbench by Docker:
 
 ```C++
 Database type: mysql
@@ -53,6 +53,20 @@ After you've selected the newly created credential and clicked Next, you can add
 
 Now, name your first dataspread appropriately and begin exploring!
 
+# Add Credentials and Database (Deploy for development)
+
+If you follow the instructions for deploying a development environment of DataSpread-Workbench, enter the following information:
+
+```C++
+Database type: mysql
+SQL Host: localhost
+SQL Port: 3306
+SQL Username: dataspread-user-1
+SQL Password: dataspread-pass-1
+```
+
+You then should select credential `dataspread-user-1@localhost:3306` and select database `dataspread_local` to add new dataspread.
+
 # Spreadsheet Basics
 For basic spreadsheet concepts and operations, please refer to the [Google Sheets User Guide](https://zapier.com/learn/google-sheets/google-sheets-tutorial/). DataSpread Workbench provides most of the functionality of Google Sheets and has a similar interface.
 
@@ -70,9 +84,85 @@ After successfully creating your first sheet in our system, we'll begin explorin
 
 ## Functionality
 
-TODO: create suitable table to demostrate available functionality
+Following that, this session will demonstrate the current capabilities of our system. 
+
+In the upper left-hand corner of the page, you'll notice a functionality bar organized into seven categories, as illustrated below.
+
+![dataspread_menu](./Images/dataspread_table.png)
+
+The following tree summarizes the functionality classified into each category:
+
+```markdown
+functionality Bar
+├── File
+│   ├── New
+│   ├── Open
+│   ├── Print
+│   └── Download as
+│       ├── CSV
+│       └── PDF
+├── Edit
+│   ├── Copy
+│   ├── Cut
+│   ├── Undo
+│   ├── Redo
+│   ├── Delete Row X
+│   └── Delete Column Y
+├── View
+│   ├── Zoom
+│   └── Formula Bar
+├── Insert
+│   ├── Free-form Row
+│   ├── Data Column
+│   ├── Derived Column
+│   └── Formula
+├── Format
+│   ├── Bold
+│   ├── Italic
+│   ├── Underline
+│   ├── Strikethrough
+│   ├── Font Size
+│   ├── Toggle Text Wrap
+│   ├── Text Align
+│   └── Vertical Align
+├── Data
+│   ├── Sort by Column X ascending
+│   ├── Sort by Column X descending
+└── Session
+    ├── Close
+    └── Log out
+```
+
+### File
+
+1. New: See Limitation
+2. Open: See Limitation
+3. Print: Print the current page as pdf (?)
+4. Download as: When downloading as a csv, a window will pop up as shown below. When downloaded as a pdf, the function is the same as Print (?)
+    ![download_as_csv](./Images/download_as_csv.png)
 
 
 
 
 
+
+
+
+This is a table used to keep track of student grades. Each row of the table corresponds to a student and is represented by a tuple of five elements. The information in the table is organized as follows.
+
+```markdown
+Column A: Student's netid
+Column B: Student's name
+Column C: The student's grade of the first assignment
+Column D: The student's grade of the second assignment
+Column E: The student's grade of the machine project 
+```
+
+
+![demo_table](./Images/demo_table.png)
+
+
+
+
+
+# Limitation
