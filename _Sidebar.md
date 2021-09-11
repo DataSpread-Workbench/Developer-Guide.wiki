@@ -13,7 +13,7 @@
     2. [Parser and Decomposer(James)](Parser-and-Decomposer)
     3. [Collective Query Plan(Yunqian)](Collective-Query-Plan)
         1. [Operator(Kunping)](Operator)
-        2. [Group Primitives](Group-Primitives)
+        2. [Group Primitives(Yunqian)](Group-Primitives)
     4. [Formula Optimizer(Yunqian)](Formula-Optimizer)
     5. [Evaluator(Yu)](Evaluator)
     6. [Data Manager(James)](Data-Manager)
