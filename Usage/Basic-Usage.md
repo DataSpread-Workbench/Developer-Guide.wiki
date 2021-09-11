@@ -6,10 +6,9 @@ To access deployments followed by the development setup guide, see the section `
 
 ## Table of Contents
 1. [Login](#Login)
-2. [Add Credentials and Database (Deploy by Docker)](#Add-Credentials-and-Database-(Deploy-by-Docker))
-3. [Add Credentials and Database (Deploy for development)](#Add-Credentials-and-Database-(Deploy-for-development))
-4. [Spreadsheet Basics](#Spreadsheet-Basics)
-5. [Limitation](#Limitation)
+2. [Add Credentials and Database](#Add-Credentials-and-Database)
+3. [Spreadsheet Basics](#Spreadsheet-Basics)
+4. [Limitation](#Limitation)
 
 # Login 
 
@@ -27,7 +26,8 @@ You will be taken to the dataspreads manager after logging in. At first, there a
 
 ![dataspread_manager](./Images/dataspread_manager.png)
 
-# Add Credentials and Database (Deploy by Docker)
+# Add Credentials and Database
+## Add Credentials and Database (deploy by docker)
 
 By clicking on the green button in the bottom right corner, you'll see a interface where you can add credentials. Before you can click Next, you must enter some required information.
 
@@ -53,7 +53,7 @@ After you've selected the newly created credential and clicked Next, you can add
 
 Now, name your first dataspread appropriately and begin exploring!
 
-# Add Credentials and Database (Deploy for development)
+## Add Credentials and Database (deploy for development)
 
 If you follow the instructions for deploying a development environment of DataSpread-Workbench, enter the following information:
 
