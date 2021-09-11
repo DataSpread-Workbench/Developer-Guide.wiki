@@ -2,14 +2,14 @@ Here we describe commonly used functionality in DataSpread Workbench and how to 
 
 To access docker-based local deployments, navigate to `localhost:3002` in your browser.
 
+To access deployments followed by the development setup guide, see the section `Locally deploying` in the setup instruction.
+
 ## Table of Contents
 1. [Login](#Login)
-2. [Spreadsheet Basics](#Spreadsheet-Basics)
-3. [Book Management](#Book-Management)
-4. [Data Operations](#Data-Operations)
-5. [User Management](#User-Management)
-
-
+2. [Add Credentials and Database (Deploy by Docker)](#Add-Credentials-and-Database-(Deploy-by-Docker))
+3. [Add Credentials and Database (Deploy for development)](#Add-Credentials-and-Database-(Deploy-for-development))
+4. [Spreadsheet Basics](#Spreadsheet-Basics)
+5. [Limitation](#Limitation)
 
 # Login 
 
