@@ -88,7 +88,7 @@ Following that, this session will demonstrate the current capabilities of our sy
 
 In the upper left-hand corner of the page, you'll notice a functionality bar organized into seven categories, as illustrated below.
 
-![dataspread_menu](./Images/dataspread_table.png)
+![dataspread_menu](./Images/dataspread_menu.png)
 
 The following tree summarizes the functionality classified into each category:
 
@@ -139,10 +139,37 @@ functionality Bar
 2. Open: See Limitation
 3. Print: Print the current page as pdf (?)
 4. Download as: When downloading as a csv, a window will pop up as shown below. When downloaded as a pdf, the function is the same as Print (?)
+
     ![download_as_csv](./Images/download_as_csv.png)
 
+### Edit
 
+1. Copy: Copy the currently selected cell. You then can paste the copied cell by Ctrl-V.
+2. Cut: See Limitation
+3. Undo: Withdraws the most recent operation.
+4. Redo: Re-run the most recently withdrawn operation.
+5. Delete Row X: Remove the Xth row from the table. The X indicates the number of rows of the cell that the cursor has selected.
+6. Delete Column Y: Remove the Yth row from the table. The Y indicates the number of columns of the cell that the cursor has selected.
 
+### View
+
+1. Zoom: Zoom in or out to display the entire sheet. The current options are 50%, 75%, 90%, 100% (original size), 125%, 150%, and 200%. The following graphs illustrate the effect of a 50%, 100%, and 200%, respectively.
+
+Zoom out 50%:
+
+![zoom_50](./Images/zoom_50.png)
+
+Original 100%:
+
+![zoom_100](./Images/zoom_100.png)
+
+Zoom in 200%:
+
+![zoom_200](./Images/zoom_200.png)
+
+2. Formula Bar: By checking this box, the formula bar will be displayed, as shown in the red box below.
+
+![formula_bar](./Images/formula_bar.png)
 
 
 
