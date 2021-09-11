@@ -1,12 +1,12 @@
 ## Introduction
-AddSheet modal form
+This is the component modal window for adding new sheets to the spreadsheet
 
 ## Description
 This modal is used to add a new sheet in a spreadsheet.
 
 ### File List
-src/components/AddSheetPage/*
-src/components/FormPopup/forms/AddSheetForm/*
+frontend:src/components/AddSheetPage/*  
+frontend:src/components/FormPopup/forms/AddSheetForm/*  
 
 ### Dependencies
 
