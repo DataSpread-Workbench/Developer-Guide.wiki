@@ -3,6 +3,7 @@
 2. [Setup Instructions(Kunping)](Setup-Instructions)
 3. [User Guide(Kunping)](Basic-Usage)
 4. [System Architecture(Yu)](System-Architecture)
+4. [ Overview of Repo(Yu)](Overview-of-Repo)
 5. Frontend(JS, Go) Components
     1. [Credential Manager](Credential-Manager)
     2. [X-Spreadsheet Core Module](X-spreadsheet-Module)
