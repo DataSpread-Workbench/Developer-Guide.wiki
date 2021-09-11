@@ -122,7 +122,6 @@ And **Algorithm** do the job of computation.
 
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/53
 
-[cloud-hosted site][siteinfo]
 
 [siteinfo]: http://www.dataspread.io:3002/
 [aggregate_algorithm]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/aggregate_algorithm.h
