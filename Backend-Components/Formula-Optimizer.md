@@ -41,7 +41,7 @@ This method does the following things:
 
 ### File List
 
-[`cpp/include/optimization/query_optimizer.h`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/optimization/query_optimizer.h)
+- [`cpp/include/optimization/query_optimizer.h`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/optimization/query_optimizer.h)
 
 ### Dependencies
 
