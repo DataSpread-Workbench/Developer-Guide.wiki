@@ -8,6 +8,9 @@ While [**CollectiveQueryPlan**](Collective-Query-Plan) focuses on handling the m
 
 ## Description
 
+### Notation
+**NOTATION**
+
 **Evaluator** consists of a set of **Algorithm**s(``cpp/include/evaluation/algorithm/algorithm.h``).
 Each **Algorithm** defines the format of its input data, the implementation of the evaluation algorithm, and the cost model.
 
