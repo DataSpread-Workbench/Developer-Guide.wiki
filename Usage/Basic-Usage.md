@@ -1,4 +1,4 @@
-Here we describe commonly used functionality in DataSpread Workbench and how to use them. Not all features may be supported by the latest release. 
+Here we describe commonly used functionality in DataSpread Workbench and how to use them. Currently, our current system is still in development. See the Limitation session for more information.
 
 To access docker-based local deployments, navigate to `localhost:3002` in your browser.
 
