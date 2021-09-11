@@ -1,14 +1,14 @@
-# Introduction
+## Introduction
 
 This page is used to explain some detailed implementation of `GroupAggregate` and `GroupFilter`.
 
-# `GroupAggregate`
+## `GroupAggregate`
 
 Each `GroupAggregate` is bound with a single operator (which means, the `SingleAggregate` nodes that constitute the `GroupAggregate` have the same operator). The operator might have inverse (for example, `-` is the inverse of `+`) and it might be relation-like. Judging from the type of the operator, there might be different algorithms that can accelerate the evaluation of `GroupAggregate`. These algorithms are described in [the Evaluator Page](Evaluator).
 
 When evaluating a `GroupAggregate`, we check the type of the operator and create a list of available algorithms. We then estimate the time consumption of these algorithms and select the best one. Finally, we run the optimal algorithm.
 
-# `GroupFilter`
+## `GroupFilter`
 
 Like `GroupAggregate`, we have different types of filters and different algorithms that might accelerate the evaluation. 
 
