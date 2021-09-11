@@ -57,7 +57,6 @@ It is used when all the filter criteria are range criteria (i.e., each criterion
 
 ### File List
 
-```
 [cpp/include/evaluation/algorithm/aggregate_algorithm.h][aggregate_algorithm]
 cpp/include/evaluation/algorithm/algorithm.h
 cpp/include/evaluation/algorithm/brute_force_aggregate.h
@@ -67,7 +66,6 @@ cpp/include/evaluation/algorithm/running_total_aggregate.h
 cpp/include/evaluation/algorithm/sorted_by_hash_filter.h
 cpp/include/evaluation/algorithm/sorted_filter.h
 cpp/include/evaluation/algorithm/union_find_aggregate.h
-```
 
 ### Dependencies
 
@@ -109,5 +107,7 @@ And **Algorithm** do the job of computation.
 
 https://github.com/DataSpread-Workbench/DataspreadBackend/pull/53
 
+[cloud-hosted site][siteinfo]
 
+[siteinfo]: http://www.dataspread.io:3002/
 [aggregate_algorithm]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation/algorithm/aggregate_algorithm.h
