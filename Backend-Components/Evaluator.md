@@ -8,13 +8,22 @@ While [**CollectiveQueryPlan**](Collective-Query-Plan) focuses on handling the m
 
 ## Description
 
-### Notation
-**NOTATION**
+### Notation Map
+Below is a map between a list of concepts(they are classes or important functions) we will introduce and their location in the system.
+* **Algorithm** ( [cpp/include/evaluation/algorithm/algorithm.h][algorithm])
+* **FilterAlgorithm** ( [cpp/include/evaluation/algorithm/filter_algorithm.h][filter_algorithm])
+* **AggregateAlgorithm** ( [cpp/include/evaluation/algorithm/aggregate_algorithm.h][aggregate_algorithm])
+* **BruteForceAggregate** ( [cpp/include/evaluation/algorithm/brute_force_aggregate.h][brute_force_aggregate])
+* **RunningTotalAggregate** ( [cpp/include/evaluation/algorithm/running_total_aggregate.h][running_total_aggregate])
+* **UnionFindAggregate** ( [cpp/include/evaluation/algorithm/union_find_aggregate.h][union_find_aggregate])
+* **BruteForceFilter** ( [cpp/include/evaluation/algorithm/brute_force_filter.h][brute_force_filter])
+* **SortedByHashFilter** ( [cpp/include/evaluation/algorithm/sorted_by_hash_filter.h][sorted_by_hash_filter])
+* **SortedFilter** ( [cpp/include/evaluation/algorithm/sorted_filter.h][sorted_filter])
 
-**Evaluator** consists of a set of **Algorithm**s(``cpp/include/evaluation/algorithm/algorithm.h``).
+**Evaluator** consists of a set of **Algorithm**s.
 Each **Algorithm** defines the format of its input data, the implementation of the evaluation algorithm, and the cost model.
 
-**Algorithm**s can be futher divided into two categories: **AggregateAlgorithm** (``cpp/include/evaluation/algorithm/aggregate_algorithm.h``) and **FilterAlgorithm** (``cpp/include/evaluation/algorithm/filter_algorithm.h``).
+**Algorithm**s can be further divided into two categories: **AggregateAlgorithm**  and **FilterAlgorithm**.
 * **AggregateAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupAggregate``.
 It has an input adaptor, **GroupAggregateAdaptor**, responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **AggregateAlgorithm**.
 
@@ -28,15 +37,15 @@ It has an input adaptor, **GroupFilterAdaptor**,  responsible for interacting wi
 
 Currently, there are 3 **AggregateAlgorithm**s:
 
-* **BruteForceAggregate** (``cpp/include/evaluation/algorithm/brute_force_aggregate.h``) computes each aggregate independently without utilzing any shared computation.
+* **BruteForceAggregate**  computes each aggregate independently without utilizing any shared computation.
 It is used when all other algorithms are not applicable.
 
-* **RunningTotalAggregate** (``cpp/include/evaluation/algorithm/running_total_aggregate.h``) computes running totals
+* **RunningTotalAggregate**  computes running totals
 on the data and each aggregate is a subtraction of two running totals.
 It is used when the binary operator of Aggregate is invertible(i.e.,
 ``operators::BinaryOperator::GetInverse() != nullptr``).
 
-* **UnionFindAggregate** (``cpp/include/evaluation/algorithm/union_find_aggregate.h``) keeps track
+* **UnionFindAggregate**  keeps track
 of the aggregate result of each subrange with the same end in a union-find data
 structure. 
 Then moves the end, update the data structure and answer all the
@@ -48,13 +57,13 @@ It is used when the binary operator of Aggregate is _relation-like_(i.e.,
 
 And there are 3 **FilterAlgorithm**s:
 
-* **BruteForceFilter** (``cpp/include/evaluation/algorithm/brute_force_filter.h``) computes each filter independently without utilzing any shared computation.
+* **BruteForceFilter**  computes each filter independently without utilizing any shared computation.
 It is used when all other algorithms are not applicable.
 
-* **SortedByHashFilter** (``cpp/include/evaluation/algorithm/sorted_by_hash_filter.h``) reorders data via a hash table so that elements with the same values will be on a continuous subrange in the new order. Then identifies the subrange for each filter and returns.
+* **SortedByHashFilter**  reorders data via a hash table so that elements with the same values will be on a continuous subrange in the new order. Then identifies the subrange for each filter and returns.
 It works only when all the filter criteria are equal criteria.
 
-* **SortedFilter** (``cpp/include/evaluation/algorithm/sorted_filter.h``) reorders data in ascending order so that elements falling in an interval will be on a continuous subrange in the new order. 
+* **SortedFilter**  reorders data in ascending order so that elements falling in an interval will be on a continuous subrange in the new order. 
 Then the results of filters are fetched by querying the B-tree built based on the new order.
 It is used when all the filter criteria are range criteria (i.e., each criterion corresponds to a continuous subset of **R** ).
 
