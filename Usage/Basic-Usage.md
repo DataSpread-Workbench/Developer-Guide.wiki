@@ -198,7 +198,7 @@ For example, we are going to add a column of double type. As shown below, clicki
 
 A new column of type double will be created immediately, as indicated by the red box below. The original column C (grade_of_hw1) and the columns to its right are shifted to the right automatically. You can then populate this column with data for later use.
 
-![added_column_left](./Images/added_column_left.png)
+![add_column_left](./Images/add_column_left.png)
 
 3. Derived Column: A new column is created to the left or right of the selected cell. The data populated in this newly created column is derived from the formula given by the user.
 
