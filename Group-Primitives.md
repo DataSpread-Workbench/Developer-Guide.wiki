@@ -26,5 +26,13 @@ Note that filter `i` can be applied to algorithm `j`, where `j <= i`.
 
 When evaluating `GroupFilter`, we first group all the filters by the above filter types, and then we enumerate all possible maps from filter types to algorithms. (In our implementation we call each map a "plan" or "application plan"). Each plan is a vector of `FilterAlgorithmApplication`, which is a container that binds an algorithm to a set of filters. We estimate the time consumption of each of these plans and executes the best one.
 
-> Note: it can be proven that we can trim the set of all possible plans by only considering an "ordered" partition of the filter types, and for each element of the partition (which is a non-empty set of filter types) applies filters of these filter types to the algorithm corresponding to the most general filter type.
+Note: it can be proven that we can trim the set of all possible plans by only considering an "ordered" partition of the filter types, and for each element of the partition (which is a non-empty set of filter types) applies filters of these filter types to the algorithm corresponding to the most general filter type. For example, in the current implementation all ordered partitions and applied algorithms are 
+
+|Ordered partition of filters (in indices)| Algorithm index|
+|:---:|:---:|
+|{{1}, {2}, {3}}|{1, 2, 3}|
+|{{1, 2}, {3}}|{2, 3}|
+|{{1}, {2, 3}}|{1, 3}|
+|{{1, 2, 3}}|{3}|
+
 
