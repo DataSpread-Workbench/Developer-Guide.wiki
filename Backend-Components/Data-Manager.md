@@ -3,25 +3,6 @@
 
 Data Manager uses different data models to store and manage data in a dataspread. Data models used to store data are the Row-Oriented Model, Column-Oriented Model, and Row-Column-Value Model for strong data. And Formula is stored in Special BTree. All different data models are oriented around *sheet.h*.
 
-## Description
-
-*data_manager.h* contains the main structure, **DataManager**, for holding the database. It holds global mapping from dataspread IDs to Dataspread objects, which can be obtained via `GetDataspreads()`. The sheet can also be obtained from sheet ID and dataspread ID with `GetSheet()`.
-
-*dataspread.h* is the Dataspread object that *data_manager* holds. A dataspread contains information about sheets and a connection string. DataSpread can also create, get and save sheet objects.
-
-*sheet.h* contains **sheet** object, which is held by **DataManager**. **sheet** is the most basic class that holds data. It contains basic functionality like `InsertRows()`, `GetData()`, `SetData()`, `DeleteColumns()`, etc., which the execution is based on the model used to hold the data.
-
-*embedded_data_model.h* is the basis of data_model, which all the other data_models are integrated from the **EmbeddedDataModel**. Only `SetData()` and `GetData()` are implemented in EmbeddedDataModel. Currently, there are 4 data model derived from the **EmbeddedDataModel**: **SimpleDataModel**, **RowOrientedModel**, **ColumnOrientedModel**, and **RcvDataModel**
-
-- **Row-oriented** (ROM) and **column-oriented** (COM) data models cover a rectangular region of the Sheet and store data as rows/columns as entries in a dynamic array.
-
-- **SimpleDataModel** is also included as a baseline for SetData/GetData times and is backed by a simple 2-dimensional row-major array.
-
-- **Row-column-value** (RCV) data models use a hash map from row-column position to cell value. Each Sheet has only one RCV data model that stores any data not stored in another data model.\
-Database Table access was factored out of the Sheet class into the DatabaseDataModel, which is fixed in the upper-left corner of the Sheet.
-
-*formula_data_model.h* contains the structure **FormulaModel** that holds the Formula in desired cells. It is implemented with map that stores column as the key and the Rows' information as the value. The map is used to have quick access to the column. The formulas in rows are stored with a special counted Tree with a forward pointer to have quick access to the data (as range reference) in rows to minimize the space allocation and time complexity. 
-
 ### File List
 ```
 cpp/include/data_manager
@@ -42,6 +23,25 @@ cpp/include/data_manager
 ├── sheet.h
 └── types.h
 ```
+
+## Description
+
+*data_manager.h* contains the main structure, **DataManager**, for holding the database. It holds global mapping from dataspread IDs to Dataspread objects, which can be obtained via `GetDataspreads()`. The sheet can also be obtained from sheet ID and dataspread ID with `GetSheet()`.
+
+*dataspread.h* is the Dataspread object that *data_manager* holds. A dataspread contains information about sheets and a connection string. DataSpread can also create, get and save sheet objects.
+
+*sheet.h* contains **sheet** object, which is held by **DataManager**. **sheet** is the most basic class that holds data. It contains basic functionality like `InsertRows()`, `GetData()`, `SetData()`, `DeleteColumns()`, etc., which the execution is based on the model used to hold the data.
+
+*embedded_data_model.h* is the basis of data_model, which all the other data_models are integrated from the **EmbeddedDataModel**. Only `SetData()` and `GetData()` are implemented in EmbeddedDataModel. Currently, there are 4 data model derived from the **EmbeddedDataModel**: **SimpleDataModel**, **RowOrientedModel**, **ColumnOrientedModel**, and **RcvDataModel**
+
+- **Row-oriented** (ROM) and **column-oriented** (COM) data models cover a rectangular region of the Sheet and store data as rows/columns as entries in a dynamic array.
+
+- **SimpleDataModel** is also included as a baseline for SetData/GetData times and is backed by a simple 2-dimensional row-major array.
+
+- **Row-column-value** (RCV) data models use a hash map from row-column position to cell value. Each Sheet has only one RCV data model that stores any data not stored in another data model.\
+Database Table access was factored out of the Sheet class into the DatabaseDataModel, which is fixed in the upper-left corner of the Sheet.
+
+*formula_data_model.h* contains the structure **FormulaModel** that holds the Formula in desired cells. It is implemented with map that stores column as the key and the Rows' information as the value. The map is used to have quick access to the column. The formulas in rows are stored with a special counted Tree with a forward pointer to have quick access to the data (as range reference) in rows to minimize the space allocation and time complexity. 
 
 ### Dependencies
 
