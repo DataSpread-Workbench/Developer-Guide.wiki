@@ -1,6 +1,6 @@
 ## Introduction
 
-After a computational graph (i.e., `CollectiveQueryPlan`) is generated, the query plan is optimized. To optimize an instance of `CollectiveQueryPlan`, we use the class `QueryOptimizer`. Simply use 
+After a computational graph (i.e., [`CollectiveQueryPlan`](Collective-Query-Plan)) is generated, the query plan is optimized. To optimize an instance of `CollectiveQueryPlan`, we use the class `QueryOptimizer`. Simply use 
 ```
 optimizer = QueryOptimizer(query_plan);
 optimizer.optimize();
