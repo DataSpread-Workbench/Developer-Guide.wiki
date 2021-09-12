@@ -1,4 +1,4 @@
-dataspread-workbench system can be divided into 3 parts: [**front-end**][dataspreadfrontend], [**middle-end**][dataspreadbackend], and [**back-end**][dataspreadbackend]. Here we will give an overview of them.
+Dataspread Workbench system can be divided into 3 parts: [**front-end**][dataspreadfrontend], [**middle-end**][dataspreadbackend], and [**back-end**][dataspreadbackend]. Here we will give an overview of them.
 
 ## FrontEnd
 
@@ -17,7 +17,7 @@ Below is a brief description of each folder in the back-end repository:
 * [cpp][cpp] : this folder contains all the back-end code written in C++.
 * [dbdata][dbdata] : this folder stores the relationship between database tables and the dataspreads.
 * [docs][docs] : this folder is out-dated, will be removed soon.
-* [userdata][userdata] : this folder stores the user information as an array of username and password pairs for the dataspread-workbench credentials.
+* [userdata][userdata] : this folder stores the user information as an array of username and password pairs for the Dataspread Workbench credentials.
 * [scripts][scripts] : @yunqian
 * [pkg][pkg] : this folder contains all the components of the middle-end which is written Go.
 
@@ -26,80 +26,48 @@ Below is a brief description of each folder in the back-end repository:
 The middle-end is written in Go, mainly responsible for handling HTTP requests and interacting with the back-end to resolve them.
 The middle-end code is located in the [pkg][pkg] folder of the back-end repository.
 Below is a brief description of each folder in the middle-end :
-
-* [pkg/decomposer][decomposer]: this contains the decomposer code which is part of the [**Parser**](Parser-and-Decomposer)
-* [pkg/formula][formula]
-* [pkg/formulascheduler][formulascheduler]
-* [pkg/parser][parser]
-* [pkg/payload][payload]
-* [pkg/routes][routes]
-* [pkg/transfer][transfer]
-* [pkg/utils][utils]
-* [pkg/webserver][webserver]
+1. [**Parser**](Parser-and-Decomposer)
+    * [pkg/decomposer][decomposer]: this contains the decomposer code in [**Parser**](Parser-and-Decomposer).
+    * [pkg/parser][parser]: this contains the parser code in [**Parser**](Parser-and-Decomposer).
+2. [**Scheduler**](Formula-Scheduler)
+    * [pkg/formula][formula]: this contains the definition of the formula of the [**Scheduler**](Formula-Scheduler) component.
+    * [pkg/formulascheduler][formulascheduler]: this contains the main logic for the [**Scheduler**](Formula-Scheduler) component.
+3. [**Swig-Interface**](Swig-Interface)
+    * [pkg/transfer][transfer]: this contains all the interfaces from the C++ back-end.
+4. Front-end related component @Zhenyu
+    * [pkg/payload][payload]
+    * [pkg/routes][routes]
+    * [pkg/utils][utils]
+    * [pkg/webserver][webserver]
 
 ### BackEnd
 
 The back-end is written in C++, mainly responsible for performing intensive computation.
 The back-end code is located in the cpp folder of the back-end repository https://github.com/dataspread-workbench/DataspreadBackend.
+Below is a brief description of each folder in the back-end :
 
-* [cpp/apps][apps]
-* [cpp/cmake-build-debug][cmake-build-debug]
-* [cpp/docs][docs]
-* [cpp/extern][extern]
-* [cpp/include][include]
-* [cpp/src][src]
-* [cpp/tests][tests]
+* [cpp/cmake-build-debug][cmake-build-debug]: this is the output folder for compiling our system.
+* [cpp/docs][docs]: this contains the configuration for doxygen, a tool help us generate document automatically from the comments.
+* [cpp/extern][extern]: this contains the external source code we are using. 
+Currently we have introduced json.hpp for json operation and catch.hpp for unit test.
+* [cpp/include][include]: this is the folder for all the declaration files(.h files). 
+Here you can find all the components in our back-end.
+* [cpp/src][src]: this is the folder for all the source files(.cpp files). 
+* [cpp/tests][tests]: this holds the code for unit tests. 
 
 
-* [cpp/include/data_manager][data_manager]
-* [cpp/include/evaluation][evaluation]
-* [cpp/include/graph][graph]
-* [cpp/include/memory][memory]
-* [cpp/include/operators][operators]
-* [cpp/include/optimization][optimization]
-* [cpp/include/primitives][primitives]
-* [cpp/include/swig_interface][swig_interface]
-* [cpp/include/util][util]
+The include folders contains all the components in the back-end.
+Below is a mapping from the folder to the  component:
 
-## Middle End
-
-![Architecture](./Images/SystemArch.png)
-
-dataspread-workbench system can be further divided into the following components, with a relationship shown in the figure above:
-* **FrontEnd**: Interact with users and convert user operations into requests(To be improved by Zhenyu)
-* [**Scheduler**](Formula-Scheduler): Whenever there is an update on cells, [**Scheduler**](Formula-Scheduler) will automatically collect a set of formulae to be reevaluated and schedule the computation. 
-[**Parser**](Parser-and-Decomposer) is called to construct an initial plan. 
-Then [**CollectiveQueryPlan**](Collective-Query-Plan) is called to evaluate those formulae. 
-Finally, The results after evaluation will be collected from [**DataManager**](Data-Manager).
-* [**Parser**](Parser-and-Decomposer): Transform a set of formulae presented as strings into an abstract syntax tree. Then further decompose the tree into a graph of _primitives_(building blocks to white box spreadsheet formulae) which we called a _collective query plan_.
-* [**CollectiveQueryPlan**](Collective-Query-Plan): A graph structure consists of primitives. Each primitive is computed by its corresponding [**Evaluator**](Evaluator). After a [**CollectiveQueryPlan**](Collective-Query-Plan) is evaluated, the results will be updated through [**DataManager**](Data-Manager).
-* [**Optimizer**](Formula-Optimizer): Manipulate and transform a [**CollectiveQueryPlan**](Collective-Query-Plan) to the one with best efficiency based on the cost model defined in [**CollectiveQueryPlan**](Collective-Query-Plan).
-* [**Evaluator**](Evaluator): Contains a list of algorithms to evaluate primitives jointly.
-* [**DataManager**](Data-Manager): Keep and manage data in both memory and disks. 
-It provides necessary data to [**CollectiveQueryPlan**](Collective-Query-Plan) during formulae evaluation.
-Then send the updated cells/results to [**Scheduler**](Formula-Scheduler).
-
-## Example
-
-Here we illustrate how each component works by demonstrating the steps involved in evaluating ``B1 = SUM(A1:A100)``.
-
-1. **FrontEnd**: Users interact with the front-end and type ``= SUM(A1:A100)`` in ``B1``. Then a request to update cell ``B1`` will be sent to [**Scheduler**](Formula-Scheduler).
-2. [**Scheduler**](Formula-Scheduler): Collect all the formulae depend on ``B1`` and send them to [**Parser**](Parser-and-Decomposer). In this example, there is only one formula which is ``B1 = SUM(A1:A100)``.
-3. [**Parser**](Parser-and-Decomposer): First decompose ``B1 = SUM(A1:A100)`` into an AST consists of nodes ``B1``, ``SUM`` and ``A1:A100``. 
-Then decompose ``SUM`` into primitives ``Aggregate(+)``.
-Finally, return the resulted collective query plan to [**Scheduler**](Formula-Scheduler).
-4. [**Scheduler**](Formula-Scheduler): Call the evaluate method in [**CollectiveQueryPlan**](Collective-Query-Plan) to perform formulae evaluation.
-5. [**CollectiveQueryPlan**](Collective-Query-Plan): Call [**Optimizer**](Formula-Optimizer) to transform the initial plan into an optimal one.
-6. [**Optimizer**](Formula-Optimizer): Find shared computations in the plan and optimize them. In this example, there is only one formula and no shared computation. Thus the optimal plan is the same as the initial one which is ``A1:A100 -> Aggregate(+) -> B1``
-7. [**CollectiveQueryPlan**](Collective-Query-Plan): Evaluate primitives in the graph in topological order. It first communicates with [**DataManager**](Data-Manager) to get data in ``A1:A100``. 
-8. [**DataManager**](Data-Manager): Query the underlying data models and return values in ``A1:A100``
-9. [**CollectiveQueryPlan**](Collective-Query-Plan): Prepare input data from the output of node ``A1:A100`` and feed it to [**Evaluator**](Evaluator) to evaluate ``Aggregate(+)``. 
-10. [**Evaluator**](Evaluator): Taking the input data, the values of ``A1:A100`` and compute the sum of them.
-11. [**CollectiveQueryPlan**](Collective-Query-Plan): Write the output of node  ``Aggregate(+)`` to ``B1`` through [**DataManager**](Data-Manager).
-12. [**DataManager**](Data-Manager): Update the underlying data models to write the result to ``B1``
-13. [**Scheduler**](Formula-Scheduler): Fetch the updated cells from [**DataManager**](Data-Manager) and return them to the front-end
-14. **FrontEnd**: Reflect the updated cells in the user interface.
-
+* [cpp/include/data_manager][data_manager]: [**DataManager**](Data-Manager).
+* [cpp/include/evaluation][evaluation]: [**Evaluator**](Evaluator).
+* [cpp/include/graph][graph]: It defines the graph structure of [**CollectiveQueryPlan**](Collective-Query-Plan).
+* [cpp/include/memory][memory]: this is suppouse to be the component for memory management. It has not been developed yet.
+* [cpp/include/operators][operators]: A subcomponent [**Operator**](Operator) in [**CollectiveQueryPlan**](Collective-Query-Plan).
+* [cpp/include/optimization][optimization]: [**Optimizer**](Formula-Optimizer).
+* [cpp/include/primitives][primitives]: It defines different types of nodes in [**CollectiveQueryPlan**](Collective-Query-Plan).
+* [cpp/include/swig_interface][swig_interface]: [**Swig-Interface**](Swig-Interface)
+* [cpp/include/util][util]: It provides util functions for all the components above.
 
 
 [dataspreadfrontend]: https://github.com/dataspread-workbench/DataspreadFrontend
