@@ -18,7 +18,7 @@ Below is a brief description of each folder in the back-end repository:
 * [dbdata][dbdata] : this folder stores the relationship between database tables and the dataspreads.
 * [docs][docs] : this folder is out-dated, will be removed soon.
 * [userdata][userdata] : this folder stores the user information as an array of username and password pairs for the Dataspread Workbench credentials.
-* [scripts][scripts] : @yunqian
+* [scripts][scripts] : this folder contains some bash scripts or python scripts that might be useful in deployment, development, and debugging. Currently the folder only contains a python project that converts formulae into computational graphs in GraphViz format (see its readme).
 * [pkg][pkg] : this folder contains all the components of the middle-end which is written Go.
 
 ### MiddleEnd
