@@ -24,7 +24,7 @@ The back-end is written in C++, mainly responsible for performing intensive comp
 The back-end code is located in the cpp folder of the back-end repository https://github.com/DataSpread-Workbench/DataspreadBackend.
 
 * [cpp/apps][apps]
-* [cpp/cmake-build-debug][debug]
+* [cpp/cmake-build-debug][cmake-build-debug]
 * [cpp/docs][docs]
 * [cpp/extern][extern]
 * [cpp/include][include]
