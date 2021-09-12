@@ -32,6 +32,8 @@ cpp/include/data_manager
 
 *sheet.h* contains **sheet** object, which is held by **DataManager**. **sheet** is the most basic class that holds data. It contains basic functionality like `InsertRows()`, `GetData()`, `SetData()`, `DeleteColumns()`, etc., which the execution is based on the model used to hold the data.
 
+*database_data_model* is the interface that queries and updates row and column information via SOCI connection. It is down through sending SQL statements to the database.
+
 *embedded_data_model.h* is the basis of data_model, which all the other data_models are integrated from the **EmbeddedDataModel**. Only `SetData()` and `GetData()` are implemented in EmbeddedDataModel. Currently, there are 4 data model derived from the **EmbeddedDataModel**: **SimpleDataModel**, **RowOrientedModel**, **ColumnOrientedModel**, and **RcvDataModel**
 
 - **Row-oriented** (ROM) and **column-oriented** (COM) data models cover a rectangular region of the Sheet and store data as rows/columns as entries in a dynamic array.
