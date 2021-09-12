@@ -1,15 +1,48 @@
+Dataspread-workbench system can be divided into 3 parts: [**front-end**][dataspreadfrontend], [**middle-end**][dataspreadbackend], and [**back-end**][dataspreadbackend]. Here we will give an overview of them.
 
-## Overview
-
-Dataspread-workbench system can be divided into 3 parts: [**front-end**][dataspreadfrontend], [**middle-end**][dataspreadbackend], and [**back-end**][dataspreadbackend].
+## FrontEnd
 
 The front-end is written in JavaScript, mainly responsible for interacting with users and converting user operations into requests.
+The front-end code is located in the front-end repository https://github.com/DataSpread-Workbench/DataspreadFrontend.
+
+## MiddleEnd
 
 The middle-end is written in Go, mainly responsible for handling HTTP requests and interacting with the back-end to resolve them.
+The middle-end code is located in the back-end repository https://github.com/DataSpread-Workbench/DataspreadBackend.
+
+* [cmd][cmd]
+* [cpp][cpp]
+* [dbdata][dbdata]
+* [docs][docs]
+* [pkg][pkg]
+* [userdata][userdata]
+* [scripts][scripts]
+
+## BackEnd
 
 The back-end is written in C++, mainly responsible for performing intensive computation.
+The back-end code is located in the cpp folder of the back-end repository https://github.com/DataSpread-Workbench/DataspreadBackend.
 
-## Components
+* [cpp/apps][apps]
+* [cpp/cmake-build-debug][debug]
+* [cpp/docs][docs]
+* [cpp/extern][extern]
+* [cpp/include][include]
+* [cpp/src][src]
+* [cpp/tests][tests]
+
+
+* [cpp/include/data_manager][data_manager]
+* [cpp/include/evaluation][evaluation]
+* [cpp/include/graph][graph]
+* [cpp/include/memory][memory]
+* [cpp/include/operators][operators]
+* [cpp/include/optimization][optimization]
+* [cpp/include/primitives][primitives]
+* [cpp/include/swig_interface][swig_interface]
+* [cpp/include/util][util]
+
+## Middle End
 
 ![Architecture](./Images/SystemArch.png)
 
@@ -54,3 +87,29 @@ Finally, return the resulted collective query plan to [**Scheduler**](Formula-Sc
 [dataspreadbackend]: https://github.com/DataSpread-Workbench/DataspreadBackend
 
 
+[cmd]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cmd
+[cpp]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp
+[dbdata]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/dbdata
+[docs]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/docs
+[pkg]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg
+[userdata]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/userdata
+[scripts]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/scripts
+
+[cpp/apps]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/apps
+[cpp/cmake-build-debug]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/cmake-build-debug
+[cpp/docs]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/docs
+[cpp/extern]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/extern
+[cpp/include]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include
+[cpp/src]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/src
+[cpp/tests]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/tests
+
+
+[cpp/include/data_manager]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager
+[cpp/include/evaluation]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation
+[cpp/include/graph]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/graph
+[cpp/include/memory]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/memory
+[cpp/include/operators]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators
+[cpp/include/optimization]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/optimization
+[cpp/include/primitives]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/primitives
+[cpp/include/swig_interface]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface
+[cpp/include/util]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/util
