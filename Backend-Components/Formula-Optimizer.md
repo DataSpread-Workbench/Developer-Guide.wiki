@@ -1,6 +1,6 @@
 ## Introduction
 
-After a computational graph (i.e., `CollectiveQueryPlan`) is generated, the query plan is optimized. To optimize an instance of `CollectiveQueryPlan`, we use the class [`QueryOptimizer`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/optimization/query_optimizer.h). Simply use 
+After a computational graph (i.e., `CollectiveQueryPlan`) is generated, the query plan is optimized. To optimize an instance of `CollectiveQueryPlan`, we use the class `QueryOptimizer`. Simply use 
 ```
 optimizer = QueryOptimizer(query_plan);
 optimizer.optimize();
@@ -9,6 +9,12 @@ optimizer.optimize();
 Please refer to Lu's paper Query Optimization for the pseudo-code of optimization's algorithm.
 
 ## Description
+
+### Notation Map
+
+- **QueryOptimizer** [`cpp/include/optimization/query_optimizer.h`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/optimization/query_optimizer.h)
+
+### Concepts and Detailed Description
 
 > Note: in the implementation we refer to a node's in-nodes as its parents, and its out-nodes as its children.
 
