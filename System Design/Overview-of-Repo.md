@@ -95,21 +95,21 @@ Finally, return the resulted collective query plan to [**Scheduler**](Formula-Sc
 [userdata]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/userdata
 [scripts]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/scripts
 
-[cpp/apps]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/apps
-[cpp/cmake-build-debug]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/cmake-build-debug
-[cpp/docs]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/docs
-[cpp/extern]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/extern
-[cpp/include]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include
-[cpp/src]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/src
-[cpp/tests]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/tests
+[apps]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/apps
+[cmake-build-debug]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/cmake-build-debug
+[docs]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/docs
+[extern]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/extern
+[include]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include
+[src]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/src
+[tests]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/tests
 
 
-[cpp/include/data_manager]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager
-[cpp/include/evaluation]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation
-[cpp/include/graph]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/graph
-[cpp/include/memory]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/memory
-[cpp/include/operators]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators
-[cpp/include/optimization]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/optimization
-[cpp/include/primitives]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/primitives
-[cpp/include/swig_interface]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface
-[cpp/include/util]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/util
+[data_manager]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager
+[evaluation]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/evaluation
+[graph]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/graph
+[memory]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/memory
+[operators]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators
+[optimization]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/optimization
+[primitives]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/primitives
+[swig_interface]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface
+[util]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/util
