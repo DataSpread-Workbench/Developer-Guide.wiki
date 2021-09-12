@@ -2,20 +2,6 @@
 
 Swig connects the backend (c++ files under swig_inteface) with go (files under pkg/transfer) such that the functions and structures written in c++ can be used in go (structures can also be used but the type must be implemented in the *transfer.swigcxx*). The Frontend sends requests to the Backend go code and go needs to call the functions in the c++, which handles the database. 
 
-## Description
-
-*data_manager.h* contains functions that connect the backend data structures with the databases using the **SOCI** package. It contains functions to access information of the table, such as table names, table list, column names, data. It can also codify data in a cell with `SetData()`. Some of the functions implemented are `GetTable()`, `GetColumn()`, `GetData()`, etc. (All function names start with capitalized letter due to the fact that it is used as functions in go transfer package. Recall that only functions with capitalized name can be used in other packages.)
-
-*data_manager_adapter.h* contains functions that handle user request from go code to manage dataspread database. Differ from *data_manager.h*, *data_manager_adapter.h* contains functions to both access and operate database, such as `AddDataspread()`, `InsertDataColumn()`, `GetTableList()`
-
-*extend_instantiators.h* holds declarations of several functions that can be used in *swig_interface.cpp*. This folder currently has only two functions implemented: `CreateExtendMedian()` and `CreateNeweExtenSeqConcat()`. 
-
-*swig_interface.h* mainly responsible for node creation of formula input before evaluation with the database. It has function `InitAll()` that is used in `StartWebServer() (pkg/webserver/webserver.go)` to initialize operators in aggregation (and will end with `UnInitAll()`). Other functions such as `CreateAggregate()`, `CreateFilter()`, `CreateExtendInt()` will add node to the formula AST described in parser and decomposer. 
-
-*transfer.go* contains `transferPrimitiveAST()` to read AST from *parser.go* and change it to **Graph** structure that CollectiveQUeryPlan accepts. It also contains function that decomposes **errorWrapper** into return data and error message. 
-
-All functions under files covered by swig_interface have ErrorHandler which will return both the corresponding data and the error message if there is any. The error message is exceptions thrown during the c++ code execution. Returns from those functions need to be carefully handled in go code (check `ErrorWrapperHandler()` under pkg/transfer/transfer.go)
-
 ### File List
 ```
 cpp/include/swig_interface
@@ -31,6 +17,20 @@ pkg/transfer
 └── transfer.swigcxx
 ```
 (cpp/include/graph/collective_query_plan.h is also included for go code to call evaluate function. CollectiveQueryPlan is talked in a separate section.)
+
+## Description
+
+*data_manager.h* contains functions that connect the backend data structures with the databases using the **SOCI** package. It contains functions to access information of the table, such as table names, table list, column names, data. It can also codify data in a cell with `SetData()`. Some of the functions implemented are `GetTable()`, `GetColumn()`, `GetData()`, etc. (All function names start with capitalized letter due to the fact that it is used as functions in go transfer package. Recall that only functions with capitalized name can be used in other packages.)
+
+*data_manager_adapter.h* contains functions that handle user request from go code to manage dataspread database. Differ from *data_manager.h*, *data_manager_adapter.h* contains functions to both access and operate database, such as `AddDataspread()`, `InsertDataColumn()`, `GetTableList()`
+
+*extend_instantiators.h* holds declarations of several functions that can be used in *swig_interface.cpp*. This folder currently has only two functions implemented: `CreateExtendMedian()` and `CreateNeweExtenSeqConcat()`. 
+
+*swig_interface.h* mainly responsible for node creation of formula input before evaluation with the database. It has function `InitAll()` that is used in `StartWebServer() (pkg/webserver/webserver.go)` to initialize operators in aggregation (and will end with `UnInitAll()`). Other functions such as `CreateAggregate()`, `CreateFilter()`, `CreateExtendInt()` will add node to the formula AST described in parser and decomposer. 
+
+*transfer.go* contains `transferPrimitiveAST()` to read AST from *parser.go* and change it to **Graph** structure that CollectiveQUeryPlan accepts. It also contains function that decomposes **errorWrapper** into return data and error message. 
+
+All functions under files covered by swig_interface have ErrorHandler which will return both the corresponding data and the error message if there is any. The error message is exceptions thrown during the c++ code execution. Returns from those functions need to be carefully handled in go code (check `ErrorWrapperHandler()` under pkg/transfer/transfer.go)
 
 ### Dependencies
 
