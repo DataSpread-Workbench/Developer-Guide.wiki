@@ -1,23 +1,23 @@
-Dataspread Workbench system can be divided into 3 parts: [**front-end**][dataspreadfrontend], [**middle-end**][dataspreadbackend], and [**back-end**][dataspreadbackend]. Here we will give an overview of them.
+dataspread-workbench system can be divided into 3 parts: [**front-end**][dataspreadfrontend], [**middle-end**][dataspreadbackend], and [**back-end**][dataspreadbackend]. Here we will give an overview of them.
 
 ## FrontEnd
 
 The front-end is written in JavaScript, mainly responsible for interacting with users and converting user operations into requests.
-The front-end code is located in the front-end repository https://github.com/Dataspread Workbench/DataspreadFrontend.
+The front-end code is located in the front-end repository https://github.com/dataspread-workbench/DataspreadFrontend.
 @Zhenyu
 
 ## MiddleEnd and Backend
 
 ### Overview
 
-The middle-end and back-end are located in the back-end repository https://github.com/Dataspread Workbench/DataspreadBackend.
+The middle-end and back-end are located in the back-end repository https://github.com/dataspread-workbench/DataspreadBackend.
 Below is a brief description of each folder in the back-end repository:
 
 * [cmd][cmd]: this folder contains the main files for initiating the system.
 * [cpp][cpp] : this folder contains all the back-end code written in C++.
 * [dbdata][dbdata] : this folder stores the relationship between database tables and the dataspreads.
 * [docs][docs] : this folder is out-dated, will be removed soon.
-* [userdata][userdata] : this folder stores the user information as an array of username and password pairs for the Dataspread Workbench credentials.
+* [userdata][userdata] : this folder stores the user information as an array of username and password pairs for the dataspread-workbench credentials.
 * [scripts][scripts] : @yunqian
 * [pkg][pkg] : this folder contains all the components of the middle-end which is written Go.
 
@@ -27,7 +27,7 @@ The middle-end is written in Go, mainly responsible for handling HTTP requests a
 The middle-end code is located in the [pkg][pkg] folder of the back-end repository.
 Below is a brief description of each folder in the middle-end :
 
-* [pkg/decomposer][decomposer]: this contains the decomposer code which is part of the [**Parser**](Parser-and-Decomposer) component.
+* [pkg/decomposer][decomposer]: this contains the decomposer code which is part of the [**Parser**](Parser-and-Decomposer)
 * [pkg/formula][formula]
 * [pkg/formulascheduler][formulascheduler]
 * [pkg/parser][parser]
@@ -40,7 +40,7 @@ Below is a brief description of each folder in the middle-end :
 ### BackEnd
 
 The back-end is written in C++, mainly responsible for performing intensive computation.
-The back-end code is located in the cpp folder of the back-end repository https://github.com/Dataspread Workbench/DataspreadBackend.
+The back-end code is located in the cpp folder of the back-end repository https://github.com/dataspread-workbench/DataspreadBackend.
 
 * [cpp/apps][apps]
 * [cpp/cmake-build-debug][cmake-build-debug]
@@ -65,7 +65,7 @@ The back-end code is located in the cpp folder of the back-end repository https:
 
 ![Architecture](./Images/SystemArch.png)
 
-Dataspread Workbench system can be further divided into the following components, with a relationship shown in the figure above:
+dataspread-workbench system can be further divided into the following components, with a relationship shown in the figure above:
 * **FrontEnd**: Interact with users and convert user operations into requests(To be improved by Zhenyu)
 * [**Scheduler**](Formula-Scheduler): Whenever there is an update on cells, [**Scheduler**](Formula-Scheduler) will automatically collect a set of formulae to be reevaluated and schedule the computation. 
 [**Parser**](Parser-and-Decomposer) is called to construct an initial plan. 
@@ -102,43 +102,43 @@ Finally, return the resulted collective query plan to [**Scheduler**](Formula-Sc
 
 
 
-[dataspreadfrontend]: https://github.com/Dataspread Workbench/DataspreadFrontend
-[dataspreadbackend]: https://github.com/Dataspread Workbench/DataspreadBackend
+[dataspreadfrontend]: https://github.com/dataspread-workbench/DataspreadFrontend
+[dataspreadbackend]: https://github.com/dataspread-workbench/DataspreadBackend
 
 
-[cmd]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cmd
-[cpp]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp
-[dbdata]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/dbdata
-[docs]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/docs
-[pkg]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg
-[userdata]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/userdata
-[scripts]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/scripts
+[cmd]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cmd
+[cpp]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp
+[dbdata]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/dbdata
+[docs]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/docs
+[pkg]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg
+[userdata]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/userdata
+[scripts]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/scripts
 
-[apps]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/apps
-[cmake-build-debug]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/cmake-build-debug
-[docs]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/docs
-[extern]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/extern
-[include]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include
-[src]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/src
-[tests]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/tests
+[apps]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/apps
+[cmake-build-debug]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/cmake-build-debug
+[docs]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/docs
+[extern]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/extern
+[include]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include
+[src]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/src
+[tests]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/tests
 
 
-[data_manager]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/data_manager
-[evaluation]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/evaluation
-[graph]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/graph
-[memory]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/memory
-[operators]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/operators
-[optimization]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/optimization
-[primitives]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/primitives
-[swig_interface]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface
-[util]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/cpp/include/util
+[data_manager]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/data_manager
+[evaluation]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/evaluation
+[graph]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/graph
+[memory]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/memory
+[operators]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/operators
+[optimization]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/optimization
+[primitives]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/primitives
+[swig_interface]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/swig_interface
+[util]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/cpp/include/util
 
-[decomposer]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/decomposer
-[formula]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/formula
-[formulascheduler]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/formulascheduler
-[parser]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/parser
-[payload]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/payload
-[routes]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/routes
-[transfer]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/transfer
-[utils]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/utils
-[webserver]: https://github.com/Dataspread Workbench/DataspreadBackend/blob/master/pkg/webserver
+[decomposer]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/decomposer
+[formula]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/formula
+[formulascheduler]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/formulascheduler
+[parser]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/parser
+[payload]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/payload
+[routes]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/routes
+[transfer]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/transfer
+[utils]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/utils
+[webserver]: https://github.com/dataspread-workbench/DataspreadBackend/blob/master/pkg/webserver
