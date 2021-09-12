@@ -2,7 +2,7 @@
 
 Parser and Decomposer are used to parse the formula string into function nodes. Parser and Decomposer will accept the user input formula and parse it into a Tree-like graph for later evaluation in Collective Query Plan. Decomposer is used to initialize the formula supported in the replacement.txt and compare those with the user input. Parser parses the formula into an AST with the proper execution order. 
 
-### File List
+## File List
 ```
 pkg/parser/parser.go
 pkg/decomposer/decomposer.go
