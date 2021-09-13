@@ -83,7 +83,7 @@ Evaluation of group primitives depends on Execution Algorithm. The `Evaluate` me
 - Cycle is not supported in the current system. For example, `B1:B1 = SUM(A1:A5),  A1:A1 = COS(A5:A5)` (see figure below for optimized graph). This shall be a new functionality. Omitted test cases are: `access_merge10.dot`, `access_merge11.dot`, and `access_merge6.dot` under `cpp/tests/optimization/graph_data`.
 ![Example](./Images/collective_query_plan_limitation_cycle_example.png)
 
-- Binary transform evaluation with scalar operand has not been tested. For example, `A1:A100 + 1`. See `cpp/include/primitives/binary_transform.h`
+- **`BinaryTransform`** evaluation with scalar operand has not been tested. For example, `A1:A100 + 1`. See `cpp/include/primitives/binary_transform.h`
 
 - Performance might be improved by reducing copying input data when evaluating each node. See `Primitive:GetAllMergedData` in `cpp/include/graph/types.h` and `GroupAggregate::GetData` in `cpp/include/primitives/group_aggregate.h`. Both of these functions copy input data, which might be avoided by using the `Iterable` class in `cpp/include/util/util.h`.
 
