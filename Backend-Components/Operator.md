@@ -27,11 +27,11 @@ Below is a map between a list of concepts(they are classes or important function
 
 ### Concepts and Detailed Description
 
-Currently, 26 **operators** have been implemented in code. For more information, see the file ([cpp/include/operators/operators.h][operators]).
+Currently, 26 **operators** have been implemented in code. For more information, see the file [cpp/include/operators/operators.h][operators].
 
 * **Closed Numeric Binary Operators**:
    
-   All closed numeric binary operators take two arguments and support `int` and `double` types. Refer to ([cpp/include/operators/binary_impls/closed_numeric_binary_operator.h][closed_numeric_binary_operator]) for more information.
+   All closed numeric binary operators take two arguments and support `int` and `double` types. Refer to [cpp/include/operators/binary_impls/closed_numeric_binary_operator.h][closed_numeric_binary_operator] for more information.
    
    ```c++
    kAdd : "+"       
@@ -47,7 +47,7 @@ Currently, 26 **operators** have been implemented in code. For more information,
 
 * **Comparison Operators**:
 
-    All comparison operators take two arguments and support `int`, `double` and `std::string` types. Refer to ([cpp/include/operators/binary_impls/comparison_operator.h][comparison_operator]) for more information.
+    All comparison operators take two arguments and support `int`, `double` and `std::string` types. Refer to [cpp/include/operators/binary_impls/comparison_operator.h][comparison_operator] for more information.
     ```C++
     kEqual : "="
     kDifferent : "<>"
@@ -58,11 +58,11 @@ Currently, 26 **operators** have been implemented in code. For more information,
     ```
     `operators::kEqual` and `operators::kDifferent` should return opposite results for the same two parameters.
     
-    Comparison operators can also be used to compare `std::string`. However, `operators::kGreater`, `operators::kLess`, `operators::kGreaterEqual` and `operators::kLessEqual` appear to be incorrect for some strings that begin or end with a space. For details, please refer to the associated test file ([cpp/tests/operators/comparison_operators.cpp][comparison_operators_test]).
+    Comparison operators can also be used to compare `std::string`. However, `operators::kGreater`, `operators::kLess`, `operators::kGreaterEqual` and `operators::kLessEqual` appear to be incorrect for some strings that begin or end with a space. For details, please refer to the associated test file [cpp/tests/operators/comparison_operators.cpp][comparison_operators_test].
 
 * **Float Unary Operators**:
     
-    All float unary operators take only one argument and only support `double` type. Refer to ([cpp/include/operators/unary_impls/float_unary_operator.h][float_unary_operator])
+    All float unary operators take only one argument and only support `double` type. Refer to [cpp/include/operators/unary_impls/float_unary_operator.h][float_unary_operator]
     ```C++
     kSqrt : "SQRT"          // returns square root
     kExp : "EXP"            // Exponential function
@@ -144,7 +144,7 @@ cpp/include/operators
 * ([cpp\include\operators\closed_binary_operator.h][closed_binary_operator])
 * ([cpp\include\operators\operators.h][operators])
 * ([cpp\include\operators\typeless_operators.h][typeless_operators])
-* ([cpp\include\operators\unary_operator.h][unary_opeartor])
+* ([cpp\include\operators\unary_operator.h][unary_operator])
 
 
 ### Dependencies
@@ -181,3 +181,4 @@ Numerous operators with non-mathematical functions remain unimplemented. For a c
 [closed_binary_operator_decl]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/closed_binary_operator_decl.h
 [typeless_operators]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/typeless_operators.h
 [unary_operator]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/unary_operator.h
+[comparison_operator]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/binary_impls/comparison_operator.h
