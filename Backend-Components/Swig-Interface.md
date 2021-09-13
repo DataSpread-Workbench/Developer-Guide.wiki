@@ -16,6 +16,15 @@ pkg/transfer
 ├── transfer.go
 └── transfer.swigcxx
 ```
+
+[cpp/include/swig_interface/extend_instantiators.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface/extend_instantiators.h)\
+[cpp/include/swig_interface/swig_interface.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface/swig_interface.h)\
+[cpp/include/swig_interface/data_manager_adapter.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface/data_manager_adapter.h)\
+[cpp/include/util/error_handler.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/util/error_handler.h)\
+[cpp/include/util/exceptions.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/util/exceptions.h)\
+[pkg/transfer/transfer.go](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/transfer/transfer.go)\
+[pkg/transfer/transfer.swigcxx](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/transfer/transfer.swigcxx)
+
 (cpp/include/graph/collective_query_plan.h is also included for go code to call evaluate function. CollectiveQueryPlan is talked in a separate section.)
 
 ## Description
