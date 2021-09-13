@@ -29,9 +29,7 @@ pkg/transfer
 
 ## Description
 
-*data_manager.h* contains functions that connect the backend data structures with the databases using the **SOCI** package. It contains functions to access information of the table, such as table names, table list, column names, data. It can also codify data in a cell with `SetData()`. Some of the functions implemented are `GetTable()`, `GetColumn()`, `GetData()`, etc. (All function names start with capitalized letter due to the fact that it is used as functions in go transfer package. Recall that only functions with capitalized name can be used in other packages.)
-
-*data_manager_adapter.h* contains functions that handle user request from go code to manage dataspread database. Differ from *data_manager.h*, *data_manager_adapter.h* contains functions to both access and operate database, such as `AddDataspread()`, `InsertDataColumn()`, `GetTableList()`
+*data_manager_adapter.h* contains functions that connect the backend data structures with the databases using the **SOCI** package. It contains functions to access information of the table, such as table names, table list, column names, data. It can also codify data in a cell with `SetData()`. Some of the functions implemented are `GetTable()`, `GetColumn()`, `GetData()`, etc. (All function names start with capitalized letter due to the fact that it is used as functions in go transfer package. Recall that only functions with capitalized name can be used in other packages.)
 
 *extend_instantiators.h* holds declarations of several functions that can be used in *swig_interface.cpp*. This folder currently has only two functions implemented: `CreateExtendMedian()` and `CreateNeweExtenSeqConcat()`. 
 
