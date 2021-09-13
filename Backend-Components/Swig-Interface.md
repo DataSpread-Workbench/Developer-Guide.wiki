@@ -5,6 +5,7 @@ Swig connects the backend (c++ files under swig_inteface) with go (files under p
 ## File List
 ```
 cpp/include/swig_interface
+├── data_manager_adapter.h
 ├── extend_instantiators.h
 └── swig_interface.h
 
@@ -17,9 +18,9 @@ pkg/transfer
 └── transfer.swigcxx
 ```
 
+[cpp/include/swig_interface/data_manager_adapter.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface/data_manager_adapter.h)\
 [cpp/include/swig_interface/extend_instantiators.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface/extend_instantiators.h)\
 [cpp/include/swig_interface/swig_interface.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface/swig_interface.h)\
-[cpp/include/swig_interface/data_manager_adapter.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/swig_interface/data_manager_adapter.h)\
 [cpp/include/util/error_handler.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/util/error_handler.h)\
 [cpp/include/util/exceptions.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/util/exceptions.h)\
 [pkg/transfer/transfer.go](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/transfer/transfer.go)\
