@@ -9,7 +9,7 @@ Our system will support nearly 500 functions, each of which could be decomposed 
 Below is a map between a list of concepts(they are classes or important functions) we will introduce and their location in the system.
 
 * **Operators** ([cpp/include/operators/operators.h][operators])
-* **Primitives** ([cpp/include/graph/types.h][primitives])
+* **Primitives** ([cpp/include/graph/types.h][https://github.com/DataSpread-Workbench/DataspreadBackend/tree/master/cpp/include/primitives])
 * **ClosedNumericBinaryOperators** ([cpp/include/operators/binary_impls/closed_numeric_binary_operator.h][closed_numeric_binary_operator])
 * **ComparisonOperators** ([cpp/include/operators/binary_impls/comparison_operator.h][comparison_operator])
 * **FloatUnaryOperator** ([cpp/include/operators/unary_impls/float_unary_operator.h][float_unary_operator])
