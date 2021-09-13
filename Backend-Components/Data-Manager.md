@@ -23,7 +23,7 @@ cpp/include/data_manager
 ├── sheet.h
 └── types.h
 ```
-[data_manager]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manger
+[data_manager](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manger)
 
 ## Description
 
