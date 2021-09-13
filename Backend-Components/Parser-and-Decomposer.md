@@ -3,10 +3,10 @@
 Parser and Decomposer are used to parse the formula string into function nodes and translate those nodes into a graph that CollectiveQueryPlan accepts. Decomposer is used to decompose all nodes in the given subtree according to the replacements defined. Parser parses the formula into an AST with the proper execution order. 
 
 ## File List
-```
-pkg/parser/parser.go
-pkg/decomposer/decomposer.go
-```
+
+[pkg/parser/parser.go](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/parser/parser.go)\
+[pkg/decomposer/decomposer.go](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/decomposer.go)
+
 
 ## Description
 
