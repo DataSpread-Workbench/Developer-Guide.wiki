@@ -34,6 +34,8 @@ cpp/include/data_manager
 
 *database_data_model* is the interface that queries and updates row and column information via SOCI connection. It is down through sending SQL statements to the database.
 
+*serialization-util.h* provides specializations of Write and Read for uint32_t, uint64_t, int, double, std::string, and CellValue.
+
 *embedded_data_model.h* is the basis of data_model, which all the other data_models are integrated from the **EmbeddedDataModel**. Only `SetData()` and `GetData()` are implemented in EmbeddedDataModel. Currently, there are 4 data model derived from the **EmbeddedDataModel**: **SimpleDataModel**, **RowOrientedModel**, **ColumnOrientedModel**, and **RcvDataModel**
 
 - **Row-oriented** (ROM) and **column-oriented** (COM) data models cover a rectangular region of the Sheet and store data as rows/columns as entries in a dynamic array.
