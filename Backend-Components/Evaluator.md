@@ -116,7 +116,7 @@ And **Algorithm** do the job of computation.
 3. Currently **SortedFilter** will reorder the original data. Thus order sensitive filter function can not be implemented by **SortedFilter**. When we directly output the result of FILTER to a range (e.g., ``B1:B5 = FILTER(A1:A5, A1:A5 < 5, A1:A5 <6)``), the filter is order-sensitive and the data after filtering need to be kept in the original order. However, in most of the cases, when the results of filters are passed to an Aggregate (e.g., ``B1 = SUM(FILTER(A1:A5, A1:A5 < 5, A1:A5 <6))``), the order is unimportant and **SortedFilter** can be used.
 
     To overcome this limitation,  there needs to be a new type of primitive called order-sensitive filter.
-    New algorithms are needed and [**Parser**](Parser-and-Decomposer) needs to distinguish order-sensitive filters and normal filters during decomposition.
+    New algorithms are needed and [**Parser**](Parser) needs to distinguish order-sensitive filters and normal filters during decomposition.
 
 ## Related Pull Requests
 
