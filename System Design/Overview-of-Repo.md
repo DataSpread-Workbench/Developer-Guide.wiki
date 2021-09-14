@@ -26,9 +26,9 @@ Below is a brief description of each folder in the back-end repository:
 The middle-end is written in Go, mainly responsible for handling HTTP requests and interacting with the back-end to resolve them.
 The middle-end code is located in the [pkg][pkg] folder of the back-end repository.
 Below is a brief description of each folder in the middle-end :
-1. [**Parser**](Parser)
-    * [pkg/decomposer][decomposer]: this contains the decomposer code in [**Parser**](Parser).
-    * [pkg/parser][parser]: this contains the parser code in [**Parser**](Parser).
+1. [**Graph-Constructor**](Graph-Constructor)
+    * [pkg/decomposer][decomposer]: this contains the decomposer code in [**Graph-Constructor**](Graph-Constructor).
+    * [pkg/parser][parser]: this contains the parser code in [**Graph-Constructor**](Graph-Constructor).
 2. [**Scheduler**](Formula-Scheduler)
     * [pkg/formula][formula]: this contains the definition of the formula of the [**Scheduler**](Formula-Scheduler) component.
     * [pkg/formulascheduler][formulascheduler]: this contains the main logic for the [**Scheduler**](Formula-Scheduler) component.
