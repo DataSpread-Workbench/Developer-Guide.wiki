@@ -51,11 +51,11 @@ The function in transfer.go (includes those in the swig_interface folder and col
 ## Limitation and Improvement
 
 **ErrorHandler**:
-- Memory created by New::primitive might not be correctly deleted after the program ends with ErrorWrapper
+- Memory created by New::primitive might not be correctly deleted after the program ends with ErrorWrapper (under *error_handler.h*)
 - Because SWIG will self create types from c++ code, type comparison currently uses if/else if instead of switch for cases. (`ErrorWrapperHandler` under *transfer.go*)
 - User has to manually change the type of returns from *pkg/transfer/transfer.go/ErrorWrapperHandler()* into desired type.
-- `getData()` and `setData()` (under data_manager_adapter.h) can only locate one cell at a time, meaning that only one data can be sent between c++ and go at a time. Changing the data structure sent between c++ and go might improve the performance.
-- Error Handler has not connected to the frontend. It only prints in the terminal
+- `getData()` and `setData()` can only locate one cell at a time, meaning that only one data can be sent between c++ and go at a time. Changing the data structure sent between c++ and go might improve the performance (under *data_manager_adapter.h*).
+- Error Handler has not connected to the frontend. It only prints in the terminal (under *transfer.h*)
 
 (Currently not report for files under swig_interface)
 
