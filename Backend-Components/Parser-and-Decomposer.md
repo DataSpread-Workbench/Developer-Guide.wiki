@@ -6,6 +6,7 @@ Parser and Decomposer are used to parse the formula string into function nodes a
 
 [pkg/parser/parser.go](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/parser/parser.go)\
 [pkg/decomposer/decomposer.go](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/decomposer.go)
+[pkg/parser/replacement.txt](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/replacements.txt)
 
 
 ## Description
