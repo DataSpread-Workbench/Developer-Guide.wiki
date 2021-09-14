@@ -27,25 +27,25 @@ Types [***(cpp/include/data_manager/types.h)***](https://github.com/DataSpread-W
 
 *data_manager.h* contains the main structure, **DataManager**, for holding the database. It holds global mapping from dataspread IDs to Dataspread objects, which can be obtained via `GetDataspreads()`. The sheet can also be obtained from sheet ID and dataspread ID with `GetSheet()`.
 
-*dataspread.h* is the Dataspread object that *data_manager* holds. A dataspread contains information about sheets and a connection string. DataSpread can also create, get and save sheet objects.
+*dataspread.h* is the Dataspread object that *DataManager* holds. A dataspread contains information about sheets and a connection string. DataSpread can also create, get and save sheet objects.
 
-*sheet.h* contains **sheet** object, which is held by **DataManager**. **sheet** is the most basic class that holds data. It contains basic functionality like `InsertRows()`, `GetData()`, `SetData()`, `DeleteColumns()`, etc., which the execution is based on the model used to hold the data.
+*sheet.h* contains **Sheet** object, which is held by **DataManager**. **Sheet** is the most basic class that holds data. It contains basic functionality like `InsertRows()`, `GetData()`, `SetData()`, `DeleteColumns()`, etc., which the execution is based on the model used to hold the data.
 
 *database_data_model* is the interface that queries and updates row and column information via SOCI connection. It is down through sending SQL statements to the database.
 
-*dynamic_array.h* contains adaptive **dynamicArray** (very similar to B+Tree) that keeps items in order, support query, update and order manipulation.
+*dynamic_array.h* contains adaptive **DynamicArray** (very similar to B+Tree) that keeps items in order, support query, update and order manipulation.
 
 *serialization-util.h* provides specializations of Write and Read for uint32_t, uint64_t, int, double, std::string, and CellValue.
 
-*range_reference.h* holds self-defined **RangeRegerence** with the format [start_col, start_row, end_col, end_row] that is used in different data_models
+*range_reference.h* holds self-defined **RangeReference** with the format [start_col, start_row, end_col, end_row] that is used in different data_models
 
 *embedded_data_model.h* is the basis of data_model, which all the other data_models are integrated from the **EmbeddedDataModel**. Only `SetData()` and `GetData()` are implemented in EmbeddedDataModel. Currently, there are 4 data model derived from the **EmbeddedDataModel**: **SimpleDataModel**, **RowOrientedModel**, **ColumnOrientedModel**, and **RcvDataModel**
 
-- **Row-oriented** (ROM) and **column-oriented** (COM) data models cover a rectangular region of the Sheet and store data as rows/columns as entries in a dynamic array.
-
 - **SimpleDataModel** is also included as a baseline for SetData/GetData times and is backed by a simple 2-dimensional row-major array.
 
-- **Row-column-value** (RCV) data models use a hash map from row-column position to cell value. Each Sheet has only one RCV data model that stores any data not stored in another data model.\
+- **RowOrientedModel** (ROM) and **ColumnOrientedModel** (COM) data models cover a rectangular region of the Sheet and store data as rows/columns as entries in a dynamic array.
+
+- **RcvDataModel** (RCV) data models use a hash map from row-column position to cell value. Each Sheet has only one RCV data model that stores any data not stored in another data model.\
 Database Table access was factored out of the Sheet class into the DatabaseDataModel, which is fixed in the upper-left corner of the Sheet.
 
 *formula_data_model.h* contains the structure **FormulaModel** that holds the Formula in desired cells. It is implemented with map that stores column as the key and the Rows' information as the value. The map is used to have quick access to the column. The formulas in rows are stored with a special counted Tree with a forward pointer to have quick access to the data (as range reference) in rows to minimize the space allocation and time complexity. 
