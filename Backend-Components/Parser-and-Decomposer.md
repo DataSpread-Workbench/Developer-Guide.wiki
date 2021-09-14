@@ -12,7 +12,7 @@ Parser and Decomposer are used to parse the formula string into function nodes a
 ## Description
 
 *Parser.go* contains function `Parse()` will parse the formula into an AST, each node can be of type int64, float64, string, *rangeReference, *cellReference, operation (*operationNode), and function (*functionNode). The function will go through the formula string char by char and queue up each portion. For example, the formula SUM(A1:A6) will be traversed char by char: S -> U -> M -> (, etc. then queued up into 'SUM', '(', 'A1:A6', ')' and each will be stored into *tempString*, and each component will be organized by operation priority defined in the *opPriority*. In the example above, 'SUM' and 'A1:A6' will be queued up into nodes (but 'A1:A6' will take priority due to the '()'). \
-(Note that `CellReferenceValidator()` and `RangeReferenceValidator()` are self-created validators that check if the input is the format that dataspread accepts.)
+(Note that `CellReferenceValidator()` and `RangeReferenceValidator()` are self-created validators that check if the input is the **cell** and **rangeRegerence** format that dataspread accepts.)
 
 *Decomposer.go* contains function `Init()` that initializes formula that is currently supported by the DataSptread, which are stored in the file *replacement.txt*. The function will parse the lefthand-side (defined as lhs) and the righthand-side (defined as rhs) for each supporting formula. `DecomposeTree()` will decompose the Tree previously created into an organized tree by operation and function (which the function is organized by function `decomposerFunc()` in the same file) 
 
