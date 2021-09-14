@@ -14,13 +14,13 @@ Data Manager uses different data models to store and manage data in a dataspread
   - **SimpleDataModel** [***(cpp/include/data_manager/data_models/simple_data_model.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/simple_data_model.h)
 - **data_structure**
   - **DynamicArray** [***(cpp/include/data_manager/data_structure/dynamic_array.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/dynamic_array.h)
-  - **Utils** [***(cpp/include/data_manager/data_structure/rom_com_util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/rom_com_util.h)
+  - Utils [***(cpp/include/data_manager/data_structure/rom_com_util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/rom_com_util.h)
 - **DataManager** [***(cpp/include/data_manager/data_manager.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_manager.h)
 - **Dataspread** [***(cpp/include/data_manager/dataspread.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/dataspread.h)
-- **RangeReference** [***(cpp/include/data_manager/range_reference.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/range_reference.h)
-- **Serialization Utils** [***(cpp/include/data_manager/serialization-util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/serialization-util.h)
+- RangeReference [***(cpp/include/data_manager/range_reference.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/range_reference.h)
+- Serialization Utils [***(cpp/include/data_manager/serialization-util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/serialization-util.h)
 - **Sheet** [***(cpp/include/data_manager/sheet.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/sheet.h)
-- **Types** [***(cpp/include/data_manager/types.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/types.h)
+- Types [***(cpp/include/data_manager/types.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/types.h)
 
 ## Description
 
