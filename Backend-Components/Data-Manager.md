@@ -51,14 +51,14 @@ Database Table access was factored out of the Sheet class into the DatabaseDataM
 *sheet.h* contains information about the current database; it controls and returns the information regarding the sheet opened in the backend. files under *data_models* are used to hold data is desired structure such that the performance in access data is optimized. 
 
 ## File List
-- cpp/include/data_manager/data_models
+- data_models
   - [cpp/include/data_manager/data_models/column_oriented_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/column_oriented_model.h)
   - [cpp/include/data_manager/data_models/database_data_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/database_data_model.h)
   - [cpp/include/data_manager/data_models/embedded_data_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/embedded_data_model.h)
   - [cpp/include/data_manager/data_models/rcv_data_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/rcv_data_model.h)
   - [cpp/include/data_manager/data_models/row_oriented_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/row_oriented_model.h)
   - [cpp/include/data_manager/data_models/simple_data_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/simple_data_model.h)
-- cpp/include/data_manager/data_structure
+- data_structure
   - [cpp/include/data_manager/data_structure/rom_com_util.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/rom_com_util.h)
   - [cpp/include/data_manager/data_structure/dynamic_array.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/dynamic_array.h)
 - [cpp/include/data_manager/range_reference.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/range_reference.h)
