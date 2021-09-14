@@ -12,7 +12,7 @@ Data Manager uses different data models to store and manage data in a dataspread
   - **RcvDataModel** [***(cpp/include/data_manager/data_models/rcv_data_model.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/rcv_data_model.h)
   - **RowOrientedModel** [***(cpp/include/data_manager/data_models/row_oriented_model.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/row_oriented_model.h)
   - **SimpleDataModel** [***(cpp/include/data_manager/data_models/simple_data_model.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/simple_data_model.h)
-- *data_structure*
+- **data_structure**
   - **DynamicArray** [***(cpp/include/data_manager/data_structure/dynamic_array.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/dynamic_array.h)
   - **Utils** [***(cpp/include/data_manager/data_structure/rom_com_util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/rom_com_util.h)
 - **DataManager** [***(cpp/include/data_manager/data_manager.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_manager.h)
