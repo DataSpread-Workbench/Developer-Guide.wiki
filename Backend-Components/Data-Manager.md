@@ -32,7 +32,7 @@ Data Manager uses different data models to store and manage data in a dataspread
 
 *database_data_model* is the interface that queries and updates row and column information via SOCI connection. It is down through sending SQL statements to the database.
 
-*dynamic_array.h* contains adaptive **dynamicArray** that keeps items in order, support query, update and order manipulation.
+*dynamic_array.h* contains adaptive **dynamicArray** (very similar to B+Tree) that keeps items in order, support query, update and order manipulation.
 
 *serialization-util.h* provides specializations of Write and Read for uint32_t, uint64_t, int, double, std::string, and CellValue.
 
