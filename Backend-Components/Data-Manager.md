@@ -46,10 +46,6 @@ Database Table access was factored out of the Sheet class into the DatabaseDataM
 
 *formula_data_model.h* contains the structure **FormulaModel** that holds the Formula in desired cells. It is implemented with map that stores column as the key and the Rows' information as the value. The map is used to have quick access to the column. The formulas in rows are stored with a special counted Tree with a forward pointer to have quick access to the data (as range reference) in rows to minimize the space allocation and time complexity. 
 
-### Dependencies
-
-*sheet.h* contains information about the current database; it controls and returns the information regarding the sheet opened in the backend. files under *data_models* are used to hold data is desired structure such that the performance in access data is optimized. 
-
 ### File List
 - data_models
   - [cpp/include/data_manager/data_models/column_oriented_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/column_oriented_model.h)
@@ -68,7 +64,11 @@ Database Table access was factored out of the Sheet class into the DatabaseDataM
 - [cpp/include/data_manager/serialization-util.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/serialization-util.h)
 - [cpp/include/data_manager/types.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/types.h)
 
-### Limitation and Improvement
+### Dependencies
+
+*sheet.h* contains information about the current database; it controls and returns the information regarding the sheet opened in the backend. files under *data_models* are used to hold data is desired structure such that the performance in access data is optimized. 
+
+## Limitation and Improvement
 
 - The dataspread will read data and save schema into SQLite. Changing row IDs or column names via other systems than our own will not notify and change the schema stored in SQLite by our system, causing the system to break.
 - Database data is queried through individual row IDs. (`GetData()` in *database_data_model*)
