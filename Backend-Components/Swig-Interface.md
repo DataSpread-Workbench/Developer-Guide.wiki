@@ -34,7 +34,7 @@ pkg/transfer
 
 *extend_instantiators.h* holds declarations of several functions that can be used in *swig_interface.cpp*. This folder currently has only two functions implemented: `CreateExtendMedian()` and `CreateNeweExtenSeqConcat()`. 
 
-*swig_interface.h* mainly responsible for node creation of formula input before evaluation with the database. It has function `InitAll()` that is used in `StartWebServer() (pkg/webserver/webserver.go)` to initialize operators in aggregation (and will end with `UnInitAll()`). Other functions such as `CreateAggregate()`, `CreateFilter()`, `CreateExtendInt()` will add node to the formula AST described in parser and decomposer. 
+*swig_interface.h* mainly responsible for node creation of formula input before evaluation with the database. It has function `InitAll()` that is used in `StartWebServer() (pkg/webserver/webserver.go)` to initialize operators in aggregation (and will end with `UnInitAll()`). Other functions such as `CreateAggregate()`, `CreateFilter()`, `CreateExtendInt()` will add node to the formula AST described in Graph Constructor. 
 
 *transfer.go* contains `transferPrimitiveAST()` to read AST from *parser.go* and change it to **Graph** structure that CollectiveQUeryPlan accepts. It also contains function that decomposes **errorWrapper** into return data and error message. 
 
