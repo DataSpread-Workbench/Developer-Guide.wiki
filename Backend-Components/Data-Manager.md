@@ -70,17 +70,16 @@ Database Table access was factored out of the Sheet class into the DatabaseDataM
 
 ## Limitation and Improvement
 
-- The dataspread will read data and save schema into SQLite. Changing row IDs or column names via other systems than our own will not notify and change the schema stored in SQLite by our system, causing the system to break.
+- The dataspread will read data and save schema into SQLite. Changing row IDs or column names via other systems than our own will not notify and change the schema stored in SQLite by our system, causing the system to break. (`DatabaseDataModel()` under *database_data_model.h*)
 - Database data is queried through individual row IDs. (`GetData()` in *database_data_model*)
-- Data models are not automatically created, destroyed, or expanded. The exception is the DatabaseDataModel, which has a special interface for inserting rows inside or outside of it.
-- Prepared statements for all database transactions are not cached. That is, every call to the data manager that needs to interact with the database will prepare a new statement.
-- In ROM, rows are stored in the DynamicArray as pointers to vectors, so data access has poor spatial locality. Likewise for COM.\
-Only single-column access is supported in the database table region. The system will throw DatabaseAccessError("Multicolumn access not yet implemented." in *database_data_model*.
-- When loading data from a SOCI blob to a data model, it is moved/copied 4 times, but ideally it would be copied only 1 time. It takes 3 copies of data to transform a blob into a stream in the data_manager::BlobToStream function, and then there is 1 more copy into the data model. When saving data from a data model to a SOCI blob, it is copied 3 times, but ideally it would be copied only 1 time. There is 1 copy from the data model into a stream, and then 2 more from the stream to a blob, which can be seen a few times in data_manager::Sheet::Save. It is not very difficult to get this down to 2 copies to load and 2 copies to save. However, it is possible to get it down to 1 copy by either implementing a stream interface directly on top of a SOCI blob or passing a position in the blob to every function.
+- Data models are not automatically created, destroyed, or expanded. The exception is the DatabaseDataModel, which has a special interface for inserting rows inside or outside of it. (almost all data models)
+- Prepared statements for all database transactions are not cached. That is, every call to the data manager that needs to interact with the database will prepare a new statement. (`GetData()` and `SetData()` under *database_data_model)
+- In ROM, rows are stored in the DynamicArray as pointers to vectors, so data access has poor spatial locality. Likewise for COM. (*column_oriented_model.h* and *row_oriented_model.h*)
+Only single-column access is supported in the database table region. The system will throw DatabaseAccessError("Multicolumn access not yet implemented." in *database_data_model*. (`GetData()` in *database_data_model*)
+- When loading data from a SOCI blob to a data model, it is moved/copied 4 times, but ideally it would be copied only 1 time. It takes 3 copies of data to transform a blob into a stream in the *data_manager::BlobToStream* function, and then there is 1 more copy into the data model. When saving data from a data model to a SOCI blob, it is copied 3 times, but ideally it would be copied only 1 time. There is 1 copy from the data model into a stream, and then 2 more from the stream to a blob, which can be seen a few times in *data_manager::Sheet::Save*. It is not very difficult to get this down to 2 copies to load and 2 copies to save. However, it is possible to get it down to 1 copy by either implementing a stream interface directly on top of a SOCI blob or passing a position in the blob to every function.
 - Changing the position of a ROM/COM is constant-time, but will cause all the data contained in it to be sent to the user database when it is saved. (`InsertRows()` in almost all data models)
-- The order of the Sheets in a Dataspread is always sent to the user data database when the Dataspread is Saved, even when nothing needs to be updated.
-- The order of row IDs and of columns in the table region is always sent to the user data database, even when nothing needs to be updated.
-- Functionality to track whether an RCV model was modified is provided, but RCV models are always sent to the user data database regardless of whether they were modified. This should not be difficult to fix.
+- The order of the Sheets in a Dataspread is always sent to the user data database when the Dataspread is Saved, even when nothing needs to be updated. (`Save()` under *sheet.h*)
+- The order of row IDs and of columns in the table region is always sent to the user data database, even when nothing needs to be updated. (`Save()` under *sheet.h*)
 
 ## Related Pull Requests
 
