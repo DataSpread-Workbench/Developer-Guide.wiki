@@ -41,9 +41,9 @@ Currently, 26 **operators** have been implemented in code. For more information,
    kMin : "Min"     
    kMax : "Max"    
     ```
-   `operators::kAdd, operators::kSubtract, operators::kMultiply, operators::kDivide` implement the basic arithmetic function. Keep in mind that when the two arguments to `operators::kDivide` are `int`, the function performs integer division.
+   **kAdd**, **kSubtract**, **kMultiply**, **kDivide** implement the basic arithmetic function. Keep in mind that when the two arguments to **kDivide` are `int`, the function performs integer division.
    
-   `operators::kMin` returns the smaller of the two arguments, while `operators::kMax` returns the larger.
+   **kMin** returns the smaller of the two arguments, while **kMax** returns the larger.
 
 * **Comparison Operators**:
 
@@ -56,9 +56,9 @@ Currently, 26 **operators** have been implemented in code. For more information,
     kGreaterEqual : ">="
     kLessEqual : "<="
     ```
-    `operators::kEqual` and `operators::kDifferent` should return opposite results for the same two parameters.
+    **kEqual** and **kDifferent** should return opposite results for the same two parameters.
     
-    Comparison operators can also be used to compare `std::string`. However, `operators::kGreater`, `operators::kLess`, `operators::kGreaterEqual` and `operators::kLessEqual` appear to be incorrect for some strings that begin or end with a space. For details, please refer to the associated test file [cpp/tests/operators/comparison_operators.cpp][comparison_operators_test].
+    Comparison operators can also be used to compare `std::string`. However, **kGreater**, **kLess**, **kGreaterEqual** and **kLessEqual** appear to be incorrect for some strings that begin or end with a space. For details, please refer to the associated test file [cpp/tests/operators/comparison_operators.cpp][comparison_operators_test].
 
 * **Float Unary Operators**:
     
@@ -82,23 +82,23 @@ Currently, 26 **operators** have been implemented in code. For more information,
     kPromoter : ?           // no specific symbol assigned currently
     kSquare : "kSquare"
     ```
-    `operators::kModule` takes two `int` as argument and returns the modulus of the first `int` divided by the second `int`.
+    **kModule** takes two `int` as argument and returns the modulus of the first `int` divided by the second `int`.
 
-    `operators::kConcat` ?? the function of this operator is not tested
+    **kConcat** ?? the function of this operator is not tested
 
-    `operators::kPower` takes two `int`s or `double`s as argument and returns the result that uses the first number as base and the second number as power.
+    **kPower** takes two `int`s or `double`s as argument and returns the result that uses the first number as base and the second number as power.
 
-    `operators::kPermut` takes two `int` that says `(a, b)` as argument and returns `a permute b`.
+    **kPermut** takes two `int` that says `(a, b)` as argument and returns `a permute b`.
 
-    `operators::k1` takes one argument that could be an `int`, a `double` or a `std::string`, and always return 1.
+    **k1** takes one argument that could be an `int`, a `double` or a `std::string`, and always return 1.
 
-    `operators::kFact` takes one `int` and return its factorial.
+    **kFact** takes one `int` and return its factorial.
 
-    `operators::kInt` takes one `double` and truncates it。
+    **kInt** takes one `double` and truncates it。
     
-    `operators::kPromoter` takes one `int` and convert it to a `double`.
+    **kPromoter** takes one `int` and convert it to a `double`.
 
-    `operators::kSquare` takes an `int` or a `double` and returns its square.
+    **kSquare** takes an `int` or a `double` and returns its square.
 
 
 ### File List
