@@ -3,7 +3,7 @@
 
 Data Manager uses different data models to store and manage data in a dataspread. Data models used to store data are the Row-Oriented Model, Column-Oriented Model, and Row-Column-Value Model for strong data. And Formula is stored in Special BTree. All different data models are oriented around *sheet.h*.
 
-## File List
+## Notation Map & File List
 
 - data_models
   - [column_oriented_model](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/column_oriented_model.h)
