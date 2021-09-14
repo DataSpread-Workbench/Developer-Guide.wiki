@@ -27,7 +27,7 @@ Types [***(cpp/include/data_manager/types.h)***](https://github.com/DataSpread-W
 
 *data_manager.h* contains the main structure, **DataManager**, for holding the database. It holds global mapping from dataspread IDs to Dataspread objects, which can be obtained via `GetDataspreads()`. The sheet can also be obtained from sheet ID and dataspread ID with `GetSheet()`.
 
-*dataspread.h* is the Dataspread object that *DataManager* holds. A dataspread contains information about sheets and a connection string. DataSpread can also create, get and save sheet objects.
+*dataspread.h* is the **DataSpread** object that **DataManager** holds. A **DataSpread** contains information about sheets and a connection string. **DataSpread** can also create, get and save **Sheet** objects.
 
 *sheet.h* contains **Sheet** object, which is held by **DataManager**. **Sheet** is the most basic class that holds data. It contains basic functionality like `InsertRows()`, `GetData()`, `SetData()`, `DeleteColumns()`, etc., which the execution is based on the model used to hold the data.
 
