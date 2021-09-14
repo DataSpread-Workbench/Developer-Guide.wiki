@@ -9,7 +9,7 @@ Our system will support nearly 500 functions, each of which could be decomposed 
 Below is a map between a list of concepts(they are classes or important functions) we will introduce and their location in the system.
 
 * **Operators** ([cpp/include/operators/operators.h][operators])
-* **Primitives** ([cpp/include/graph/types.h][https://github.com/DataSpread-Workbench/DataspreadBackend/tree/master/cpp/include/primitives])
+* **Primitives** ([cpp/include/graph/types.h][primitives])
 * **ClosedNumericBinaryOperators** ([cpp/include/operators/binary_impls/closed_numeric_binary_operator.h][closed_numeric_binary_operator])
 * **ComparisonOperators** ([cpp/include/operators/binary_impls/comparison_operator.h][comparison_operator])
 * **FloatUnaryOperator** ([cpp/include/operators/unary_impls/float_unary_operator.h][float_unary_operator])
@@ -84,7 +84,7 @@ Currently, 26 **operators** have been implemented in code. For more information,
     ```
     **kModule** takes two `int` as argument and returns the modulus of the first `int` divided by the second `int`.
 
-    **kConcat** ?? the function of this operator is not tested
+    **kConcat** the function of this operator is not tested
 
     **kPower** takes two `int`s or `double`s as argument and returns the result that uses the first number as base and the second number as power.
 
@@ -182,3 +182,4 @@ Numerous operators with non-mathematical functions remain unimplemented. For a c
 [typeless_operators]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/typeless_operators.h
 [unary_operator]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/unary_operator.h
 [comparison_operator]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/binary_impls/comparison_operator.h
+[primitives]:https://github.com/DataSpread-Workbench/DataspreadBackend/tree/master/cpp/include/primitives
