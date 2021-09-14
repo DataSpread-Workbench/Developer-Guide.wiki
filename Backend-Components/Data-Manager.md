@@ -19,9 +19,9 @@ Data Manager uses different data models to store and manage data in a dataspread
 - **Sheet** [***(cpp/include/data_manager/sheet.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/sheet.h)
 
 
-- Utils [***(cpp/include/data_manager/data_structure/rom_com_util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/rom_com_util.h)
-- Serialization Utils [***(cpp/include/data_manager/serialization-util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/serialization-util.h)
-- Types [***(cpp/include/data_manager/types.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/types.h)
+Utils [***(cpp/include/data_manager/data_structure/rom_com_util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/rom_com_util.h)\
+Serialization Utils [***(cpp/include/data_manager/serialization-util.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/serialization-util.h)\
+Types [***(cpp/include/data_manager/types.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/types.h)
 
 ## Description
 
