@@ -1,5 +1,5 @@
 # Introduction
-This page is designated for explaining replacement.txt ([pkg/decomposer/replacements.txt](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/replacements.txt)) file. This file is used in [*pkg/decomposer/decomposer.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/decomposer.go) to initialize formula that our system currently accepts.
+This page is designated for explaining replacement.txt ([pkg/decomposer/replacements.txt](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/replacements.txt)) file. This file is used in [*decomposer.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/decomposer.go) to initialize formula that our system currently accepts.
 
 (Regrettably, it is much easier to understand this by looking at examples than by reading the below description.)
 
