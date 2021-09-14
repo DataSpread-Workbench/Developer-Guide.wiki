@@ -6,7 +6,6 @@ Data Manager uses different data models to store and manage data in a dataspread
 ## Description
 
 ### Notation Map
-Below is a map between a list of concepts(they are classes or important functions) we will introduce and their location in the system.Notation Map
 
 - **DataManager** [***(cpp/include/data_manager/data_manager.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_manager.h)
 - **Dataspread** [***(cpp/include/data_manager/dataspread.h)***](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/dataspread.h)
