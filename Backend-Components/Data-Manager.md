@@ -50,7 +50,7 @@ Database Table access was factored out of the Sheet class into the DatabaseDataM
 
 *sheet.h* contains information about the current database; it controls and returns the information regarding the sheet opened in the backend. files under *data_models* are used to hold data is desired structure such that the performance in access data is optimized. 
 
-## File List
+### File List
 - data_models
   - [cpp/include/data_manager/data_models/column_oriented_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/column_oriented_model.h)
   - [cpp/include/data_manager/data_models/database_data_model.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/database_data_model.h)
@@ -68,7 +68,7 @@ Database Table access was factored out of the Sheet class into the DatabaseDataM
 - [cpp/include/data_manager/serialization-util.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/serialization-util.h)
 - [cpp/include/data_manager/types.h](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/types.h)
 
-## Limitation and Improvement
+### Limitation and Improvement
 
 - The dataspread will read data and save schema into SQLite. Changing row IDs or column names via other systems than our own will not notify and change the schema stored in SQLite by our system, causing the system to break.
 - Database data is queried through individual row IDs. (`GetData()` in *database_data_model*)
