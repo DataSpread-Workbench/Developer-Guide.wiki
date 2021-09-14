@@ -151,7 +151,7 @@ cpp/include/operators
 
 Except for `Access`, **operators** are almost exclusively associated with primitives. For example, `Aggregate("+", range_of_cells)` means `SUM(range_of_cells)`, while `Aggregate("*", range_of_cells)` means `PRODUCT(range_of_cells)`. When combined with primitives, **operators** can now operate on values in multiple cells rather than just one or two arguments.
 
-**Operators** can be used with `Aggregate, Transform, Extend`, and `Filter`. And the primitive header files in the ([cpp/include/primitives/][https://github.com/DataSpread-Workbench/DataspreadBackend/tree/master/cpp/include/primitives]) folder contain detailed information about these primitives. There are some examples in ([pkg/decomposer/replacement.txt][https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/replacements.txt]) to demonstrate how to decompose formulas using primitives and **operators**.
+**Operators** can be used with `Aggregate, Transform, Extend`, and `Filter`. And the primitive header files in the [cpp/include/primitives/][primitives] folder contain detailed information about these primitives. There are some examples in [pkg/decomposer/replacement.txt][replacement] to demonstrate how to decompose formulas using primitives and **operators**.
 
 ## Limitation and Improvement
 
@@ -183,3 +183,4 @@ Numerous operators with non-mathematical functions remain unimplemented. For a c
 [unary_operator]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/unary_operator.h
 [comparison_operator]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/operators/binary_impls/comparison_operator.h
 [primitives]:https://github.com/DataSpread-Workbench/DataspreadBackend/tree/master/cpp/include/primitives
+[replacement]:https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/decomposer/replacements.txt
