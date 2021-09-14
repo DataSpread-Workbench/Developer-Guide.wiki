@@ -25,6 +25,7 @@ Parser and Decomposer are used to parse the formula string into function nodes a
 - The current decomposer and parser (and transfer) are under go files, which will need to transfer to the c++ end to improve the performance and connect with **formula_data_model**
 - Documentation is needed for parser and decomposer
 - Basic test is needed for parser and decomposer
+- We can only parse self-defined cellReference or rangeReference ((A1:A10) for example, but cannot parse (A:A)), any other form is not accepted by our system.
 - Only a few of the functions are supported in the spreadsheet (see [link](https://docs.google.com/spreadsheets/d/14Falpjuy3rH2u-2DkVqmY6Js0sYqdnMpMH0jQ1V85jE/edit?usp=sharing) for all the formulas supported by the dataspread)
 
 ## Related Pull Requests
