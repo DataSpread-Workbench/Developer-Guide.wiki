@@ -4,26 +4,24 @@
 Data Manager uses different data models to store and manage data in a dataspread. Data models used to store data are the Row-Oriented Model, Column-Oriented Model, and Row-Column-Value Model for strong data. And Formula is stored in Special BTree. All different data models are oriented around *sheet.h*.
 
 ## File List
-```
+
 cpp/include/data_manager
 ├── data_models
-│   ├── column_oriented_model.h
-│   ├── database_data_model.h
-│   ├── embedded_data_model.h
-│   ├── rcv_data_model.h
-│   ├── row_oriented_model.h
-│   └── simple_data_model.h
+│   ├── [column_oriented_model](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/column_oriented_model.h)
+│   ├── [database_data_model](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/database_data_model.h)
+│   ├── [embedded_data_model](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/embedded_data_model.h)
+│   ├── [rcv_data_model](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/rcv_data_model.h)
+│   ├── [row_oriented_model](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/row_oriented_model.h)
+│   └── [simple_data_model](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_models/simple_data_model.h)
 ├── data_structure
-│   ├── dynamic_array.h
-│   └── rom_com_util.h
-├── data_manager.h
-├── dataspread.h
-├── range_reference.h
-├── serialization-util.h
-├── sheet.h
-└── types.h
-```
-[data_manager files](https://github.com/DataSpread-Workbench/DataspreadBackend/tree/master/cpp/include/data_manager)
+│   ├── [dynamic_array](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/dynamic_array.h)
+│   └── [rom_com_util](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_structure/rom_com_util.h)
+├── [data_manager](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/data_manager.h)
+├── [dataspread](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/dataspread.h)
+├── [range_reference](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/range_reference.h)
+├── [serialization-util](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/serialization-util.h)
+├── [sheet](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/sheet.h)
+└── [types](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/cpp/include/data_manager/types.h)
 
 ## Description
 
