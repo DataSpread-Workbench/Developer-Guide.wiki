@@ -12,8 +12,8 @@ Below is a brief description of each folder and files in the front-end repositor
 * [`src/state`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/state): It contains all [react recoil states](https://recoiljs.org/), which can be deemed as "global variables" that are used by different components.
 * [`src/utils/api`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api): this folder contains actions bound with API calls.
 * [`src/utils/colors`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/colors): this folder contains predefined colors and helper functions for retrieving colors.
-* [`src/utils/hooks`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/hooks): this folder contains higher level actions that are not bound with API calls (i.e., these actions would call actions in `src/utils/api` as subroutine.
-* [`src/utils/spreadsheet_utils`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/spreadsheet_utils): this folder contains helper functions and data types for spreadsheet.
+* [`src/utils/hooks`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/hooks): this folder contains higher level actions that are not bound with API calls (i.e., these actions would call actions in `src/utils/api` as subroutine).
+* [`src/utils/spreadsheet_utils`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/spreadsheet_utils): this folder contains helper functions and data types for the spreadsheet.
 
 
 ## Middle-end and Backend
