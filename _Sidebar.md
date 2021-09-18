@@ -9,7 +9,7 @@
     1. [Interactive Component](Interactive-Component)
     3. [API](API)
 7. Backend Components
-    1. [Formula Scheduler(?)](Formula-Scheduler)
+    1. [Formula Scheduler](Formula-Scheduler)
     2. [Graph Constructor](Graph-Constructor)
         1. [ReplacementFile](ReplacementFile-Syntax)
     3. [Collective Query Plan](Collective-Query-Plan)
