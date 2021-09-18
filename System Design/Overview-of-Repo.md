@@ -1,12 +1,22 @@
 Dataspread Workbench system can be divided into 3 parts: [**front-end**][dataspreadfrontend], [**middle-end**][dataspreadbackend], and [**back-end**][dataspreadbackend]. Here we will give an overview of them.
 
-## FrontEnd
+## Frontend
 
-The front-end is written in JavaScript, mainly responsible for interacting with users and converting user operations into requests.
-The front-end code is located in the front-end repository https://github.com/dataspread-workbench/DataspreadFrontend.
-@Zhenyu
+The frontend is written in JavaScript and TypeScript, mainly responsible for interacting with users and converting user operations into requests.
+The frontend code is located in the front-end repository https://github.com/dataspread-workbench/DataspreadFrontend.
 
-## MiddleEnd and Backend
+Below is a brief description of each folder and files in the front-end repository:
+
+* [`src/App.js`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/App.js): This is the main entrance of the frontend and the root component that serves as a container of all "subpages".
+* [`src/components`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/components): This folder contains a list of sub-folders, each of which is a component (either a page or a view component).
+* [`src/state`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/state): It contains all [react recoil states](https://recoiljs.org/), which can be deemed as "global variables" that are used by different components.
+* [`src/utils/api`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api): this folder contains actions bound with API calls.
+* [`src/utils/colors`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/colors): this folder contains predefined colors and helper functions for retrieving colors.
+* [`src/utils/hooks`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/hooks): this folder contains higher level actions that are not bound with API calls (i.e., these actions would call actions in `src/utils/api` as subroutine).
+* [`src/utils/spreadsheet_utils`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/spreadsheet_utils): this folder contains helper functions and data types for the spreadsheet.
+
+
+## Middle-end and Backend
 
 ### Overview
 
@@ -21,7 +31,7 @@ Below is a brief description of each folder in the back-end repository:
 * [scripts][scripts] : this folder contains some bash scripts or python scripts that might be useful in deployment, development, and debugging. Currently the folder only contains a python project that converts formulae into computational graphs in GraphViz format (see its readme).
 * [pkg][pkg] : this folder contains all the components of the middle-end which is written Go.
 
-### MiddleEnd
+### Middle-end
 
 The middle-end is written in Go, mainly responsible for handling HTTP requests and interacting with the back-end to resolve them.
 The middle-end code is located in the [pkg][pkg] folder of the back-end repository.
@@ -40,7 +50,7 @@ Below is a brief description of each folder in the middle-end :
     * [pkg/utils][utils]
     * [pkg/webserver][webserver]
 
-### BackEnd
+### Backend
 
 The back-end is written in C++, mainly responsible for performing intensive computation.
 The back-end code is located in the cpp folder of the back-end repository https://github.com/dataspread-workbench/DataspreadBackend.
