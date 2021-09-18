@@ -37,52 +37,77 @@ Below is a map between a list of concepts(they are classes or important function
 
 ### Concepts and Detailed Description
 
-**Evaluator** consists of a set of **Algorithm**s.
-Each **Algorithm** defines the format of its input data, the implementation of the evaluation algorithm, and the cost model.
 
-**Algorithm**s can be further divided into two categories: **AggregateAlgorithm**  and **FilterAlgorithm**.
-* **AggregateAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupAggregate``.
-It has an input adaptor, **GroupAggregateAdaptor**, responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **AggregateAlgorithm**.
+[**AddSheetPage**][AddSheetPage] is the
+ 		page for adding new sheet.
+ 		it is a wrapper and the major logic is located in the addsheetform under FormPopup.
 
-    Each **AggregateAlgorithm** takes an aggregation function, a sequence of data, as well as a set of range queries and returns the aggregation results of those range queries on the data sequence.
+[**App**][App] is the
+		home page components for the frontend page
+
+[**Cell**][Cell] is the
+		the cell component the datapread view
+
+[**ContextMenu**][ContextMenu] is the
+		the right click menu in the dataspread view
+
+[**DSPage**][DSPage] is the
+		stale component
+
+[**FormPopup**][FormPopup] is the
+		all the pop forms in the front end
+	
+[**FieldWithError**][FieldWithError] is the
+			A component including a field and an potential error message.
+			e.g. sheet name in the add sheet page.
+	
+[**forms**][forms] is the
+			A children component of the pop up with a container of multiple fields including a submit button.
+		
+[**AddCredentialsForm**][AddCredentialsForm] is the
+		
+[**AddDataSpreadForm**][AddDataSpreadForm] is the
+		
+[**AddSheetForm**][AddSheetForm] is the
+		
+[**InsertDataColumnForm**][InsertDataColumnForm] is the
+		
+[**InsertDerivedColumnForm**][InsertDerivedColumnForm] is the
+		
+[**SortRangeForm**][SortRangeForm] is the
+			Outdated components
+
+[**FormulaBar**][FormulaBar] is the
+		the formula bar in the dataspread view
+
+[**HoverDropdown**][HoverDropdown] is the
+		all the drop down manu from the top menu in the dataspread view
+
+[**LoginPage**][LoginPage] is the
+		the login page
+
+[**NotificationManager**][NotificationManager] is the
+		responsible for managing the error message poped in the front end
+
+[**OpenDataSpreadPage**][OpenDataSpreadPage] is the
+ 		page for Open DataSpread Page.
+ 		it is a wrapper and the major logic is located in the OpenDataSpreadForm under FormPopup.
+
+[**SqlGrid**][SqlGrid] is the
+		The container of the collection of cells
+
+[**StyleBar**][StyleBar] is the
+		the style bar in the dataspread view
+
+[**TabBar**][TabBar] is the
+		the bottom bar including sheets and add sheet in the dataspread view
+
+[**ToolBar**][ToolBar] is the
+		the very top menu bar in the dataspread view
 
 
-* **FilterAlgorithm** is the base class for all the execution algorithms of ``primitives::GroupFilter``.
-It has an input adaptor, **GroupFilterAdaptor**,  responsible for interacting with [**CollectiveQueryPlan**](Collective-Query-Plan) and collect input data in the required format of **FilterAlgorithm**.
-
-    Each **FilterAlgorithm** takes a set of data in a rectangular region, a set of criteria specifying the original single filters, and returns a data sequence for each filter.
-
-Currently, there are 3 **AggregateAlgorithm**s:
-
-* **BruteForceAggregate**  computes each aggregate independently without utilizing any shared computation.
-It is used when all other algorithms are not applicable.
-
-* **RunningTotalAggregate**  computes running totals
-on the data and each aggregate is a subtraction of two running totals.
-It is used when the binary operator of Aggregate is invertible(i.e.,
-``operators::BinaryOperator::GetInverse() != nullptr``).
-
-* **UnionFindAggregate**  keeps track
-of the aggregate result of each subrange with the same end in a union-find data
-structure. 
-Then moves the end, update the data structure and answer all the
-aggregates on subranges with different ends.
-Please refer to the draft of query optimization to understand how it works in detail.
-It is used when the binary operator of Aggregate is _relation-like_(i.e.,
-``operators::TypelessBinaryOperator::IsRelationLike() == True``).
-
-
-And there are 3 **FilterAlgorithm**s:
-
-* **BruteForceFilter**  computes each filter independently without utilizing any shared computation.
-It is used when all other algorithms are not applicable.
-
-* **SortedByHashFilter**  reorders data via a hash table so that elements with the same values will be on a continuous subrange in the new order. Then identifies the subrange for each filter and returns.
-It works only when all the filter criteria are equal criteria.
-
-* **SortedFilter**  reorders data in ascending order so that elements falling in an interval will be on a continuous subrange in the new order. 
-Then the results of filters are fetched by querying the B-tree built based on the new order.
-It is used when all the filter criteria are range criteria (i.e., each criterion corresponds to a continuous subset of **R** ).
+[**app**][app] is the
+		read the url of the page and show the related component
 
 ### File List
 
