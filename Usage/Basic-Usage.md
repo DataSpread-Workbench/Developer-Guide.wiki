@@ -4,7 +4,7 @@ Please click on the following link to be redirected to the appropriate Github re
 
 
 [User Guide (gitbook)][gitbook] |
-[User Guide (Repository)][repo]
+[User Guide (wiki)][wiki]
 
 [gitbook]:https://kcchang.gitbook.io/dataspread/
-[repo]:https://github.com/DataSpread-Workbench/user-guide
+[wiki]:https://github.com/DataSpread-Workbench/user-guide/wiki/Getting-Started
