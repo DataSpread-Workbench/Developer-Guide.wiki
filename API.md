@@ -13,7 +13,7 @@ This page describes how the frontend (React.js) uses the API to interact with th
 
 #### Middle-end (Golang)
 
-
+* [`pkg/routes/routes.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/routes/routes.go): This file includes functions that the frontend use to transfer user requests and communicate with the backend (by calling backend functions).
 
 ## API List
 
@@ -45,4 +45,8 @@ This page describes how the frontend (React.js) uses the API to interact with th
     * Parameters: `dataSpreadId`
 * GET `/columnnames`
     * Parameters: `tableName`, `dataSpreadId`
+
+## Function lists in Golang
+
+
 
