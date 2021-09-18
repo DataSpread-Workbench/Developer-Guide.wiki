@@ -17,7 +17,7 @@ This page describes how the frontend (React.js) uses the API to interact with th
 
 ## API List
 
-#### Preparation
+#### Pre-Load
 * **PrepareDB()**: prepare connections and statements when logging in
 * **GetDataSpreadList()**: read request with username and find data from `userdata/username.dat`
 
