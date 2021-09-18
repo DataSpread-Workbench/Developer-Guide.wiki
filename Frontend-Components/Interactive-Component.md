@@ -10,30 +10,29 @@ While [**CollectiveQueryPlan**](Collective-Query-Plan) focuses on handling the m
 
 ### Notation Map
 Below is a map between a list of concepts(they are classes or important functions) we will introduce and their location in the system.
-
-* **AddSheetPage** (src/components/AddSheetPage [AddSheetPage])
-* **App** (src/components/App [App])
-* **Cell** (src/components/Cell [Cell])
-* **ContextMenu** (src/components/ContextMenu [ContextMenu])
-* **DSPage** (src/components/DSPage [DSPage])
-* **FormPopup** (src/components/FormPopup [FormPopup])
-* **FieldWithError** (src/components/FormPopup/FieldWithError [FieldWithError])
-* **forms** (src/components/FormPopup/forms [forms])
-* **AddCredentialsForm** (src/components/FormPopup/forms/AddCredentialsForm [AddCredentialsForm])
-* **AddDataSpreadForm** (src/components/FormPopup/forms/AddDataSpreadForm [AddDataSpreadForm])
-* **AddSheetForm** (src/components/FormPopup/forms/AddSheetForm [AddSheetForm])
-* **InsertDataColumnForm** (src/components/FormPopup/forms/InsertDataColumnForm [InsertDataColumnForm])
-* **InsertDerivedColumnForm** (src/components/FormPopup/forms/InsertDerivedColumnForm [InsertDerivedColumnForm])
-* **SortRangeForm** (src/components/FormPopup/forms/SortRangeForm [SortRangeForm])
-* **FormulaBar** (src/components/FormulaBar [FormulaBar])
-* **HoverDropdown** (src/components/HoverDropdown [HoverDropdown])
-* **LoginPage** (src/components/LoginPage [LoginPage])
-* **NotificationManager** (src/components/NotificationManager [NotificationManager])
-* **OpenDataSpreadPage** (src/components/OpenDataSpreadPage [OpenDataSpreadPage])
-* **SqlGrid** (src/components/SqlGrid [SqlGrid])
-* **StyleBar** (src/components/StyleBar [StyleBar])
-* **TabBar** (src/components/TabBar [TabBar])
-* **ToolBar** (src/components/ToolBar [ToolBar])
+* **AddSheetPage** ([`src/components/AddSheetPage`][AddSheetPage])
+* **App** ([`src/components/App`][App])
+* **Cell** ([`src/components/Cell`][Cell])
+* **ContextMenu** ([`src/components/ContextMenu`][ContextMenu])
+* **DSPage** ([`src/components/DSPage`][DSPage])
+* **FormPopup** ([`src/components/FormPopup`][FormPopup])
+* **FieldWithError** ([`src/components/FormPopup/FieldWithError`][FieldWithError])
+* **forms** ([`src/components/FormPopup/forms`][forms])
+* **AddCredentialsForm** ([`src/components/FormPopup/forms/AddCredentialsForm`][AddCredentialsForm])
+* **AddDataSpreadForm** ([`src/components/FormPopup/forms/AddDataSpreadForm`][AddDataSpreadForm])
+* **AddSheetForm** ([`src/components/FormPopup/forms/AddSheetForm`][AddSheetForm])
+* **InsertDataColumnForm** ([`src/components/FormPopup/forms/InsertDataColumnForm`][InsertDataColumnForm])
+* **InsertDerivedColumnForm** ([`src/components/FormPopup/forms/InsertDerivedColumnForm`][InsertDerivedColumnForm])
+* **SortRangeForm** ([`src/components/FormPopup/forms/SortRangeForm`][SortRangeForm])
+* **FormulaBar** ([`src/components/FormulaBar`][FormulaBar])
+* **HoverDropdown** ([`src/components/HoverDropdown`][HoverDropdown])
+* **LoginPage** ([`src/components/LoginPage`][LoginPage])
+* **NotificationManager** ([`src/components/NotificationManager`][NotificationManager])
+* **OpenDataSpreadPage** ([`src/components/OpenDataSpreadPage`][OpenDataSpreadPage])
+* **SqlGrid** ([`src/components/SqlGrid`][SqlGrid])
+* **StyleBar** ([`src/components/StyleBar`][StyleBar])
+* **TabBar** ([`src/components/TabBar`][TabBar])
+* **ToolBar** ([`src/components/ToolBar`][ToolBar])
 
 
 ### Concepts and Detailed Description
@@ -87,29 +86,29 @@ It is used when all the filter criteria are range criteria (i.e., each criterion
 
 ### File List
 
-* [src/components/AddSheetPage][AddSheetPage]
-* [src/components/App][App]
-* [src/components/Cell][Cell]
-* [src/components/ContextMenu][ContextMenu]
-* [src/components/DSPage][DSPage]
-* [src/components/FormPopup][FormPopup]
-* [src/components/FormPopup/FieldWithError][FieldWithError]
-* [src/components/FormPopup/forms][forms]
-* [src/components/FormPopup/forms/AddCredentialsForm][AddCredentialsForm]
-* [src/components/FormPopup/forms/AddDataSpreadForm][AddDataSpreadForm]
-* [src/components/FormPopup/forms/AddSheetForm][AddSheetForm]
-* [src/components/FormPopup/forms/InsertDataColumnForm][InsertDataColumnForm]
-* [src/components/FormPopup/forms/InsertDerivedColumnForm][InsertDerivedColumnForm]
-* [src/components/FormPopup/forms/SortRangeForm][SortRangeForm]
-* [src/components/FormulaBar][FormulaBar]
-* [src/components/HoverDropdown][HoverDropdown]
-* [src/components/LoginPage][LoginPage]
-* [src/components/NotificationManager][NotificationManager]
-* [src/components/OpenDataSpreadPage][OpenDataSpreadPage]
-* [src/components/SqlGrid][SqlGrid]
-* [src/components/StyleBar][StyleBar]
-* [src/components/TabBar][TabBar]
-* [src/components/ToolBar][ToolBar]
+* [`src/components/AddSheetPage`][AddSheetPage]
+* [`src/components/App`][App]
+* [`src/components/Cell`][Cell]
+* [`src/components/ContextMenu`][ContextMenu]
+* [`src/components/DSPage`][DSPage]
+* [`src/components/FormPopup`][FormPopup]
+* [`src/components/FormPopup/FieldWithError`][FieldWithError]
+* [`src/components/FormPopup/forms`][forms]
+* [`src/components/FormPopup/forms/AddCredentialsForm`][AddCredentialsForm]
+* [`src/components/FormPopup/forms/AddDataSpreadForm`][AddDataSpreadForm]
+* [`src/components/FormPopup/forms/AddSheetForm`][AddSheetForm]
+* [`src/components/FormPopup/forms/InsertDataColumnForm`][InsertDataColumnForm]
+* [`src/components/FormPopup/forms/InsertDerivedColumnForm`][InsertDerivedColumnForm]
+* [`src/components/FormPopup/forms/SortRangeForm`][SortRangeForm]
+* [`src/components/FormulaBar`][FormulaBar]
+* [`src/components/HoverDropdown`][HoverDropdown]
+* [`src/components/LoginPage`][LoginPage]
+* [`src/components/NotificationManager`][NotificationManager]
+* [`src/components/OpenDataSpreadPage`][OpenDataSpreadPage]
+* [`src/components/SqlGrid`][SqlGrid]
+* [`src/components/StyleBar`][StyleBar]
+* [`src/components/TabBar`][TabBar]
+* [`src/components/ToolBar`][ToolBar]
 
 
 
