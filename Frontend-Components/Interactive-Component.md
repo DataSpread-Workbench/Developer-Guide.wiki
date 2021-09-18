@@ -38,76 +38,40 @@ Below is a map between a list of concepts(they are classes or important function
 ### Concepts and Detailed Description
 
 
-[**AddSheetPage**][AddSheetPage] is the
- 		page for adding new sheet.
- 		it is a wrapper and the major logic is located in the addsheetform under FormPopup.
+[**AddSheetPage**][AddSheetPage] contains the specifications for the page for adding new sheet.
+It is a wrapper and the major logic is located in the [**AddSheetForm**][AddSheetForm] under [**FormPopup**][FormPopup].
 
-[**App**][App] is the
-		home page components for the frontend page
+[**App**][App] contains the specifications for the home page component for the frontend page.
 
-[**Cell**][Cell] is the
-		the cell component the datapread view
+[**Cell**][Cell] contains the specifications for the cell component of the spreadsheet view.
 
-[**ContextMenu**][ContextMenu] is the
-		the right click menu in the dataspread view
+[**ContextMenu**][ContextMenu] contains the specifications for the right click menu in the spreadsheet view.
 
-[**DSPage**][DSPage] is the
-		stale component
+[**DSPage**][DSPage] contains the specifications for a stale component that will be removed later.
 
-[**FormPopup**][FormPopup] is the
-		all the pop forms in the front end
-	
-[**FieldWithError**][FieldWithError] is the
-			A component including a field and an potential error message.
-			e.g. sheet name in the add sheet page.
-	
-[**forms**][forms] is the
-			A children component of the pop up with a container of multiple fields including a submit button.
-		
-[**AddCredentialsForm**][AddCredentialsForm] is the
-		
-[**AddDataSpreadForm**][AddDataSpreadForm] is the
-		
-[**AddSheetForm**][AddSheetForm] is the
-		
-[**InsertDataColumnForm**][InsertDataColumnForm] is the
-		
-[**InsertDerivedColumnForm**][InsertDerivedColumnForm] is the
-		
-[**SortRangeForm**][SortRangeForm] is the
-			Outdated components
+[**FieldWithError**][FieldWithError] contains the specifications for the component including a field and a potential error message. 
+For example, if you type an illegal sheet name on the add sheet page, you will see an error formed by [**FieldWithError**][FieldWithError].
 
-[**FormulaBar**][FormulaBar] is the
-		the formula bar in the dataspread view
+[**forms**][forms] contains the detailed specifications for all the pop forms in the front end.
 
-[**HoverDropdown**][HoverDropdown] is the
-		all the drop down manu from the top menu in the dataspread view
+[**FormulaBar**][FormulaBar] contains the specifications for the formula bar in the spreadsheet view
 
-[**LoginPage**][LoginPage] is the
-		the login page
+[**HoverDropdown**][HoverDropdown] contains the specifications for all the drop-down menu from the top menu in the spreadsheet view
 
-[**NotificationManager**][NotificationManager] is the
-		responsible for managing the error message poped in the front end
+[**LoginPage**][LoginPage] contains the specifications for the login page.
 
-[**OpenDataSpreadPage**][OpenDataSpreadPage] is the
- 		page for Open DataSpread Page.
- 		it is a wrapper and the major logic is located in the OpenDataSpreadForm under FormPopup.
+[**NotificationManager**][NotificationManager] contains the specifications for all the error message poped in the front end.
 
-[**SqlGrid**][SqlGrid] is the
-		The container of the collection of cells
+[**OpenDataSpreadPage**][OpenDataSpreadPage] contains the specifications for the page for open DataSpread.
+It is a wrapper and the major logic is located in the OpenDataSpreadForm under [**FormPopup**][FormPopup].
 
-[**StyleBar**][StyleBar] is the
-		the style bar in the dataspread view
+[**SqlGrid**][SqlGrid] contains the specifications for the container of the collection of cells.
 
-[**TabBar**][TabBar] is the
-		the bottom bar including sheets and add sheet in the dataspread view
+[**StyleBar**][StyleBar] contains the specifications for the style bar in the spreadsheet view.
 
-[**ToolBar**][ToolBar] is the
-		the very top menu bar in the dataspread view
+[**TabBar**][TabBar] contains the specifications for the bottom bar including sheets and add sheets in the spreadsheet view.
 
-
-[**app**][app] is the
-		read the url of the page and show the related component
+[**ToolBar**][ToolBar] contains the specifications for the very top menu bar in the spreadsheet view.
 
 ### File List
 
