@@ -18,66 +18,77 @@ This page describes how the frontend (React.js) uses the API to interact with th
 ## API List
 
 #### Preparation
-* PrepareDB(): prepare connections and statements when logging in
-* GetDataSpreadList(): read request with username and find data from `userdata/username.dat`
+* **PrepareDB()**: prepare connections and statements when logging in
+* **GetDataSpreadList()**: read request with username and find data from `userdata/username.dat`
 
 #### Account
-* POST `/login`
-    * Data: `username`, `password`
-* POST `/signup`
-    * Data: `username`, `password`
+* **Login()**: checks if the username, password pair is valid
+  * POST `/login`
+  * Data: `username`, `password`
+
+* **SignUp()**: adds the username with password to `userdata/login.dat` if the username has not been previously added
+  * POST `/signup`
+  * Data: `username`, `password`
 
 #### Credentials
-* GET `/credentials`
-* POST `/addcredentials`
-    * Data: 
-* POST `/removecredentials`
-    * Data: `id`
+* **GetCredentials()**: gets credential from `userdata/username.dat`
+  * GET `/credentials`
+
+* **AddCredentials()**: adds credential to `userdata/username.dat`
+  * POST `/addcredentials`
+  * Data: 
+
+* **RemoveCredentials()**: removes credential from `userdata/username.dat`
+  * POST `/removecredentials`
+  * Data: `id`
 
 #### Dataspread
+* **AddDataSpread()**: adds new DataSpread json object to `dbdata/datapreadId.json`
+* **OpenDataSpread()**: opens the dataspread from `dbdata/datapreadId.json` if not in memory and the user has been verified
 * GET `/dataspreadlist`
 * POST `/adddataspread`
     * Data: `name`, `credentialsId`, `database`
 * `/opendataspread?dataSpreadId={dataspread_id}`
 
 #### Database
-* GET `/databasenames`
-    * Parameters: `credentialsId`
-* GET `/tablenames`
-    * Parameters: `dataSpreadId`
-* GET `/sheetlist`
-    * Parameters: `dataSpreadId`
-* GET `/columnnames`
-    * Parameters: `tableName`, `dataSpreadId`
 
-## Function lists in Golang
+* **GetDatabaseNames()**: gets database names with credentialId from `userdata/username.dat`
+  * GET `/databasenames`
+  * Parameters: `credentialsId`
 
+* **GetTableNames()**: gets table names from `dbdata/dataSpreadId.json`
+  * GET `/tablenames`
+  * Parameters: `dataSpreadId`
 
-Login()
-SignUp()
-GetCredentials()
-AddCredentials()
-RemoveCredentials()
-GetDatabaseNames()
-GetTableNames()
-GetSheetList()
-GetColumnNames()
-AddDataSpread()
-OpenDataSpread()
-addSheet()
-updateCursorCell()
-getMetadata()
-getAllData()
-getStyles()
-getRowRange()
-updateCell()
-updateRow()
-insertRow()
-deleteRows()
-updateStyles()
-moveRows()
-sortRows()
-swapRows()
-insertColumn()
-deleteColumns()
+* **GetSheetList()**:  gets sheet list from `dbdata/dataSpreadId.json` if not already in memory
+  * GET `/sheetlist`
+  * Parameters: `dataSpreadId`
+
+* **GetColumnNames()**: gets columnlist from `dbdata/dataSpreadId.json`
+  * GET `/columnnames`
+  * Parameters: `tableName`, `dataSpreadId`
+
+#### Sheets
+* **addSheet()**: adds a new sheet to dataspread
+* **updateStyles()**: update sheets style
+
+#### cells
+* **updateCursorCell()**: updates cell pointed by cursor
+* **getMetadata()**: gets metadata from table region (row, column)
+* **getAllData()**: gets all data from table
+* **getStyles()**: gets sheets style
+* **updateCell()**: updates the cell (add and calculate formula)
+
+#### Rows
+* **getRowRange()**: gets the range of the row
+* **updateRow()**: updates a row
+* **insertRow()**: inserts a row
+* **deleteRows()**: deletes a row
+* **moveRows()**: moves rows
+* **sortRows()**: sorts rows
+* **swapRows()**: swaps rows
+
+#### Columns
+* **insertColumn()**: inserts a column
+* **deleteColumns()**: deletes columns
 
