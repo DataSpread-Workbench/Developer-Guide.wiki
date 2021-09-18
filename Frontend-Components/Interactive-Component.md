@@ -7,21 +7,14 @@ Each sub-component in [**Interactive Component**](Interactive-Component) can be 
 ## Description
 
 ### Notation Map
-Below is a map between a list of concepts(they are classes or important functions) we will introduce and their location in the system.
+Below is a map between a list of concepts we will introduce and their location in the system.
 * **AddSheetPage** ([`src/components/AddSheetPage`][AddSheetPage])
 * **App** ([`src/components/App`][App])
 * **Cell** ([`src/components/Cell`][Cell])
 * **ContextMenu** ([`src/components/ContextMenu`][ContextMenu])
 * **DSPage** ([`src/components/DSPage`][DSPage])
-* **FormPopup** ([`src/components/FormPopup`][FormPopup])
 * **FieldWithError** ([`src/components/FormPopup/FieldWithError`][FieldWithError])
 * **forms** ([`src/components/FormPopup/forms`][forms])
-* **AddCredentialsForm** ([`src/components/FormPopup/forms/AddCredentialsForm`][AddCredentialsForm])
-* **AddDataSpreadForm** ([`src/components/FormPopup/forms/AddDataSpreadForm`][AddDataSpreadForm])
-* **AddSheetForm** ([`src/components/FormPopup/forms/AddSheetForm`][AddSheetForm])
-* **InsertDataColumnForm** ([`src/components/FormPopup/forms/InsertDataColumnForm`][InsertDataColumnForm])
-* **InsertDerivedColumnForm** ([`src/components/FormPopup/forms/InsertDerivedColumnForm`][InsertDerivedColumnForm])
-* **SortRangeForm** ([`src/components/FormPopup/forms/SortRangeForm`][SortRangeForm])
 * **FormulaBar** ([`src/components/FormulaBar`][FormulaBar])
 * **HoverDropdown** ([`src/components/HoverDropdown`][HoverDropdown])
 * **LoginPage** ([`src/components/LoginPage`][LoginPage])
@@ -82,8 +75,15 @@ It is a wrapper and the major logic is located in the OpenDataSpreadForm under [
 * [`src/components/Cell`][Cell]
 * [`src/components/ContextMenu`][ContextMenu]
 * [`src/components/DSPage`][DSPage]
+* [`src/components/FormPopup`][FormPopup]
 * [`src/components/FormPopup/FieldWithError`][FieldWithError]
 * [`src/components/FormPopup/forms`][forms]
+* [`src/components/FormPopup/forms/AddCredentialsForm`][AddCredentialsForm]
+* [`src/components/FormPopup/forms/AddDataSpreadForm`][AddDataSpreadForm]
+* [`src/components/FormPopup/forms/AddSheetForm`][AddSheetForm]
+* [`src/components/FormPopup/forms/InsertDataColumnForm`][InsertDataColumnForm]
+* [`src/components/FormPopup/forms/InsertDerivedColumnForm`][InsertDerivedColumnForm]
+* [`src/components/FormPopup/forms/SortRangeForm`][SortRangeForm]
 * [`src/components/FormulaBar`][FormulaBar]
 * [`src/components/HoverDropdown`][HoverDropdown]
 * [`src/components/LoginPage`][LoginPage]
