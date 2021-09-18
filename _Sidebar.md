@@ -6,8 +6,7 @@
 4. [ Overview of Repo](Overview-of-Repo)
 4. [Docker and Configuration](Docker-And-Configuration)
 6. Frontend(JS) Components
-    1. [Credential Manager](Credential-Manager)
-    2. [X-Spreadsheet Core Module](X-spreadsheet-Module)
+    1. [Interactive Component](Interactive-Component)
     3. [API](API)
 7. Backend Components
     1. [Formula Scheduler(?)](Formula-Scheduler)
