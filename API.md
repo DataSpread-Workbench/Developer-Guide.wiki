@@ -17,6 +17,10 @@ This page describes how the frontend (React.js) uses the API to interact with th
 
 ## API List
 
+#### Preparation
+* PrepareDB(): prepare connections and statements when logging in
+* GetDataSpreadList(): read request with username and find data from `userdata/username.dat`
+
 #### Account
 * POST `/login`
     * Data: `username`, `password`
@@ -49,4 +53,31 @@ This page describes how the frontend (React.js) uses the API to interact with th
 ## Function lists in Golang
 
 
+Login()
+SignUp()
+GetCredentials()
+AddCredentials()
+RemoveCredentials()
+GetDatabaseNames()
+GetTableNames()
+GetSheetList()
+GetColumnNames()
+AddDataSpread()
+OpenDataSpread()
+addSheet()
+updateCursorCell()
+getMetadata()
+getAllData()
+getStyles()
+getRowRange()
+updateCell()
+updateRow()
+insertRow()
+deleteRows()
+updateStyles()
+moveRows()
+sortRows()
+swapRows()
+insertColumn()
+deleteColumns()
 
