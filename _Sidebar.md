@@ -4,12 +4,11 @@
 3. [User Guide](Basic-Usage)
 4. [System Architecture](System-Architecture)
 4. [ Overview of Repo](Overview-of-Repo)
-5. Frontend(JS, Go) Components
+4. [Docker and Configuration](Docker-And-Configuration)
+6. Frontend(JS) Components
     1. [Credential Manager](Credential-Manager)
     2. [X-Spreadsheet Core Module](X-spreadsheet-Module)
-    3. [Frontend-AddSheetPage](Frontend-AddSheet)
-    4. [Frontend Index](Frontend-Index)
-    5. [API](API)
+    3. [API](API)
 7. Backend Components
     1. [Formula Scheduler(?)](Formula-Scheduler)
     2. [Graph Constructor](Graph-Constructor)
