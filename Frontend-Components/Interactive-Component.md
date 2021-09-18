@@ -1,10 +1,8 @@
 ## Introduction
 
-**Evaluator** provides a list of algorithms for [**CollectiveQueryPlan**](Collective-Query-Plan) to evaluate groupers. 
-A grouper is a node resolving the computation of a set of nodes in the collective query plan.
-It is the mechanism in our framework to utilize shared computation and execute them efficiently and jointly.
-While [**CollectiveQueryPlan**](Collective-Query-Plan) focuses on handling the massive graph structure and the complicated dependencies between spreadsheet formulae to form groupers,
-**Evaluator** focuses on abstracted problems of how to evaluate a set of primitives of the same type most efficiently without worrying about their dependencies and relationships.
+The [**Interactive Component**](Interactive-Component) keeps the specification for all the interactive elements in our front-end pages.
+This component located the `component` folder of the front-end repo.
+Each sub-component in [**Interactive Component**](Interactive-Component) can be mapped to a certain element in the frontend.
 
 ## Description
 
@@ -36,7 +34,11 @@ Below is a map between a list of concepts(they are classes or important function
 
 
 ### Concepts and Detailed Description
-
+ [**Interactive Component**](Interactive-Component) consists of a set of relatively independent sub-components.
+ Each sub-component corresponds to a folder in the front end consist of two files `index.js` and `SubComponentName.css/scss`.
+`index.js` defines how this component reacts to each interaction from users.
+`SubComponentName.css/scss` describes how HTML elements are displayed on the screen.
+Below is a walk-through of the functionality in each sub-component.
 
 [**AddSheetPage**][AddSheetPage] contains the specifications for the page for adding new sheet.
 It is a wrapper and the major logic is located in the [**AddSheetForm**][AddSheetForm] under [**FormPopup**][FormPopup].
@@ -45,7 +47,7 @@ It is a wrapper and the major logic is located in the [**AddSheetForm**][AddShee
 
 [**Cell**][Cell] contains the specifications for the cell component of the spreadsheet view.
 
-[**ContextMenu**][ContextMenu] contains the specifications for the right click menu in the spreadsheet view.
+[**ContextMenu**][ContextMenu] contains the specifications for the right-click menu in the spreadsheet view.
 
 [**DSPage**][DSPage] contains the specifications for a stale component that will be removed later.
 
@@ -60,7 +62,7 @@ For example, if you type an illegal sheet name on the add sheet page, you will s
 
 [**LoginPage**][LoginPage] contains the specifications for the login page.
 
-[**NotificationManager**][NotificationManager] contains the specifications for all the error message poped in the front end.
+[**NotificationManager**][NotificationManager] contains the specifications for all the error messages popped in the front end.
 
 [**OpenDataSpreadPage**][OpenDataSpreadPage] contains the specifications for the page for open DataSpread.
 It is a wrapper and the major logic is located in the OpenDataSpreadForm under [**FormPopup**][FormPopup].
@@ -102,6 +104,7 @@ It is a wrapper and the major logic is located in the OpenDataSpreadForm under [
 
 
 ### Dependencies
+[**Interactive Component**](Interactive-Component) communicates with our back-end through [**API**](API).
 
 
 [AddSheetPage]: https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/src/components/AddSheetPage
