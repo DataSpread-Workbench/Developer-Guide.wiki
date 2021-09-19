@@ -4,7 +4,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 ## Description
 
-*Formulascheduler.go* contains functions that handles formulas defined in dataspread sheet. `CreateCompressedDependencyTable()` is used to create compressed dependency table that is used in `LoadDataSpreadSheet()` under *utils.go*. `EvaluateAll()` and `EvaluateNecessary()` is used to return the data evaluated from **CollectiveQueryPlan** to the cell that needs to load or updated
+*Formulascheduler.go* uses `On-the-fly Scheduling algorithm` [(Anti-Freeze for Large and Complex Spreadsheets: Asynchronous Formula Computation, p1286)](https://dl.acm.org/doi/abs/10.1145/3299869.3319876) that handles and schedules formulas defined in dataspread sheet. `CreateCompressedDependencyTable()` is used to create compressed dependency table that is used in `LoadDataSpreadSheet()` under *utils.go*. `EvaluateAll()` and `EvaluateNecessary()` is used to return the data evaluated from **CollectiveQueryPlan** to the cell that needs to load or updated. Formulascheduler 
 
 *dependencygraph.go* is used to create a dependency graph. It will treat *CellReference*, *RangeReference*, *OperationNode*, and *FunctionNode* as Nodes to the graph and add directed edges if there is any dependency. For example, A1 = B1 + C1 will be decomposed into graph with `A1`, `B1`, `C1` as the nodes and edges `B1 -> A1` and `C1 -> A1`.
 
