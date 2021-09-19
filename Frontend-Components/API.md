@@ -25,14 +25,7 @@ Below are handling functions in the middle end (in `pkg/routes/routes.go`) class
 #### Account and credentials
 This module includes helper functions and API for the authentication system.
 
-The authentication system uses a [JWT token](https://jwt.io/). Golang-end creates a JWT token upon a valid login, and this token will be sent to the Frontend. The frontend keeps received token and carries it on each http request and on Websocket initialization. The backend validates JWT token from the frontend to authenticate user.
-
-1. Golang-end function **CreateToken** creates a token using ACCESS_SECRET variable and key.
-2. In **Login** function, a valid login will send token and its expiration timestamp to the frontend.
-3. **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**. **ExtractToken** reads token from HTTP header, while **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
-4. ACCESS_SECRET environment variable should be configured for the token creation. e.g. export ACCESS_SECRET=12345678901234567890
-5. Frontend uses _window.localStorage_ "ds_token" field to store JWT token.
-6. Frontend sends JWT token through _Authorization_ HTTP header to the backend. 
+The authentication system uses a [JWT token](https://jwt.io/). Golang-end creates a JWT token upon a valid login with a **CreateToken** function using an ACCESS_SECRET environment variable (e.g. `export ACCESS_SECRET=12345678901234567890`) and key. This token, together with its expiration timestamp, will be sent to the Frontend, which uses _window.localStorage_ "ds_token" field to store the token. The frontend keeps received token and carries it on each http request and on Websocket initialization.  Frontend sends JWT token through _Authorization_ HTTP header to the backend, and the backend validates JWT token from the frontend to authenticate user with **extractUserFromToken**. **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**: **ExtractToken** reads token from HTTP header, while **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
 
 Related functions and APIs are listed as followed:
 
