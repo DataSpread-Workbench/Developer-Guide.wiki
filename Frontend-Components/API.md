@@ -18,10 +18,10 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
 * [`pkg/utils/utils.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go): This file includes utility functions that are used by functions handling API requests.
 
 ## API and handling functions
+Below are handling functions in the middle end (in `pkg/routes/routes.go`) and corresponding API, if any.
 
 #### Pre-Load
-* **PrepareDB()**: prepare connections and statements when logging in
-
+* **PrepareDB()**: prepares connections and statements when logging in
 
 #### Account
 * **Login()**: checks if the username, password pair is valid
@@ -36,7 +36,7 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
   * `GET` `/credentials`
 * **AddCredentials()**: adds credential to `userdata/username.dat`
   * `POST` `/addcredentials`
-    * Data: 
+    * Data: credential data
 * **RemoveCredentials()**: removes credential from `userdata/username.dat`
   * `POST` `/removecredentials`
     * Data: `id`
@@ -47,7 +47,7 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
 * **AddDataSpread()**: adds new DataSpread json object to `dbdata/datapreadId.json`
   * `POST` `/adddataspread`
     * Data: `name`, `credentialsId`, `database`
-* **OpenDataSpread()**: opens the dataspread from `dbdata/datapreadId.json` if not in memory and the user has been verified
+* **OpenDataSpread()**: opens the dataspread from `dbdata/datapreadId.json` if not in memory and the user has been verified. It shall then keep reading messages from the web socket and call subroutines bases on the content of the messages (See the "Sheets", "Cells", "Rows", and "Columns" sections for the subroutines).
   * `/opendataspread?dataSpreadId={dataspread_id}`
 
 #### Database
@@ -61,22 +61,22 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
 * **GetSheetList()**:  gets sheet list from `dbdata/dataSpreadId.json` if not already in memory
   * `GET` `/sheetlist`
     * Parameters: `dataSpreadId`
-* **GetColumnNames()**: gets columnlist from `dbdata/dataSpreadId.json`
+* **GetColumnNames()**: gets column list from `dbdata/dataSpreadId.json`
   * `GET` `/columnnames`
     * Parameters: `tableName`, `dataSpreadId`
 
-#### Sheets
+#### Sheets (see `OpenDataSpread()`)
 * **addSheet()**: adds a new sheet to dataspread
-* **updateStyles()**: update sheets style
+* **updateStyles()**: updates sheets style
 
-#### cells
+#### Cells (see `OpenDataSpread()`)
 * **updateCursorCell()**: updates cell pointed by cursor
 * **getMetadata()**: gets metadata from table region (row, column)
 * **getAllData()**: gets all data from table
 * **getStyles()**: gets sheets style
 * **updateCell()**: updates the cell (add and calculate formula)
 
-#### Rows
+#### Rows (see `OpenDataSpread()`)
 * **getRowRange()**: gets the range of the row
 * **updateRow()**: updates a row
 * **insertRow()**: inserts a row
@@ -85,7 +85,7 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
 * **sortRows()**: sorts rows
 * **swapRows()**: swaps rows
 
-#### Columns
+#### Columns (see `OpenDataSpread()`)
 * **insertColumn()**: inserts a column
 * **deleteColumns()**: deletes columns
 
