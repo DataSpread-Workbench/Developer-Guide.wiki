@@ -18,7 +18,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 ### Dependencies
 
-*utils.go* and *routes.go* will call functions in Formula Scheduler to update for obtain cell information such as values calculated in the backend. And Formula Scheduler uses **CollectiveQueryPlan** as the tool to evaluate the formula in dataspread.
+[*utils.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go) and [*routes.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/routes/routes.go) will call functions in *FormulaScheduler.go* to register formulas from cells that user entered, and **FormulaScheduler** will schedule those formulas in evaluation order on-the-fly and decompose it to **CollectiveQueryPlan** at the same time. And will evaluate the value with **CollectiveQueryPlan** and returns the result back to the frontend.
 
 ## Limitation and Improvement
 
