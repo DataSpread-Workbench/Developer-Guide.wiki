@@ -21,18 +21,14 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
 ## API and handling functions
 Below are handling functions in the middle end (in `pkg/routes/routes.go`) and corresponding API, if any.
 
-#### Pre-Load
-* **PrepareDB()**: prepares connections and statements when logging in
 
-#### Account
+#### Account and credentials
 * **Login()**: checks if the username, password pair is valid
   * `POST` `/login`
     * Data: `username`, `password`
 * **SignUp()**: adds the username with password to `userdata/login.dat` if the username has not been previously added
   * `POST` `/signup`
     * Data: `username`, `password`
-
-#### Credentials
 * **GetCredentials()**: gets credential from `userdata/username.dat`
   * `GET` `/credentials`
 * **AddCredentials()**: adds credential to `userdata/username.dat`
@@ -52,7 +48,7 @@ Below are handling functions in the middle end (in `pkg/routes/routes.go`) and c
   * `/opendataspread?dataSpreadId={dataspread_id}`
 
 #### Database
-
+* **PrepareDB()**: prepares connections and statements when logging in
 * **GetDatabaseNames()**: gets database names with credentialId from `userdata/username.dat`
   * `GET` `/databasenames`
     * Parameters: `credentialsId`
@@ -66,27 +62,26 @@ Below are handling functions in the middle end (in `pkg/routes/routes.go`) and c
   * `GET` `/columnnames`
     * Parameters: `tableName`, `dataSpreadId`
 
-#### Sheets (see `OpenDataSpread()`)
-* **addSheet()**: adds a new sheet to dataspread
-* **updateStyles()**: updates sheets style
+#### Sheet operation subroutines (see `OpenDataSpread()`)
 
-#### Cells (see `OpenDataSpread()`)
-* **updateCursorCell()**: updates cell pointed by cursor
-* **getMetadata()**: gets metadata from table region (row, column)
-* **getAllData()**: gets all data from table
-* **getStyles()**: gets sheets style
-* **updateCell()**: updates the cell (add and calculate formula)
-
-#### Rows (see `OpenDataSpread()`)
-* **getRowRange()**: gets the range of the row
-* **updateRow()**: updates a row
-* **insertRow()**: inserts a row
-* **deleteRows()**: deletes a row
-* **moveRows()**: moves rows
-* **sortRows()**: sorts rows
-* **swapRows()**: swaps rows
-
-#### Columns (see `OpenDataSpread()`)
-* **insertColumn()**: inserts a column
-* **deleteColumns()**: deletes columns
+* Sheets
+  * **addSheet()**: adds a new sheet to dataspread
+  * **updateStyles()**: updates sheets style
+* Cells
+  * **updateCursorCell()**: updates cell pointed by cursor
+  * **getMetadata()**: gets metadata from table region (row, column)
+  * **getAllData()**: gets all data from table
+  * **getStyles()**: gets sheets style
+  * **updateCell()**: updates the cell (add and calculate formula)
+* Rows
+  * **getRowRange()**: gets the range of the row
+  * **updateRow()**: updates a row
+  * **insertRow()**: inserts a row
+  * **deleteRows()**: deletes a row
+  * **moveRows()**: moves rows
+  * **sortRows()**: sorts rows
+  * **swapRows()**: swaps rows
+* Columns
+  * **insertColumn()**: inserts a column
+  * **deleteColumns()**: deletes columns
 
