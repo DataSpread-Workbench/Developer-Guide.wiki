@@ -19,7 +19,7 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
   * [`pkg/utils/utils.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go): This file includes utility functions that are used by functions handling API requests.
 
 
-## Modules, handling functions, and API
+#### Modules, handling functions, and API
 Below are handling functions in the middle end (in `pkg/routes/routes.go`) classified by modules and corresponding API, if any.
 
 #### Account and credentials
