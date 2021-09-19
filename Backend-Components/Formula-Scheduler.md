@@ -8,7 +8,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 *dependencygraph.go* is used to create a dependency graph. It will treat *CellReference*, *RangeReference*, *OperationNode*, and *FunctionNode* as Nodes to the graph and add directed edges if there is any dependency. For example, A1 = B1 + C1 will be decomposed into graph with `A1`, `B1`, `C1` as the nodes and edges `B1 -> A1` and `C1 -> A1`.
 
-*dependencytable.go* is used to create dependency table. `CreateDependencyTable()` will call the function `addTableDependencies()`. And `addTableDependencies()` will recursively goes through the graph and adds the dependents for each visited node to the table. It will returns a **set** of all the dependents, with the dependencyNode itself included in the set.
+*dependencytable.go* is used to create dependency table. `CreateDependencyTable()` will call the function `addTableDependencies()`. And `addTableDependencies()` will recursively goes through the graph and adds the dependents for each visited node (same as **dependencygraph**) to the table. It will returns a **set** of all the dependents, with the dependencyNode itself included in the set. Dependency table will detect cycle and return with error message if there is one. For example, A1 = B1 + C1 will turns into the set `{A1, B1, C1}` (Because `A1` is dependent on `B1` and `C1`).
 
 ### File List
 
