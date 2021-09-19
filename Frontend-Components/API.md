@@ -19,8 +19,22 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
   * [`pkg/utils/utils.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go): This file includes utility functions that are used by functions handling API requests.
 
 #### Credentials
-Information about credentials is included in [Appendix A](Credential-Manager)
+The authentication system uses a [JWT token](https://jwt.io/). Golang-end creates a JWT token upon a valid login, and this token will be sent to the Frontend. The frontend keeps received token and carries it on each http request and on Websocket initialization. The backend validates JWT token from the frontend to authenticate user.
 
+- Golang-end function **CreateToken** creates a token using ACCESS_SECRET variable and key.
+- In **Login** function, a valid login will send token and its expiration timestamp to the frontend.
+- **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**. 
+- **ExtractToken** reads token from HTTP header
+- **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
+- ACCESS_SECRET environment variable should be configured for the token creation. e.g. export ACCESS_SECRET=12345678901234567890
+- Frontend uses _window.localStorage_ "ds_token" field to store JWT token.
+- Frontend sends JWT token through _Authorization_ HTTP header to the backend. 
+
+> Limitation and Improvement: Recheck whether we need to encrypt token since payload part is plaintext
+
+> Related Pull Requests
+> - https://github.com/DataSpread-Workbench/DataspreadBackend/pull/56
+> - https://github.com/DataSpread-Workbench/DataspreadFrontend/pull/53
 
 ## API and handling functions
 Below are handling functions in the middle end (in `pkg/routes/routes.go`) and corresponding API, if any.
