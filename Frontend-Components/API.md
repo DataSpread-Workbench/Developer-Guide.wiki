@@ -6,7 +6,7 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
 
 ## Description
 
-### File List
+### Related Files
 
 * **Frontend (React.js)**
   * [`src/utils/api/index.ts`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api/index.ts): This file includes functions that make HTTP requests to the middle-end and parse the responses.
@@ -27,20 +27,14 @@ This module includes helper functions and API for the authentication system.
 
 The authentication system uses a [JWT token](https://jwt.io/). Golang-end creates a JWT token upon a valid login, and this token will be sent to the Frontend. The frontend keeps received token and carries it on each http request and on Websocket initialization. The backend validates JWT token from the frontend to authenticate user.
 
-> - Golang-end function **CreateToken** creates a token using ACCESS_SECRET variable and key.
-> - In **Login** function, a valid login will send token and its expiration timestamp to the frontend.
-> - **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**. 
-> - **ExtractToken** reads token from HTTP header
-> - **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
-> - ACCESS_SECRET environment variable should be configured for the token creation. e.g. export ACCESS_SECRET=12345678901234567890
-> - Frontend uses _window.localStorage_ "ds_token" field to store JWT token.
-> - Frontend sends JWT token through _Authorization_ HTTP header to the backend. 
+1. Golang-end function **CreateToken** creates a token using ACCESS_SECRET variable and key.
+2. In **Login** function, a valid login will send token and its expiration timestamp to the frontend.
+3. **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**. **ExtractToken** reads token from HTTP header, while **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
+4. ACCESS_SECRET environment variable should be configured for the token creation. e.g. export ACCESS_SECRET=12345678901234567890
+5. Frontend uses _window.localStorage_ "ds_token" field to store JWT token.
+6. Frontend sends JWT token through _Authorization_ HTTP header to the backend. 
 
-> Limitation and Improvement: Recheck whether we need to encrypt token since payload part is plaintext
-
-> Related Pull Requests
-> - https://github.com/DataSpread-Workbench/DataspreadBackend/pull/56
-> - https://github.com/DataSpread-Workbench/DataspreadFrontend/pull/53
+Related functions and APIs are listed as followed:
 
 * **Login()**: checks if the username, password pair is valid
   * `POST` `/login`
@@ -106,3 +100,20 @@ These helper functions are related to reading and editing sheets. They are subro
   * **insertColumn()**: inserts a column
   * **deleteColumns()**: deletes columns
 
+### File list
+* **Frontend (React.js)**
+  * [`src/utils/api/index.ts`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api/index.ts)
+  * [`src/utils/api/datamanager.ts`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api/datamanager.ts)
+  * [`src/utils/api/edithistory.ts`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api/edithistory.ts)
+
+* **Middle-end (Golang)**
+  * [`pkg/routes/routes.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/routes/routes.go)
+  * [`pkg/payload/payload.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/payload/payload.go)
+  * [`pkg/utils/utils.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go)
+
+## Limitations and Improvement: 
+- Recheck whether we need to encrypt token since payload part is plaintext
+
+## Related Pull Requests
+- https://github.com/DataSpread-Workbench/DataspreadBackend/pull/56
+- https://github.com/DataSpread-Workbench/DataspreadFrontend/pull/53

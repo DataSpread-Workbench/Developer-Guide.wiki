@@ -33,10 +33,6 @@ Below is a map between a list of concepts we will introduce and their location i
 `SubComponentName.css/scss` describes how HTML elements are displayed on the screen.
 Below is a walk-through of the functionality in each sub-component.
 
-[**AddSheetPage**][AddSheetPage] contains the specifications for the page for adding new sheet.
-
-It is a wrapper and the major logic is located in the [**AddSheetForm**][AddSheetForm] under [**FormPopup**][FormPopup].
-
 [**App**][App] contains the specifications for the home page component for the frontend page.
 
 ![](./Images/app.png)
@@ -103,6 +99,9 @@ A screenshot of the **OpenDataSpreadPage** component is shown above. The **OpenD
 It is a wrapper and the major logic is located in the OpenDataSpreadForm under [**FormPopup**][FormPopup].
 
 ![](./Images/formpopup.png)
+
+[**AddSheetPage**][AddSheetPage] contains the specifications for the page for adding new sheet.
+It is a wrapper and the major logic is located in the [**AddSheetForm**][AddSheetForm] under [**FormPopup**][FormPopup].
 
 [**SqlGrid**][SqlGrid] contains the specifications for the container of the collection of cells.
 
