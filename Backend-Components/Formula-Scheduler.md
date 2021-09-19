@@ -1,12 +1,14 @@
 ## Introduction
 
-Formula Scheduler is used to create a dependency graph that is used to evaluate from **CollectiveQueryPlan**
+Formula Scheduler is used to locate the formula that needs to be evaluated in the dataspread. It will find the cell that needs to be evaluated and call the `parser()` and `decomposer()` from respective files, transform into **CollectiveQueryPlan**, then `evaluate()` the cell and return to the frontend.
 
 ## Description
 
 *Formulascheduler.go* contains functions that handles formulas defined in dataspread sheet. `CreateCompressedDependencyTable()` is used to create compressed dependency table that is used in `LoadDataSpreadSheet()` under *utils.go*. `EvaluateAll()` and `EvaluateNecessary()` is used to return the data evaluated from **CollectiveQueryPlan** to the cell that needs to load or updated
 
-*dependencygraph.go* and *dependencytable.go* are two functional files that is used to create dependency graph and dependency table respectively with functions `CreateDependencyGraph()` and `CreateDependencyTable()`. 
+*dependencygraph.go* is used to create a dependency graph. It will treat *CellReference*, *RangeReference*, *OperationNode*, and *FunctionNode* as Nodes to the graph and add directed edges if there is any dependency. For example, A1 = B1 + C1 will be decomposed into graph with `A1`, `B1`, `C1` as the nodes and edges `B1 -> A1` and `C1 -> A1`.
+
+*dependencytable.go* is used to create dependency table. `CreateDependencyTable()` will call the function `addTableDependencies()`. And `addTableDependencies()` will recursively goes through the graph and adds the dependents for each visited node to the table. It will returns a **set** of all the dependents, with the dependencyNode itself included in the set.
 
 ### File List
 
@@ -16,11 +18,11 @@ Formula Scheduler is used to create a dependency graph that is used to evaluate 
 
 ### Dependencies
 
-*utils.go* and *routes.go* will call functions in Formula Scheduler to update for obtain cell information such as values calculated in the backend. And Formula Scheduler uses **CollectiveQueryPlan** as the tool to speed up the formula evaluation in dataspread.
+*utils.go* and *routes.go* will call functions in Formula Scheduler to update for obtain cell information such as values calculated in the backend. And Formula Scheduler uses **CollectiveQueryPlan** as the tool to evaluate the formula in dataspread.
 
 ## Limitation and Improvement
 
-implement goroutine that will stabilize the table when calling `Addformula()` in *formulascheduler.go*
+dependency table created in the `Addformula()` needs to be stabilized by implementing goroutine in *formulascheduler.go*
 
 ## Related Pull Requests
 
