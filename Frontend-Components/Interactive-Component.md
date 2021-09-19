@@ -54,7 +54,11 @@ It is a wrapper and the major logic is located in the [**AddSheetForm**][AddShee
 [**FieldWithError**][FieldWithError] contains the specifications for the component including a field and a potential error message. 
 For example, if you type an illegal sheet name on the add sheet page, you will see an error formed by [**FieldWithError**][FieldWithError].
 
+![](./Images/fieldwitherror.png)
+
 [**forms**][forms] contains the detailed specifications for all the pop forms in the front end.
+
+![](./Images/forms.png)
 
 [**FormulaBar**][FormulaBar] contains the specifications for the formula bar in the spreadsheet view
 
