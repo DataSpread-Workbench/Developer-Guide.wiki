@@ -6,7 +6,7 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
 
 ## Description
 
-### File List
+### Related Files
 
 * **Frontend (React.js)**
   * [`src/utils/api/index.ts`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api/index.ts): This file includes functions that make HTTP requests to the middle-end and parse the responses.
@@ -36,11 +36,7 @@ The authentication system uses a [JWT token](https://jwt.io/). Golang-end create
 > - Frontend uses _window.localStorage_ "ds_token" field to store JWT token.
 > - Frontend sends JWT token through _Authorization_ HTTP header to the backend. 
 
-> Limitation and Improvement: Recheck whether we need to encrypt token since payload part is plaintext
 
-> Related Pull Requests
-> - https://github.com/DataSpread-Workbench/DataspreadBackend/pull/56
-> - https://github.com/DataSpread-Workbench/DataspreadFrontend/pull/53
 
 * **Login()**: checks if the username, password pair is valid
   * `POST` `/login`
@@ -106,3 +102,20 @@ These helper functions are related to reading and editing sheets. They are subro
   * **insertColumn()**: inserts a column
   * **deleteColumns()**: deletes columns
 
+### File list
+* **Frontend (React.js)**
+  * [`src/utils/api/index.ts`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api/index.ts)
+  * [`src/utils/api/datamanager.ts`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api/datamanager.ts)
+  * [`src/utils/api/edithistory.ts`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api/edithistory.ts)
+
+* **Middle-end (Golang)**
+  * [`pkg/routes/routes.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/routes/routes.go)
+  * [`pkg/payload/payload.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/payload/payload.go)
+  * [`pkg/utils/utils.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go)
+
+## Limitations and Improvement: 
+- Recheck whether we need to encrypt token since payload part is plaintext
+
+## Related Pull Requests
+- https://github.com/DataSpread-Workbench/DataspreadBackend/pull/56
+- https://github.com/DataSpread-Workbench/DataspreadFrontend/pull/53
