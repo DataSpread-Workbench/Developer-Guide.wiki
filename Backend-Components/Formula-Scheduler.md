@@ -8,7 +8,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 [*dependencygraph.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/formulascheduler/dependencygraph.go) is used to create a dependency graph. It will treat *CellReference*, *RangeReference*, *OperationNode*, and *FunctionNode* as Nodes to the graph and add directed edges if there is any dependency. For example, A1 = B1 + C1 will be decomposed into graph with `A1`, `B1`, `C1` as the nodes and edges `B1 -> A1` and `C1 -> A1`.
 
-[*dependencytable.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/formulascheduler/dependencytable.go) is used to create dependency table. `CreateDependencyTable()` will call the function `addTableDependencies()`. And `addTableDependencies()` will recursively goes through the graph and adds the dependents for each visited node (same as **dependencygraph**) to the table. It will returns a **set** of all the dependents, with the dependencyNode itself included in the set. Dependency table will detect cycle and return with error message if there is one. For example, A1 = B1 + C1 will turns into the set `{A1, B1, C1}` (Because `A1` is dependent on `B1` and `C1`).
+[*dependencytable.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/formulascheduler/dependencytable.go) is used to create dependency table. `CreateDependencyTable()` will call the function `addTableDependencies()`. And `addTableDependencies()` will recursively goes through the graph and adds the dependents for each visited node (same as **dependencygraph**) to the table. It will return a **set** of all the dependents, with the dependencyNode itself included in the set. Dependency table will detect cycle and return with error message if there is one. For example, A1 = B1 + C1 will turns into the set `{A1, B1, C1}` (Because `A1` is dependent on `B1` and `C1`).
 
 ### File List
 
@@ -18,7 +18,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 ### Dependencies
 
-[*utils.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go) and [*routes.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/routes/routes.go) will call functions in *FormulaScheduler.go* to register formulas from cells that user entered, and **FormulaScheduler** will schedule those formulas in evaluation order on-the-fly and decompose it to **CollectiveQueryPlan** at the same time. And will evaluate the value with **CollectiveQueryPlan** and returns the result back to the frontend.
+[*utils.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go) and [*routes.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/routes/routes.go) will call functions in *FormulaScheduler.go* to register formulas from cells that the user entered, and **FormulaScheduler** will schedule those formulas in evaluation order on-the-fly and decompose it to **CollectiveQueryPlan** at the same time. And will evaluate the value with **CollectiveQueryPlan** and returns the result back to the frontend.
 
 ## Limitation and Improvement
 
