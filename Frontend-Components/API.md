@@ -18,9 +18,12 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
   * [`pkg/payload/payload.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/payload/payload.go): This file contains data structures that serve as payloads and headers for the API requests in the webserver.
   * [`pkg/utils/utils.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go): This file includes utility functions that are used by functions handling API requests.
 
+#### Credentials
+Information about credentials are included in [Appendix A](Credential-Manager)
+
+
 ## API and handling functions
 Below are handling functions in the middle end (in `pkg/routes/routes.go`) and corresponding API, if any.
-
 
 #### Account and credentials
 * **Login()**: checks if the username, password pair is valid
