@@ -9,7 +9,7 @@ Below is a brief description of each folder and files in the front-end repositor
 
 * [`src/App.js`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/App.js): This is the main entrance of the frontend and the root component that serves as a container of all "subpages".
 * [`src/components`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/components): This folder contains a list of sub-folders, each of which is a component (either a page or a view component).
-* [`src/state`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/state): It contains all [react recoil states](https://recoiljs.org/). These states can help flatten the component tree, allowing communication between any two nodes in the component tree. 
+* [`src/state`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/state): It contains all [react recoil states](https://recoiljs.org/), which can be deem as "global variables" accessible by all components. These states can help flatten the component tree, allowing communication between any two nodes in the component tree. 
 * [`src/utils/api`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/api): this folder contains actions bound with API calls.
 * [`src/utils/colors`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/colors): this folder contains predefined colors and helper functions for retrieving colors.
 * [`src/utils/hooks`](https://github.com/DataSpread-Workbench/DataspreadFrontend/blob/master/src/utils/hooks): this folder contains higher level actions that are not bound with API calls (i.e., these actions would call actions in `src/utils/api` as subroutine).
