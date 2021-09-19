@@ -34,13 +34,20 @@ Below is a map between a list of concepts we will introduce and their location i
 Below is a walk-through of the functionality in each sub-component.
 
 [**AddSheetPage**][AddSheetPage] contains the specifications for the page for adding new sheet.
+
 It is a wrapper and the major logic is located in the [**AddSheetForm**][AddSheetForm] under [**FormPopup**][FormPopup].
 
 [**App**][App] contains the specifications for the home page component for the frontend page.
 
+![](./Images/app.png)
+
 [**Cell**][Cell] contains the specifications for the cell component of the spreadsheet view.
 
+![](./Images/cell.png)
+
 [**ContextMenu**][ContextMenu] contains the specifications for the right-click menu in the spreadsheet view.
+
+![](./Images/contextmenu.png)
 
 [**DSPage**][DSPage] contains the specifications for a stale component that will be removed later.
 
@@ -51,22 +58,43 @@ For example, if you type an illegal sheet name on the add sheet page, you will s
 
 [**FormulaBar**][FormulaBar] contains the specifications for the formula bar in the spreadsheet view
 
+![](./Images/formulabar.png)
+
 [**HoverDropdown**][HoverDropdown] contains the specifications for all the drop-down menu from the top menu in the spreadsheet view
+
+![](./Images/hoverdropdown.png)
 
 [**LoginPage**][LoginPage] contains the specifications for the login page.
 
+![](./Images/loginpage.png)
+
 [**NotificationManager**][NotificationManager] contains the specifications for all the error messages popped in the front end.
 
+![](./Images/notification.png)
+
 [**OpenDataSpreadPage**][OpenDataSpreadPage] contains the specifications for the page for open DataSpread.
+
+![](./Images/opendataspreadpage.png)
+
 It is a wrapper and the major logic is located in the OpenDataSpreadForm under [**FormPopup**][FormPopup].
+
+![](./Images/formpopup.png)
 
 [**SqlGrid**][SqlGrid] contains the specifications for the container of the collection of cells.
 
+![](./Images/sqlgrid.png)
+
 [**StyleBar**][StyleBar] contains the specifications for the style bar in the spreadsheet view.
+
+![](./Images/stylebar.png)
 
 [**TabBar**][TabBar] contains the specifications for the bottom bar including sheets and add sheets in the spreadsheet view.
 
+![](./Images/tabbar.png)
+
 [**ToolBar**][ToolBar] contains the specifications for the very top menu bar in the spreadsheet view.
+
+![](./Images/toolbar.png)
 
 ### File List
 
