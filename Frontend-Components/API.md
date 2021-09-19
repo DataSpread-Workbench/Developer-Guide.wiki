@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The frontend (React.js) interacts with the middle-end (Golang) with a set of API. This page includes the API list and related helper functions in frontend and middle-end.
+The frontend (React.js) interacts with the middle-end (Golang) with a set of API. This page includes the API list and related helper functions in frontend and middle-end. Also, since the current implementation of the frontend is not well organized into separate modules, this page shall also include information about some modules.
 
 ## Description
 
