@@ -25,32 +25,87 @@ Below are handling functions in the middle end (in `pkg/routes/routes.go`) class
 #### Account and credentials
 This module includes helper functions and API for the authentication system.
 
-The authentication system uses a [JWT token](https://jwt.io/). Golang-end creates a JWT token upon a valid login with a **CreateToken** function using an ACCESS_SECRET environment variable (e.g. `export ACCESS_SECRET=12345678901234567890`) and key. This token, together with its expiration timestamp, will be sent to the Frontend, which uses _window.localStorage_ "ds_token" field to store the token. The frontend keeps received token and carries it on each http request and on Websocket initialization.  Frontend sends JWT token through _Authorization_ HTTP header to the backend, and the backend validates JWT token from the frontend to authenticate user with **extractUserFromToken**. **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**: **ExtractToken** reads token from HTTP header, while **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
+The authentication system uses a [JWT token](https://jwt.io/). Golang-end creates a JWT token upon a valid login with a **CreateToken** function using an ACCESS_SECRET environment variable (e.g. `export ACCESS_SECRET=12345678901234567890`) and key. This token, together with its expiration timestamp, will be sent to the Frontend, which uses _window.localStorage_ "ds_token" field to store the token. The frontend keeps received token and carries it on each http request and on Websocket initialization.  Frontend sends JWT token through _Authorization_ HTTP header to the backend, and the backend validates JWT token from the frontend to authenticate user with **extractUserFromToken**. **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**: **ExtractToken** reads token from HTTP header, while **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched).
 
 Related functions and APIs are listed as followed:
 
 * **Login()**: checks if the username, password pair is valid
   * `POST` `/login`
     * Data: `username`, `password`
+    * Example request:
+    ```
+    POST https://localhost:8081/login
+    JSON Parameters:
+    {
+        "username": "user1",
+        "password": "password1"
+    }
+    ```
 * **SignUp()**: adds the username with password to `userdata/login.dat` if the username has not been previously added
   * `POST` `/signup`
     * Data: `username`, `password`
+    * Example request:
+    ```
+    POST https://localhost:8081/signup
+    JSON Parameters:
+    {
+        "username": "user1",
+        "password": "123456"
+    }
+    ```
 * **GetCredentials()**: gets credential from `userdata/username.dat`
   * `GET` `/credentials`
+    * Example request:
+    ```
+    GET https://localhost:8081/credentials
+    ```
 * **AddCredentials()**: adds credential to `userdata/username.dat`
   * `POST` `/addcredentials`
     * Data: credential data
+    * Example request:
+    ```
+    POST https://localhost:8081/addcredentials
+    JSON Parameters:
+    {
+        "dbType": "mysql",
+        "host": "localhost",
+        "port": "3306",
+        "username": "root",
+        "password": "123456"
+    }
+    ```
 * **RemoveCredentials()**: removes credential from `userdata/username.dat`
   * `POST` `/removecredentials`
     * Data: `id`
+    * Example request:
+    ```
+    POST https://localhost:8081/removecredentials
+    JSON Parameters:
+    {
+        "id": "12345"
+    }
+    ```
 
 #### Dataspread
 The following functions and APIs correspond to DataSpread operations.
 * **GetDataSpreadList()**: read request with username and find data from `userdata/username.dat`
   * `GET` `/dataspreadlist`
+    * Example request:
+    ```
+    GET https://localhost:8081/dataspreadlist
+    ```
 * **AddDataSpread()**: adds new DataSpread json object to `dbdata/datapreadId.json`
   * `POST` `/adddataspread`
     * Data: `name`, `credentialsId`, `database`
+    * Example request:
+    ```
+    POST https://localhost:8081/adddataspread
+    JSON Parameters:
+    {
+        "name": "dataspread_name",
+        "credentialsId": "1234",
+        "database": "database_name"
+    }
 * **OpenDataSpread()**: opens the dataspread from `dbdata/datapreadId.json` if not in memory and the user has been verified. It shall then keep reading messages from the web socket and call subroutines bases on the content of the messages (See the "Sheets", "Cells", "Rows", and "Columns" sections for the subroutines).
   * `/opendataspread?dataSpreadId={dataspread_id}`
 
@@ -60,15 +115,31 @@ These helper functions and APIs correspond to low-level backend database (e.g. M
 * **GetDatabaseNames()**: gets database names with credentialId from `userdata/username.dat`
   * `GET` `/databasenames`
     * Parameters: `credentialsId`
+    * Example request:
+    ```
+    GET https://localhost:8081/databasenames/1234
+    ```
 * **GetTableNames()**: gets table names from `dbdata/dataSpreadId.json`
   * `GET` `/tablenames`
     * Parameters: `dataSpreadId`
+    * Example request:
+    ```
+    GET https://localhost:8081/tablenames/12345
+    ```
 * **GetSheetList()**:  gets sheet list from `dbdata/dataSpreadId.json` if not already in memory
   * `GET` `/sheetlist`
     * Parameters: `dataSpreadId`
+    * Example request:
+    ```
+    GET https://localhost:8081/sheetlist/12345
+    ```
 * **GetColumnNames()**: gets column list from `dbdata/dataSpreadId.json`
   * `GET` `/columnnames`
     * Parameters: `tableName`, `dataSpreadId`
+    * Example request:
+    ```
+    GET https://localhost:8081/columnnames/table_1_name/12345
+    ```
 
 #### Sheet operation subroutines (see `OpenDataSpread()`)
 These helper functions are related to reading and editing sheets. They are subroutines of the `OpenDataSpread()` function mentioned above.
