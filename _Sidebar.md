@@ -7,7 +7,8 @@
 4. [Docker and Configuration](Docker-And-Configuration)
 6. Frontend(JS) Components
     1. [Interactive Component](Interactive-Component)
-    3. [API](API)
+    2. [API](API)
+    3. [Appendix A. Credentials](Crendential-Manager)
 7. Backend Components
     1. [Formula Scheduler](Formula-Scheduler)
     2. [Graph Constructor](Graph-Constructor)
