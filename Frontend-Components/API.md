@@ -18,17 +18,23 @@ The frontend (React.js) interacts with the middle-end (Golang) with a set of API
   * [`pkg/payload/payload.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/payload/payload.go): This file contains data structures that serve as payloads and headers for the API requests in the webserver.
   * [`pkg/utils/utils.go`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go): This file includes utility functions that are used by functions handling API requests.
 
-#### Credentials
+
+## Modules, handling functions, and API
+Below are handling functions in the middle end (in `pkg/routes/routes.go`) classified by modules and corresponding API, if any.
+
+#### Account and credentials
+This module includes helper functions and API for the authentication system.
+
 The authentication system uses a [JWT token](https://jwt.io/). Golang-end creates a JWT token upon a valid login, and this token will be sent to the Frontend. The frontend keeps received token and carries it on each http request and on Websocket initialization. The backend validates JWT token from the frontend to authenticate user.
 
-- Golang-end function **CreateToken** creates a token using ACCESS_SECRET variable and key.
-- In **Login** function, a valid login will send token and its expiration timestamp to the frontend.
-- **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**. 
-- **ExtractToken** reads token from HTTP header
-- **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
-- ACCESS_SECRET environment variable should be configured for the token creation. e.g. export ACCESS_SECRET=12345678901234567890
-- Frontend uses _window.localStorage_ "ds_token" field to store JWT token.
-- Frontend sends JWT token through _Authorization_ HTTP header to the backend. 
+> - Golang-end function **CreateToken** creates a token using ACCESS_SECRET variable and key.
+> - In **Login** function, a valid login will send token and its expiration timestamp to the frontend.
+> - **extractUserFromToken** consists of two parts: **ExtractToken** and **checkUserToken**. 
+> - **ExtractToken** reads token from HTTP header
+> - **checkUserToken** validates token and extract user info from it (check is a token is expired or malformed, i.e. signature mismatched)
+> - ACCESS_SECRET environment variable should be configured for the token creation. e.g. export ACCESS_SECRET=12345678901234567890
+> - Frontend uses _window.localStorage_ "ds_token" field to store JWT token.
+> - Frontend sends JWT token through _Authorization_ HTTP header to the backend. 
 
 > Limitation and Improvement: Recheck whether we need to encrypt token since payload part is plaintext
 
@@ -36,10 +42,6 @@ The authentication system uses a [JWT token](https://jwt.io/). Golang-end create
 > - https://github.com/DataSpread-Workbench/DataspreadBackend/pull/56
 > - https://github.com/DataSpread-Workbench/DataspreadFrontend/pull/53
 
-## API and handling functions
-Below are handling functions in the middle end (in `pkg/routes/routes.go`) and corresponding API, if any.
-
-#### Account and credentials
 * **Login()**: checks if the username, password pair is valid
   * `POST` `/login`
     * Data: `username`, `password`
@@ -56,6 +58,7 @@ Below are handling functions in the middle end (in `pkg/routes/routes.go`) and c
     * Data: `id`
 
 #### Dataspread
+The following functions and APIs correspond to DataSpread operations.
 * **GetDataSpreadList()**: read request with username and find data from `userdata/username.dat`
   * `GET` `/dataspreadlist`
 * **AddDataSpread()**: adds new DataSpread json object to `dbdata/datapreadId.json`
@@ -65,6 +68,7 @@ Below are handling functions in the middle end (in `pkg/routes/routes.go`) and c
   * `/opendataspread?dataSpreadId={dataspread_id}`
 
 #### Database
+These helper functions and APIs correspond to low-level backend database (e.g. MySQL) operations.
 * **PrepareDB()**: prepares connections and statements when logging in
 * **GetDatabaseNames()**: gets database names with credentialId from `userdata/username.dat`
   * `GET` `/databasenames`
@@ -80,7 +84,7 @@ Below are handling functions in the middle end (in `pkg/routes/routes.go`) and c
     * Parameters: `tableName`, `dataSpreadId`
 
 #### Sheet operation subroutines (see `OpenDataSpread()`)
-
+These helper functions are related to reading and editing sheets. They are subroutines of the `OpenDataSpread()` function mentioned above.
 * Sheets
   * **addSheet()**: adds a new sheet to dataspread
   * **updateStyles()**: updates sheets style
