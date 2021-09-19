@@ -41,13 +41,19 @@ It is a wrapper and the major logic is located in the [**AddSheetForm**][AddShee
 
 ![](./Images/app.png)
 
+A screenshot of the **App** component is shown above. The **App** is the blue part on the left half of the image, and its corresponding components are on the right half.
+
 [**Cell**][Cell] contains the specifications for the cell component of the spreadsheet view.
 
 ![](./Images/cell.png)
 
+A screenshot of the **Cell** component is shown above. The **Cell** is the blue part on the left half of the image and each cell in the spreadsheet are a cell component.
+
 [**ContextMenu**][ContextMenu] contains the specifications for the right-click menu in the spreadsheet view.
 
 ![](./Images/contextmenu.png)
+
+A screenshot of the **ContextMenu** component is shown above. The **ContextMenu** is the blue part on the left half of the image, and its corresponding components are on the right half.
 
 [**DSPage**][DSPage] contains the specifications for a stale component that will be removed later.
 
@@ -56,29 +62,43 @@ For example, if you type an illegal sheet name on the add sheet page, you will s
 
 ![](./Images/fieldwitherror.png)
 
+A screenshot of the **FieldWithError** component is shown above. The **FieldWithError** is the blue part on the left half of the image, and its corresponding components are on the right half.
+
 [**forms**][forms] contains the detailed specifications for all the pop forms in the front end.
 
 ![](./Images/forms.png)
+
+A screenshot of the **forms** component is shown above. The **forms** is the blue part on the left half of the image, and its corresponding components are on the right half.
 
 [**FormulaBar**][FormulaBar] contains the specifications for the formula bar in the spreadsheet view
 
 ![](./Images/formulabar.png)
 
+A screenshot of the **FormulaBar** component is shown above. The **FormulaBar** is the blue part on the top-left corner of the image, and its corresponding components are on the right half.
+
 [**HoverDropdown**][HoverDropdown] contains the specifications for all the drop-down menu from the top menu in the spreadsheet view
 
 ![](./Images/hoverdropdown.png)
+
+A screenshot of the **HoverDropdown** component is shown above. The **HoverDropdown** is the blue part on the top-left corner of the image, and its corresponding components are on the right half.
 
 [**LoginPage**][LoginPage] contains the specifications for the login page.
 
 ![](./Images/loginpage.png)
 
+A screenshot of the **LoginPage** component is shown above. The **LoginPage** is the blue part on the left half of the image, and its corresponding components are on the right half.
+
 [**NotificationManager**][NotificationManager] contains the specifications for all the error messages popped in the front end.
 
 ![](./Images/notification.png)
 
+A screenshot of the **NotificationManager** component is shown above. The **NotificationManager** is the blue part on the left half of the image, and its corresponding components are on the right half.
+
 [**OpenDataSpreadPage**][OpenDataSpreadPage] contains the specifications for the page for open DataSpread.
 
 ![](./Images/opendataspreadpage.png)
+
+A screenshot of the **OpenDataSpreadPage** component is shown above. The **OpenDataSpreadPage** is the blue part on the left half of the image, and its corresponding components are on the right half.
 
 It is a wrapper and the major logic is located in the OpenDataSpreadForm under [**FormPopup**][FormPopup].
 
@@ -92,13 +112,19 @@ It is a wrapper and the major logic is located in the OpenDataSpreadForm under [
 
 ![](./Images/stylebar.png)
 
+A screenshot of the **StyleBar** component is shown above. The **StyleBar** is the blue part on the top of the image, and its corresponding components are on the right half.
+
 [**TabBar**][TabBar] contains the specifications for the bottom bar including sheets and add sheets in the spreadsheet view.
 
 ![](./Images/tabbar.png)
 
+A screenshot of the **TabBar** component is shown above. The **TabBar** is the blue part at the bottom of the image, and its corresponding components are on the right half.
+
 [**ToolBar**][ToolBar] contains the specifications for the very top menu bar in the spreadsheet view.
 
 ![](./Images/toolbar.png)
+
+A screenshot of the **ToolBar** component is shown above. The **ToolBar** is the blue part on the top of the image, and its corresponding components are on the right half.
 
 ### File List
 
