@@ -8,7 +8,6 @@
 6. Frontend(JS) Components
     1. [Interactive Component](Interactive-Component)
     2. [API](API)
-    3. [Appendix A. Credentials](Credential-Manager)
 7. Backend Components
     1. [Formula Scheduler](Formula-Scheduler)
     2. [Graph Constructor](Graph-Constructor)
