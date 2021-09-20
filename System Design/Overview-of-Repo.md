@@ -44,11 +44,10 @@ Below is a brief description of each folder in the middle-end :
     * [`pkg/formulascheduler`][formulascheduler]: this contains the main logic for the [**Scheduler**](Formula-Scheduler) component.
 3. [**Swig-Interface**](Swig-Interface)
     * [`pkg/transfer`][transfer]: this contains all the interfaces from the C++ back-end.
-4. Front-end related component @Zhenyu
-    * [`pkg/payload`][payload]
-    * [`pkg/routes`][routes]
-    * [`pkg/utils`][utils]
-    * [`pkg/webserver`][webserver]
+4. Front-end related component         
+    * [`pkg/routes`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/routes/routes.go): this includes functions that process the frontend requests and communicate with the backend (by calling backend functions).
+    * [`pkg/payload`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/payload/payload.go): this contains data structures that serve as payloads and headers for the API requests in the webserver.
+    * [`pkg/utils`](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/utils/utils.go): this includes utility functions that are used by functions handling API requests.
 
 ### Backend
 
