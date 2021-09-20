@@ -14,7 +14,7 @@ The back-end is written in C++, mainly responsible for performing intensive comp
 ![Architecture](./Images/SystemArch.png)
 
 Dataspread-workbench system can be further divided into the following components, with a relationship shown in the figure above:
-* [InteractiveComponent](Interactive-Component): This component interacts with users directly. Every element we can see on the website is a sub-component from [**Interactive Component**](Interactive-Component).
+* [**InteractiveComponent**](Interactive-Component): This component interacts with users directly. Every element we can see on the website is a sub-component from [**Interactive Component**](Interactive-Component).
 * [**API**](API): This component includes the design of all APIs and the handling of all HTTP results exchanged between the front-end and the middle-end.
 * [**Scheduler**](Formula-Scheduler): Whenever there is an update on cells, [**Scheduler**](Formula-Scheduler) will automatically collect a set of formulae to be reevaluated and schedule the computation. 
 [**GraphConstructor**](Graph-Constructor) is called to construct an initial plan. 
@@ -32,7 +32,7 @@ Then send the updated cells/results to [**Scheduler**](Formula-Scheduler).
 
 Here we illustrate how each component works by demonstrating the steps involved in evaluating ``B1 = SUM(A1:A100)``.
 
-1. [InteractiveComponent](Interactive-Component): Users interact with the cell component in [InteractiveComponent](Interactive-Component) and type ``= SUM(A1:A100)`` in ``B1``. Then a HTTP request of update cell ``B1`` will be sent to [**Scheduler**](Formula-Scheduler).
+1. [**InteractiveComponent**](Interactive-Component): Users interact with the cell component in [**InteractiveComponent**](Interactive-Component) and type ``= SUM(A1:A100)`` in ``B1``. Then a HTTP request of update cell ``B1`` will be sent to [**Scheduler**](Formula-Scheduler).
 2. [**Scheduler**](Formula-Scheduler): Collect all the formulae depend on ``B1`` and send them to [**GraphConstructor**](Graph-Constructor). In this example, there is only one formula which is ``B1 = SUM(A1:A100)``.
 3. [**GraphConstructor**](Graph-Constructor): First decompose ``B1 = SUM(A1:A100)`` into an AST consists of nodes ``B1``, ``SUM`` and ``A1:A100``. 
 Then decompose ``SUM`` into primitives ``Aggregate(+)``.
