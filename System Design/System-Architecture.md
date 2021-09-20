@@ -47,7 +47,7 @@ Finally, return the resulted collective query plan to [**Scheduler**](Formula-Sc
 11. [**CollectiveQueryPlan**](Collective-Query-Plan): Write the output of node  ``Aggregate(+)`` to ``B1`` through [**DataManager**](Data-Manager).
 12. [**DataManager**](Data-Manager): Update the underlying data models to write the result to ``B1``
 13. [**Scheduler**](Formula-Scheduler): Fetch the updated cells from [**DataManager**](Data-Manager) and return them to the front-end
-14. **FrontEnd**: Reflect the updated cells in the user interface.
+14. [**InteractiveComponent**](Interactive-Component): Reflect the updated cells in the user interface.
 
 
 
