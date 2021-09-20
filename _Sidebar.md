@@ -2,12 +2,12 @@
 1. [Home](Home)
 3. [User Guide](Basic-Usage)
 3. Deployment
-    2. [Setup Instructions](Setup-Instructions)
-    3. [Docker and Configuration](Docker-And-Configuration)
-6. System Design
-    4. [System Architecture](System-Architecture)
-    4. [ Overview of Repo](Overview-of-Repo)
-6. Frontend Components
+    1. [Setup Instructions](Setup-Instructions)
+    2. [Docker and Configuration](Docker-And-Configuration)
+4. System Design
+    1. [System Architecture](System-Architecture)
+    2. [ Overview of Repo](Overview-of-Repo)
+5. Frontend Components
     1. [Interactive Component](Interactive-Component)
     2. [API](API)
 7. Backend Components
