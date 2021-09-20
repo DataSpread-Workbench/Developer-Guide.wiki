@@ -1,11 +1,13 @@
 # Developer Guide
 1. [Home](Home)
-2. [Setup Instructions](Setup-Instructions)
 3. [User Guide](Basic-Usage)
-4. [System Architecture](System-Architecture)
-4. [ Overview of Repo](Overview-of-Repo)
-4. [Docker and Configuration](Docker-And-Configuration)
-6. Frontend(JS) Components
+3. Deployment
+    2. [Setup Instructions](Setup-Instructions)
+    3. [Docker and Configuration](Docker-And-Configuration)
+6. System Design
+    4. [System Architecture](System-Architecture)
+    4. [ Overview of Repo](Overview-of-Repo)
+6. Frontend Components
     1. [Interactive Component](Interactive-Component)
     2. [API](API)
 7. Backend Components

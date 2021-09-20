@@ -1,8 +1,8 @@
 ## Introduction
 
-The [**Interactive Component**](Interactive-Component) keeps the specification for all the interactive elements in our front-end pages.
-This component located the `component` folder of the front-end repo.
-Each sub-component in [**Interactive Component**](Interactive-Component) can be mapped to a certain element in the frontend.
+The [**Interactive Component**](Interactive-Component) is the component that interacts with users directly.
+Every element we can see on the website is a sub-component from [**Interactive Component**](Interactive-Component).
+It is located in the `component` folder of the front-end repo with the specification for all the interactive elements in our front-end pages.
 
 ## Description
 
