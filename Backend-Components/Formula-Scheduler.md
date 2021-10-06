@@ -8,7 +8,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 `updateCell()` will first check the message from the frontend: if the value from the message contains "=", then it is a newly registered formula and will add it to **sheet.Formulas**; otherwise, it will set the data. Then, `updateCell()` will call `EvaluateNecessary()`. 
 
-In `EvaluateNecessary()`, it will accept the **sheet.Formulas** and convert it into a map of dependencies. Then it will call `addUnstableDependents()` to check which cells need to be reevaluated based on formula dependency. Then, it will create a new **CollectiveQueryPlan**, evaluate, and return to the cell.
+`EvaluateNecessary()` will accept the **sheet.Formulas** and convert it into a map of dependencies. Then it will call `addUnstableDependents()` to check which cells need to be reevaluated based on formula dependency. Then, it will create a new **CollectiveQueryPlan**, evaluate, and return to the cell.
 
 [*dependencygraph.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/formulascheduler/dependencygraph.go) is used to create a dependency graph, mainly serve for the dependencytable that is used in the formulascheduler. It will treat *CellReference*, *RangeReference*, *OperationNode*, and *FunctionNode* as Nodes to the graph and add directed edges if there is any dependency. For example, A1 = B1 + C1 will be decomposed into graph with `A1`, `B1`, `C1` as the nodes and edges `B1 -> A1` and `C1 -> A1`.
 
