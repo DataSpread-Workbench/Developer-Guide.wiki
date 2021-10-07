@@ -4,7 +4,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 ## Description
 
-[*Formulascheduler.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/formulascheduler/formulascheduler.go) uses `On-the-fly Scheduling algorithm` [(Anti-Freeze for Large and Complex Spreadsheets: Asynchronous Formula Computation, p1286)](https://dl.acm.org/doi/abs/10.1145/3299869.3319876) that handles and schedules formulas defined in dataspread sheet. **Formulascheduler** is called by `UpdateCell()` that will detect if the cell is formula (if the string starts with "="), then register that formula in the **Formulascheduler**. Then for all the formula registered, **formulaScheduler** will call `CreateCompressedDependencyTable()` that creates compressed dependency table (introduced below) that is used in `LoadDataSpreadSheet()` under *utils.go*. Then, dataspread will evaluate the formula. It can be done in two ways: `EvaluateAll()` will evaluate all formulas and update each formula cell, it will only be called when the user opens the dataspread for the first time; `EvaluateNecessary()` will only evaluate formulas that are newly registered or changed. `EvaluateNecessary()` will be called from `updateCell()` in *routes.go*. 
+[*Formulascheduler.go*](https://github.com/DataSpread-Workbench/DataspreadBackend/blob/master/pkg/formulascheduler/formulascheduler.go) uses `On-the-fly Scheduling algorithm` [(Anti-Freeze for Large and Complex Spreadsheets: Asynchronous Formula Computation, p1286)](https://dl.acm.org/doi/abs/10.1145/3299869.3319876) that handles and schedules formulas defined in dataspread sheet. **Formulascheduler** is called by `UpdateCell()` that will detect if the cell is formula (if the string starts with "="), then register that formula in the **Formulascheduler**. Then for all the formula registered, **formulaScheduler** will call `CreateCompressedDependencyTable()` that creates compressed dependency table (introduced below) that is used in `LoadDataSpreadSheet()` under *utils.go*. Then, dataspread will evaluate the formula. It can be done in two ways: `EvaluateAll()` will evaluate all formulas and update each formula cell, it will only be called when the user opens the dataspread for the first time; `EvaluateNecessary()` will only evaluate formulae that are newly registered or changed. `EvaluateNecessary()` will be called from `updateCell()` in *routes.go*. 
 
 - `updateCell()` will first check the message from the frontend: if the value from the message contains "=", then it is a newly registered formula and will add it to **sheet.Formulas**; otherwise, it will set the data. Then, `updateCell()` will call `EvaluateNecessary()`. 
 
@@ -26,7 +26,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 ## Limitation and Improvement
 
-dependency table created in the `Addformula()` needs to be stabilized by implementing goroutine in *formulascheduler.go* (see line 168 in `AddFormula()`)
+Dependency table created in the `Addformula()` needs to be stabilized by implementing goroutine in *formulascheduler.go* (see line 168 in `AddFormula()`)
 
 ## Related Pull Requests
 
