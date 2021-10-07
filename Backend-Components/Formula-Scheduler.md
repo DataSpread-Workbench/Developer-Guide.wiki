@@ -26,7 +26,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 
 ## Limitation and Improvement
 
-dependency table created in the `Addformula()` needs to be stabilized by implementing goroutine in *formulascheduler.go*
+dependency table created in the `Addformula()` needs to be stabilized by implementing goroutine in *formulascheduler.go* (see line 168 in `AddFormula()`)
 
 ## Related Pull Requests
 
