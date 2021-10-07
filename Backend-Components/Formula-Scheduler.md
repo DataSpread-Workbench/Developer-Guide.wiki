@@ -8,6 +8,7 @@ Formula Scheduler is used to locate the formula that needs to be evaluated in th
 1. `EvaluateAll()` will evaluate all formulas and update each formula cell, it will only be called when the user opens the dataspread for the first time; `EvaluateNecessary()` will only evaluate formulae that are newly registered or changed. 
 2. `EvaluateNecessary()` will be called from `updateCell()` in *routes.go*. 
 
+`updateCell()` and `EvaluateNecessary()` are two key functions containing the main logic of the formulae scheduler.
 - `updateCell()` will first check the message from the frontend: if the value from the message contains "=", then it is a newly registered formula and will add it to **sheet.Formulas**; otherwise, it will set the data. Then, `updateCell()` will call `EvaluateNecessary()`. 
 
 - `EvaluateNecessary()` will accept the **sheet.Formulas** and convert it into a map of dependencies. Then it will call `addUnstableDependents()` to check which cells need to be reevaluated based on formula dependency. Then, it will create a new **CollectiveQueryPlan**, evaluate, and return to the cell.
