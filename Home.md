@@ -23,7 +23,7 @@ Dataspread Workbench empower analysis and manipulation of large scale data in a 
 Dataspread Workbench is a web-based spreadsheet tool, allowing users to access, manipulate and analyze their backend databases in a spreadsheet way.
 Dataspread Workbench also integrates spreadsheets and database systems holistically, and it would support operations in both spreadsheets and relational databases.
 
-With Dataspread Workbench, users can view their databases with **billions** of data in a spreadsheet which we call a _dataspread_.
+With Dataspread Workbench, users can view their databases with billions of data in a spreadsheet which we call a _dataspread_.
 Like a book in traditional spreadsheet software, a _dataspread_ is associated with a collection of sheets.
 Sheets in a dataspread can be bound with a backend database table. 
 Standard spreadsheet sheet operations like rename, delete are also supported in Dataspread Workbench.
