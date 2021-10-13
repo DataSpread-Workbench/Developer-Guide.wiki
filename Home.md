@@ -1,7 +1,7 @@
 ![Dataspread logo](./Images/DataSpread-Logo.png)
 
 Dataspread Workbench is a _spreadsheet-database hybrid system_ empowering analysis and manipulation of databases in a spreadsheet way. 
-With Dataspread Workbench, users can access various backend databases(e.g., MySQL, PostgreSQL, SQLite) as easily as opening a spreadsheet (e.g., Microsoft Excel, Google sheet) and perform data analysis and direct manipulation there.
+With Dataspread Workbench, users can access various backend databases (e.g., MySQL, PostgreSQL, SQLite) as easily as opening a spreadsheet (e.g., Microsoft Excel, Google Sheet) and perform data analysis and direct manipulation there.
 Dataspread Workbench inherits the flexibility and ease of use of spreadsheets, as well as the scalability and power of databases. Dataspread is a multi-year project supported by the National Science Foundation via award number 1633755.
 
 You can directly use Dataspread Workbench via our [cloud-hosted site][siteinfo] (available via Illinois VPN). 
